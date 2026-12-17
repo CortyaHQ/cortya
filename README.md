@@ -11,3 +11,10 @@ This repository is the public home of Cortya: releases, documentation, the roadm
 - Feedback and bug reports: [Issues](../../issues)
 
 Binaries published here are built by Cortya's release pipeline and are the only supported way to get Cortya. Nothing in this repository is hand-edited source code.
+
+## Install and verify
+
+- Download from [cortya.com/download](https://cortya.com/download/): installer, portable executable or zip.
+- Or with [Scoop](https://scoop.sh): `scoop bucket add cortya https://github.com/CortyaHQ/cortya` then `scoop install cortya`.
+- Every file's SHA-256 is on the download page. Each release also has a signed checksum list and an SBOM; the signing key and the verify command are on [cortya.com/security](https://cortya.com/security/).
+- Report a vulnerability privately: see [SECURITY.md](SECURITY.md).
