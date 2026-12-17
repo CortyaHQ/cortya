@@ -1,6 +1,6 @@
 # Cortya roadmap
 
-Cortya is in early development and is not yet available to download. This page tracks direction, not dates.
+Cortya Alpha 0 (Windows, unsigned) is available at https://cortya.com/download/. This page tracks direction, not dates.
 
 ## Built
 - Terminal core on a proven VT engine, with real keyboard, mouse, selection and clipboard handling.
