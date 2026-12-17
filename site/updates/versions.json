@@ -1,6 +1,63 @@
 {
     "releases":  [
                      {
+                         "version":  "0.5.0",
+                         "date":  "2026-12-17",
+                         "notes_url":  "https://cortya.com/changelog/",
+                         "withdrawn":  false,
+                         "notes_md":  "Cortya 0.5.0 (Alpha 0, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway).\n\n**Added**\n- Font fallback. Characters your font does not have are drawn from other installed fonts instead of showing blank: symbols, Korean, Chinese, Japanese and (monochrome) emoji. Fallback glyphs are shrunk to fit their cell. A character no installed font has shows as a hollow box. (#14)\n- Powerline separators (U+E0B0 to U+E0B3) are drawn by Cortya itself so they meet the cell edges with any font. Other private-use icons (Nerd Font symbols) come from your configured font; if it does not have them you see the hollow box. (#14)\n- Input method (IME) support. Composition text from Chinese, Japanese, Korean and other input methods shows at the cursor, highlighted and underlined, the candidate window opens next to the cursor, and committed text is sent to the shell. (#15)\n\n**Fixed**\n- The Cortya logo now shows on the executable, the portable exe, the window title bar, the taskbar and Alt-Tab, instead of the generic Windows icon. The build now fails if an executable is missing it. (#19)\n\n**Website**\n- The changelog shows the current version in full and folds earlier versions into sections you expand. (#18)\n\n**Known limits**\n- IME support has been tested on its parts (layout, clipping, what is sent to the shell) and on-screen rendering, not yet with every real input method. Please report any problem with yours.\n- The first time a Chinese, Japanese or Korean character appears, the font that covers it is loaded, which can pause drawing for a moment.\n- Chinese, Japanese and Korean fall back to one font each in a fixed order; characters shared between them may use a different regional shape than you expect.\n\nFiles: installer (`-setup.exe`), portable (`-portable.exe`), zip, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
+                         "assets":  [
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "installer",
+                                            "name":  "cortya-0.5.0-windows-x64-setup.exe",
+                                            "size":  4433806,
+                                            "sha256":  "266ce27a59838ba4fb624bbe1ad4ce5d219c69f31f1e971867f78dba39819464",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.0/cortya-0.5.0-windows-x64-setup.exe"
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "portable",
+                                            "name":  "cortya-0.5.0-windows-x64-portable.exe",
+                                            "size":  9419776,
+                                            "sha256":  "e5243f8ac63950df174d2bb0005c1c8c54a240c5a05818abd3ce312c8c6ea0bb",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.0/cortya-0.5.0-windows-x64-portable.exe"
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.5.0-windows-x64.zip",
+                                            "size":  3703016,
+                                            "sha256":  "ee4bb5fad4e9c841bc22a3f68f9a23573d3e5b0d7c726b65c585d7a859e92695",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.0/cortya-0.5.0-windows-x64.zip"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sums",
+                                            "name":  "cortya-0.5.0-SHA256SUMS.txt",
+                                            "size":  393,
+                                            "sha256":  "e0cb3d3067eb7758ca986a431b287d6d8c9092d45845e91b83295759be505ba7",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.0/cortya-0.5.0-SHA256SUMS.txt"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sig",
+                                            "name":  "cortya-0.5.0-SHA256SUMS.txt.sig",
+                                            "size":  294,
+                                            "sha256":  "6d21ac9833f905c261bb9f5529b525d0a4471aa632dc8317c5b1cfcfb0e36b1f",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.0/cortya-0.5.0-SHA256SUMS.txt.sig"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sbom",
+                                            "name":  "cortya-0.5.0-sbom.cdx.json",
+                                            "size":  60156,
+                                            "sha256":  "cd1a78f30a4e9cf9b3cba419cea84021ca5820c9a87f4dc0d693a943f296d613",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.0/cortya-0.5.0-sbom.cdx.json"
+                                        }
+                                    ]
+                     },
+                     {
                          "version":  "0.4.0",
                          "date":  "2026-12-17",
                          "notes_url":  "https://cortya.com/changelog/",
