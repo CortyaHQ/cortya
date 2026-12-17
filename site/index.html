@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cortya: the orchestrator terminal</title>
-<meta name="description" content="Cortya is a cross-platform terminal built around agent sessions, for people who build platforms. Early development.">
+<meta name="description" content="Cortya is a cross-platform terminal built around agent sessions, for people who build platforms. Alpha 0 for Windows.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -22,6 +22,8 @@
   h1 { margin:0 0 20px; font-size:clamp(34px,6vw,56px); line-height:1.1; letter-spacing:-0.03em; max-width:18ch; }
   .lead { margin:0 0 28px; max-width:56ch; font-size:19px; color:var(--muted); }
   .status { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px; background:var(--panel); font-size:14px; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:10px; background:var(--signal); color:#0B0D12; font-weight:600; text-decoration:none; }
+  .btn:hover { background:#B3A0FF; color:#0B0D12; }
   .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; padding:24px 0 64px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; }
   .card h2 { margin:0 0 8px; font-size:18px; }
@@ -40,7 +42,8 @@
     <section class="hero">
       <h1>The orchestrator terminal.</h1>
       <p class="lead">A cross-platform terminal built around agent sessions, for people who build platforms. See every session, what it is doing and what it costs, in one place.</p>
-      <span class="status">Early development. Not yet available.</span>
+      <p><a class="btn" href="/download/">Download for Windows</a></p>
+      <span class="status">Alpha 0 for Windows. Unsigned build: SmartScreen will warn. macOS and Linux are planned.</span>
     </section>
     <section class="cols" aria-label="What Cortya is">
       <div class="card"><h2>Sessions first</h2><p>The agent session, not the tab, is the unit. Each session has its own shell, and a sidebar shows live agent status, cost and limits.</p></div>
@@ -49,6 +52,7 @@
     </section>
   </main>
   <footer>
+    <a href="/download/">Download</a>
     <a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md">Roadmap</a>
     <a href="https://github.com/CortyaHQ/cortya/issues">Feedback</a>
     <span>&copy; Cortya</span>
