@@ -1,10 +1,68 @@
 {
     "releases":  [
                      {
+                         "version":  "0.3.0",
+                         "date":  "2026-12-17",
+                         "notes_url":  "https://cortya.com/changelog/",
+                         "withdrawn":  false,
+                         "notes_md":  "Cortya 0.3.0 (Alpha 0, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway). This release is about trust: you can now check that what you downloaded is what we published.\n\n**Added**\n- The checksum list (`SHA256SUMS`) is signed with our release key. Verify it with `ssh-keygen -Y verify`; the key fingerprint and the exact command are on https://cortya.com/security/. (#6)\n- A software bill of materials (CycloneDX SBOM) for every release, listing each dependency. (#9)\n- Every release build now runs a dependency audit (RustSec) and is blocked on a known vulnerability. (#9)\n- An \"Is it safe?\" section on the download page: what Cortya does on your machine, its one network request and how to turn it off, and why SmartScreen warns. (#7)\n- A security policy with private vulnerability reporting, and a public changelog page with every release\u0027s notes. (#8)\n- Scoop: `scoop bucket add cortya https://github.com/CortyaHQ/cortya` then `scoop install cortya`. (#10)\n\n**Changed**\n- cortya.com has a new design with light, dark and system modes, six color schemes and an animated background. Your choice is remembered in your browser only.\n- The download page detects your operating system and lists the same files and SHA-256 values as before.\n\n**Not yet**\n- Authenticode code signing, so SmartScreen will keep warning for now. (#11)\n- VirusTotal scan links. (#12)\n\nFiles: installer (`-setup.exe`), portable (`-portable.exe`), zip, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
+                         "assets":  [
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "installer",
+                                            "name":  "cortya-0.3.0-windows-x64-setup.exe",
+                                            "size":  4396581,
+                                            "sha256":  "fdecd1211100e89e93205cef8e65e1a264425a71c1fa19b25bbf4999a66dce05",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.3.0/cortya-0.3.0-windows-x64-setup.exe"
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "portable",
+                                            "name":  "cortya-0.3.0-windows-x64-portable.exe",
+                                            "size":  9339392,
+                                            "sha256":  "d1da79abf935fc37639340752fc507863ac44387abd79ade3a2d3a2a9163f51c",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.3.0/cortya-0.3.0-windows-x64-portable.exe"
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.3.0-windows-x64.zip",
+                                            "size":  3662121,
+                                            "sha256":  "a83d57cd5914db73f1d61972abb056a81042aebedd656f91327a6b6f5c1e281a",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.3.0/cortya-0.3.0-windows-x64.zip"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sums",
+                                            "name":  "cortya-0.3.0-SHA256SUMS.txt",
+                                            "size":  393,
+                                            "sha256":  "d9030ceb8c8612e58fa2f141e5a266ee866c4e0376daf58e4f65e4abf11c1190",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.3.0/cortya-0.3.0-SHA256SUMS.txt"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sig",
+                                            "name":  "cortya-0.3.0-SHA256SUMS.txt.sig",
+                                            "size":  294,
+                                            "sha256":  "e575b858cc624e4fa698074ddc80b9a211c51ecd1585fb8dc54682120b0d63c0",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.3.0/cortya-0.3.0-SHA256SUMS.txt.sig"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sbom",
+                                            "name":  "cortya-0.3.0-sbom.cdx.json",
+                                            "size":  60156,
+                                            "sha256":  "96cd94396568c7a2449846881f260839863300a515a7f0aaddc3c9af04e6e444",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.3.0/cortya-0.3.0-sbom.cdx.json"
+                                        }
+                                    ]
+                     },
+                     {
                          "version":  "0.2.2",
                          "date":  "2026-12-17",
                          "notes_url":  "https://cortya.com/download/",
                          "withdrawn":  false,
+                         "notes_md":  "Cortya 0.2.2 (Alpha 0, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway).\n\n**Fixed**\n- Launching Cortya no longer opens a second (console) window next to the terminal. (#1)\n- Typing `exit` now closes the session, and closing the last session closes the app. A shell that dies within 1.5 seconds of starting stays on screen with its output so a bad shell command can be read. Set `sessions.close_on_exit = false` to keep the old behavior. (#2)\n\nFiles: installer (`-setup.exe`), portable (`-portable.exe`), zip. SHA-256 for every file is on https://cortya.com/download/ and in the `SHA256SUMS` file.",
                          "assets":  [
                                         {
                                             "os":  "windows",
@@ -45,6 +103,7 @@
                          "date":  "2026-12-17",
                          "notes_url":  "https://cortya.com/download/",
                          "withdrawn":  false,
+                         "notes_md":  "Cortya 0.2.1 (Alpha 0, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway).\n\n**New**\n- Portable executable: a single `.exe` to try Cortya without installing. It unpacks to `%LOCALAPPDATA%\\Cortya\\portable` on first run.\n- Download page lists the last 10 versions, each with its SHA-256 sums; every file also has a `.sha256`, and there is one `SHA256SUMS` file per release.\n- Fixed: the `claude` launcher could start itself in a loop when two Cortya shim folders were on `PATH`.\n\nFiles: installer (`-setup.exe`), portable (`-portable.exe`), zip. Check the SHA-256 at https://cortya.com/download/.",
                          "assets":  [
                                         {
                                             "os":  "windows",
@@ -85,6 +144,7 @@
                          "date":  "2026-12-17",
                          "notes_url":  "https://cortya.com/download/",
                          "withdrawn":  false,
+                         "notes_md":  "",
                          "assets":  [
                                         {
                                             "os":  "windows",
