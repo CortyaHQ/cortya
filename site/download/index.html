@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Cortya 0.2.0</title>
-<meta name="description" content="Download Cortya 0.2.0 for Windows (unsigned pre-release).">
+<title>Download Cortya 0.2.1</title>
+<meta name="description" content="Download Cortya 0.2.1 (Alpha 0) for Windows: installer, portable executable or zip, with SHA-256 checksums. Earlier versions available.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta name="theme-color" content="#0B0D12">
@@ -18,17 +18,22 @@
   header img { width:40px; height:40px; }
   header a { color:var(--text); text-decoration:none; font-weight:600; font-size:22px; letter-spacing:-0.02em; }
   h1 { margin:24px 0 8px; font-size:clamp(28px,5vw,40px); letter-spacing:-0.03em; line-height:1.15; }
-  .sub { margin:0 0 28px; color:var(--muted); }
-  .buttons { display:flex; flex-wrap:wrap; gap:12px; margin:0 0 8px; }
-  .btn { display:inline-block; padding:12px 20px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--text); text-decoration:none; font-weight:600; }
-  .btn.primary { background:var(--signal); border-color:var(--signal); color:#0B0D12; }
-  .btn:hover { filter:brightness(1.1); color:inherit; } .btn.primary:hover { color:#0B0D12; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px 24px; margin:24px 0; }
+  .sub { margin:0 0 20px; color:var(--muted); }
+  .sect { margin:40px 0 4px; font-size:22px; }
+  .btn { display:inline-block; padding:10px 18px; border-radius:10px; border:1px solid var(--signal); background:var(--signal); color:#0B0D12; text-decoration:none; font-weight:600; }
+  .btn:hover { filter:brightness(1.1); color:#0B0D12; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px 24px; margin:20px 0; }
   .card h2 { margin:0 0 8px; font-size:18px; }
   .card p, .card li { color:var(--muted); } .card ul { margin:8px 0 0; padding-left:20px; }
-  code { font:13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color:var(--text); white-space:nowrap; }
-  code.hash { white-space:normal; word-break:break-all; }
-  dl { margin:0; } dt { margin-top:12px; color:var(--muted); font-size:14px; } dd { margin:2px 0 0; }
+  .files { list-style:none; padding:0 !important; margin:0; }
+  .file { padding:14px 0; border-top:1px solid var(--line); } .file:first-child { border-top:0; padding-top:4px; }
+  .file p { margin:6px 0; }
+  .fh { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  .hl { color:var(--muted); font-size:14px; }
+  .muted { color:var(--muted); font-size:14px; font-weight:400; } .fn { margin-top:2px; }
+  summary { cursor:pointer; font-weight:600; }
+  code { font:13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color:var(--text); }
+  code.hash { white-space:normal; word-break:break-all; display:block; margin-top:2px; }
   footer { border-top:1px solid var(--line); padding:28px 0 48px; color:var(--muted); font-size:14px; }
   footer a { margin-right:16px; }
 </style>
@@ -37,27 +42,29 @@
 <div class="wrap">
   <header><img src="/assets/mark.svg" alt=""><a href="/">cortya</a></header>
   <main>
-    <h1>Download Cortya 0.2.0</h1>
-    <p class="sub">Windows 10 or 11, x64. Unsigned pre-release build.</p>
-    <div class="buttons">
-      <a class="btn primary" href="https://github.com/CortyaHQ/cortya/releases/download/v0.2.0/cortya-0.2.0-windows-x64-setup.exe">Installer (.exe)</a>
-      <a class="btn" href="https://github.com/CortyaHQ/cortya/releases/download/v0.2.0/cortya-0.2.0-windows-x64.zip">Portable (.zip)</a>
-    </div>
-    <p class="sub"><a href="https://cortya.com/download/">Release notes</a></p>
+    <h1>Download Cortya 0.2.1</h1>
+    <p class="sub">Alpha 0, released 2026-12-17. Unsigned build. <a href="https://cortya.com/download/">Release notes</a></p>
 
     <section class="card" aria-labelledby="smartscreen">
       <h2 id="smartscreen">Windows will warn you</h2>
-      <p>This build is not code-signed yet, so Windows SmartScreen shows "Windows protected your PC". Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Check the SHA-256 below if you want to confirm the file is the one we published.</p>
+      <p>This build is not code-signed yet, so Windows SmartScreen shows "Windows protected your PC". Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Compare the SHA-256 below with your download to confirm it is the file we published.</p>
     </section>
 
-    <section class="card" aria-labelledby="hashes">
-      <h2 id="hashes">SHA-256</h2>
-      <dl>
-        <dt>cortya-0.2.0-windows-x64-setup.exe</dt><dd><code class="hash">ee19702d272bd716e63da381dd5b99d602ed3f7f8b0a2f2809d658d7fbe5b266</code></dd>
-        <dt>cortya-0.2.0-windows-x64.zip</dt><dd><code class="hash">1df173b30bb4f7b069606c1248b3afdb800e1b1255c816f87948e97a16b8305e</code></dd>
-      </dl>
-      <p>PowerShell: <code>Get-FileHash &lt;file&gt;</code></p>
-    </section>
+<section class="card" aria-labelledby="os-windows"><h2 id="os-windows">Windows (x64)</h2><ul class="files">
+<li class="file"><div class="fh"><a class="btn" href="https://github.com/CortyaHQ/cortya/releases/download/v0.2.1/cortya-0.2.1-windows-x64-setup.exe">Installer (.exe)</a> <span class="muted">4.2 MB</span></div><p>Installs for your user only, no administrator needed. Adds a Start menu entry.</p><div class="hl">SHA-256 <code class="hash">19f10e5cd54ce64c65d0171d022d7e9a8cf89d3c174b4e6edbb641f5f6d5deb3</code></div><div class="muted fn">cortya-0.2.1-windows-x64-setup.exe</div></li>
+<li class="file"><div class="fh"><a class="btn" href="https://github.com/CortyaHQ/cortya/releases/download/v0.2.1/cortya-0.2.1-windows-x64-portable.exe">Portable (.exe)</a> <span class="muted">8.9 MB</span></div><p>One file, no install. Try it first: it unpacks to %LOCALAPPDATA%\Cortya\portable on first run. Delete that folder and the file to remove it.</p><div class="hl">SHA-256 <code class="hash">8b92d92f965dcad085b930fd3c4e8ff01bd36f4ceebca1b7ec97839bf802bdf7</code></div><div class="muted fn">cortya-0.2.1-windows-x64-portable.exe</div></li>
+<li class="file"><div class="fh"><a class="btn" href="https://github.com/CortyaHQ/cortya/releases/download/v0.2.1/cortya-0.2.1-windows-x64.zip">Compressed (.zip)</a> <span class="muted">3.5 MB</span></div><p>Extract anywhere and run cortya.exe.</p><div class="hl">SHA-256 <code class="hash">906d5f5558acedb547fa93ab32de5d5a2b48f1b2c79f4dffcc426080f28a28ee</code></div><div class="muted fn">cortya-0.2.1-windows-x64.zip</div></li>
+</ul>
+<p class="muted">All hashes for this version in one file: <a href="https://github.com/CortyaHQ/cortya/releases/download/v0.2.1/cortya-0.2.1-SHA256SUMS.txt">cortya-0.2.1-SHA256SUMS.txt</a>. In PowerShell: <code>Get-FileHash &lt;file&gt;</code></p>
+</section>
+<section class="card soon" aria-labelledby="os-macos"><h2 id="os-macos">macOS <span class="muted">coming soon</span></h2><p>Not available yet. Planned:</p><ul><li>Installer package (.pkg)</li><li>Compressed (.zip)</li></ul></section>
+<section class="card soon" aria-labelledby="os-linux"><h2 id="os-linux">Linux <span class="muted">coming soon</span></h2><p>Not available yet. Planned:</p><ul><li>Debian and Ubuntu (.deb)</li><li>Red Hat, Fedora and SUSE (.rpm)</li><li>Compressed (.tar.gz)</li></ul></section>
+
+<h2 class="sect">Older versions</h2><p class="sub">The last 10 releases stay available if you need a specific version.</p>
+<details class="card"><summary>Cortya 0.2.0 <span class="muted">2026-12-17</span></summary><ul class="files">
+<li class="file"><div class="fh"><a class="btn" href="https://github.com/CortyaHQ/cortya/releases/download/v0.2.0/cortya-0.2.0-windows-x64-setup.exe">Installer (.exe)</a> <span class="muted">4.2 MB</span></div><p>Installs for your user only, no administrator needed. Adds a Start menu entry.</p><div class="hl">SHA-256 <code class="hash">ee19702d272bd716e63da381dd5b99d602ed3f7f8b0a2f2809d658d7fbe5b266</code></div><div class="muted fn">cortya-0.2.0-windows-x64-setup.exe</div></li>
+<li class="file"><div class="fh"><a class="btn" href="https://github.com/CortyaHQ/cortya/releases/download/v0.2.0/cortya-0.2.0-windows-x64.zip">Compressed (.zip)</a> <span class="muted">3.5 MB</span></div><p>Extract anywhere and run cortya.exe.</p><div class="hl">SHA-256 <code class="hash">1df173b30bb4f7b069606c1248b3afdb800e1b1255c816f87948e97a16b8305e</code></div><div class="muted fn">cortya-0.2.0-windows-x64.zip</div></li>
+</ul><p class="muted"><a href="https://cortya.com/download/">Release notes</a></p></details>
 
     <section class="card" aria-labelledby="issues">
       <h2 id="issues">Known issues</h2>
@@ -70,6 +77,7 @@
     </section>
   </main>
   <footer>
+    <a href="/">Home</a>
     <a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md">Roadmap</a>
     <a href="https://github.com/CortyaHQ/cortya/issues">Feedback</a>
     <span>&copy; Cortya</span>
