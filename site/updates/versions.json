@@ -1,6 +1,46 @@
 {
     "releases":  [
                      {
+                         "version":  "0.2.2",
+                         "date":  "2026-12-17",
+                         "notes_url":  "https://cortya.com/download/",
+                         "withdrawn":  false,
+                         "assets":  [
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "installer",
+                                            "name":  "cortya-0.2.2-windows-x64-setup.exe",
+                                            "size":  4396167,
+                                            "sha256":  "4ef6e18876e272e2a98fc020d3083a9e3aec7d0a0cc2749a51b7af3ac7590f55",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.2.2/cortya-0.2.2-windows-x64-setup.exe"
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "portable",
+                                            "name":  "cortya-0.2.2-windows-x64-portable.exe",
+                                            "size":  9338880,
+                                            "sha256":  "79e1fb74b200e813b2cdaac87b7738a6bc275fe9cd0acd375d09b94ebba7c139",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.2.2/cortya-0.2.2-windows-x64-portable.exe"
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.2.2-windows-x64.zip",
+                                            "size":  3661747,
+                                            "sha256":  "aaa766d3abbf89cbdf1d56ccc28bc6f805ff5b71d4470537a245a21d4361d831",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.2.2/cortya-0.2.2-windows-x64.zip"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sums",
+                                            "name":  "cortya-0.2.2-SHA256SUMS.txt",
+                                            "size":  300,
+                                            "sha256":  "52420772b4c018462c02c451a171ee83f59947d68e741b9f24dabd18c4586c5d",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.2.2/cortya-0.2.2-SHA256SUMS.txt"
+                                        }
+                                    ]
+                     },
+                     {
                          "version":  "0.2.1",
                          "date":  "2026-12-17",
                          "notes_url":  "https://cortya.com/download/",
