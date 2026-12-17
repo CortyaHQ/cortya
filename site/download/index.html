@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Cortya 0.2.0</title>
+<meta name="description" content="Download Cortya 0.2.0 for Windows (unsigned pre-release).">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#0B0D12">
+<style>
+  :root { --ink:#0B0D12; --panel:#151822; --line:#232838; --text:#E8EAF0; --muted:#A3A9B8; --signal:#8B6CFF; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--text); font:16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color:var(--signal); } a:hover { color:#B3A0FF; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 24px; }
+  header { padding:28px 0; display:flex; align-items:center; gap:12px; }
+  header img { width:40px; height:40px; }
+  header a { color:var(--text); text-decoration:none; font-weight:600; font-size:22px; letter-spacing:-0.02em; }
+  h1 { margin:24px 0 8px; font-size:clamp(28px,5vw,40px); letter-spacing:-0.03em; line-height:1.15; }
+  .sub { margin:0 0 28px; color:var(--muted); }
+  .buttons { display:flex; flex-wrap:wrap; gap:12px; margin:0 0 8px; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--text); text-decoration:none; font-weight:600; }
+  .btn.primary { background:var(--signal); border-color:var(--signal); color:#0B0D12; }
+  .btn:hover { filter:brightness(1.1); color:inherit; } .btn.primary:hover { color:#0B0D12; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px 24px; margin:24px 0; }
+  .card h2 { margin:0 0 8px; font-size:18px; }
+  .card p, .card li { color:var(--muted); } .card ul { margin:8px 0 0; padding-left:20px; }
+  code { font:13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color:var(--text); white-space:nowrap; }
+  code.hash { white-space:normal; word-break:break-all; }
+  dl { margin:0; } dt { margin-top:12px; color:var(--muted); font-size:14px; } dd { margin:2px 0 0; }
+  footer { border-top:1px solid var(--line); padding:28px 0 48px; color:var(--muted); font-size:14px; }
+  footer a { margin-right:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="/assets/mark.svg" alt=""><a href="/">cortya</a></header>
+  <main>
+    <h1>Download Cortya 0.2.0</h1>
+    <p class="sub">Windows 10 or 11, x64. Unsigned pre-release build.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/CortyaHQ/cortya/releases/download/v0.2.0/cortya-0.2.0-windows-x64-setup.exe">Installer (.exe)</a>
+      <a class="btn" href="https://github.com/CortyaHQ/cortya/releases/download/v0.2.0/cortya-0.2.0-windows-x64.zip">Portable (.zip)</a>
+    </div>
+    <p class="sub"><a href="https://cortya.com/download/">Release notes</a></p>
+
+    <section class="card" aria-labelledby="smartscreen">
+      <h2 id="smartscreen">Windows will warn you</h2>
+      <p>This build is not code-signed yet, so Windows SmartScreen shows "Windows protected your PC". Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Check the SHA-256 below if you want to confirm the file is the one we published.</p>
+    </section>
+
+    <section class="card" aria-labelledby="hashes">
+      <h2 id="hashes">SHA-256</h2>
+      <dl>
+        <dt>cortya-0.2.0-windows-x64-setup.exe</dt><dd><code class="hash">ee19702d272bd716e63da381dd5b99d602ed3f7f8b0a2f2809d658d7fbe5b266</code></dd>
+        <dt>cortya-0.2.0-windows-x64.zip</dt><dd><code class="hash">1df173b30bb4f7b069606c1248b3afdb800e1b1255c816f87948e97a16b8305e</code></dd>
+      </dl>
+      <p>PowerShell: <code>Get-FileHash &lt;file&gt;</code></p>
+    </section>
+
+    <section class="card" aria-labelledby="issues">
+      <h2 id="issues">Known issues</h2>
+      <ul>
+        <li>Windows only for now; macOS and Linux are planned.</li>
+        <li>Input methods (IME) are not supported yet.</li>
+        <li>Software renderer; a GPU renderer is planned.</li>
+        <li>Cortya checks cortya.com for a newer version at start; turn it off with <code>[updates] check = false</code>. Nothing else is sent.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md">Roadmap</a>
+    <a href="https://github.com/CortyaHQ/cortya/issues">Feedback</a>
+    <span>&copy; Cortya</span>
+  </footer>
+</div>
+</body>
+</html>
