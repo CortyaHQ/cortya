@@ -239,6 +239,9 @@ footer.site{align-items:center}
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () {}); }
     else { var ta = d.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; d.body.appendChild(ta); ta.select(); try { d.execCommand('copy'); done(); } catch (x) {} d.body.removeChild(ta); }
   });
+  // /changelog/#v0.2.2 opens that (collapsed) version and scrolls to it
+  function openHash() { var id = decodeURIComponent((location.hash || '').slice(1)); var el = id && d.getElementById(id); if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } }
+  openHash(); window.addEventListener('hashchange', openHash);
   // preselect the visitor's platform on the download page
   var tabs = d.getElementById('t-win');
   if (!tabs) return;
