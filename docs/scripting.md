@@ -24,8 +24,9 @@ Each capability is its own switch because they are not equally risky: a screen c
 | Command | What it does | Needs |
 |---|---|---|
 | `cortya-ctl version` | Cortya and protocol version | always |
-| `cortya-ctl sessions` | id, title, active, exited, running agent of each session | always |
-| `cortya-ctl focus <id>` | switch to a session | `allow_navigate` |
+| `cortya-ctl sessions` | id, title, active, exited, shown (on screen), running agent of each session | always |
+| `cortya-ctl focus <id>` | switch to a session (or pane) | `allow_navigate` |
+| `cortya-ctl split [right\|down]` | split the current pane; a new session opens beside or below it | `allow_navigate` |
 | `cortya-ctl new` | open a session with the default shell | `allow_navigate` |
 | `cortya-ctl text <id> [--scrollback N]` | the screen text (and N more rows above it) | `allow_read_text` |
 | `cortya-ctl close <id> [--force]` | close a session; one with a running program refuses unless `--force` and `allow_input` | `allow_close` |
