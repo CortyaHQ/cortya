@@ -8,12 +8,12 @@ Cortya Alpha 0 (Windows, unsigned) is available at https://cortya.com/download/.
 - Several sessions per window, each with its own shell, and a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and production safety guard with no settings files to edit.
 - Font fallback (symbols, CJK, emoji) and input method (IME) support.
+- Keyboard handling that follows the modern kitty keyboard protocol (so tools like Claude Code can tell Shift+Enter and other keys apart) and safe bracketed paste.
 - Installer, portable and zip downloads with signed checksums, SBOM and an update notice.
 
 ## Now
 - Settings and menu system: a command palette (find any command or setting by typing), a settings pane with search and live preview, About and Updates pages. Everything it changes is the same config file you can edit by hand.
-- Terminal essentials people expect from day one: scrollback search, clickable links (OSC 8 and URL detection), bracketed paste with a warning for risky multi-line paste, confirmation before closing a session that is still running, new sessions that start in the current folder, key remapping.
-- Shift+Enter and modern keyboard handling (kitty keyboard protocol) so agent tools can tell keys apart.
+- Terminal essentials people expect from day one: scrollback search, clickable links (OSC 8 and URL detection), a warning before pasting multiple lines, confirmation before closing a session that is still running, new sessions that start in the current folder, key remapping.
 
 ## Next
 - **AI Connections and the Round Table.** Add your own AI services (Anthropic, OpenAI, xAI, local models) with an API key, then send one request to several of them from inside Cortya. Answers appear side by side, color coded, with cost shown live. Modes: fan-out, a light consensus (independent answers, cross-review, one summary with the disagreements highlighted) and an orchestrated discussion that you can watch, pause and steer. Keys go in the operating system's credential vault, never in the config file. Engines get no tools or file access in this mode, and every reply is treated as untrusted text. Using a vendor's signed-in command line tool instead of a key is planned later, once it can be done safely and within each vendor's terms.
