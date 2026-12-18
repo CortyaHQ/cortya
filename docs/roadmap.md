@@ -8,6 +8,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Several sessions per window, each with its own shell, and a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and production safety guard with no settings files to edit.
 - Font fallback (symbols, CJK, emoji) and input method (IME) support.
+- Scripting: `cortya-ctl` and a documented pipe protocol, off by default, with a separate switch for each capability.
 - Other agent CLIs (Codex, Gemini, Aider, opencode, Goose) shown as running in the sidebar, status only.
 - Command palette with live, safely saved setting changes, About and Updates pages.
 - Themes: dark, light and high-contrast, automatic light and dark, user theme files with a readability check.
@@ -26,7 +27,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Richer status (model, cost, context) for more agents beyond Claude Code, adapter by adapter from each tool's documented hooks or output. (Other agents already show as running in the sidebar.)
 - GPU rendering, with an automatic fallback.
 - Sessions that survive closing the window, and restore of your layout.
-- tmux integration and a scripting API.
+- tmux integration (control mode, after splits).
 - Quick (drop-down) terminal with a global hotkey; background opacity and blur.
 - Theme picker and theme import (Ghostty and iTerm2 files) in the settings pane.
 - macOS and Linux builds, tested on real machines.
