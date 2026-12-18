@@ -1,6 +1,6 @@
 # Cortya roadmap
 
-Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.com/download/. This page tracks direction, not dates. Priorities were set from the published feature sets of Ghostty and iTerm2 and a three-model review (Claude, OpenAI and Grok answered independently and largely agreed), then adjusted for Cortya's focus: running several AI agents at once.
+Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.com/download/. This page tracks direction, not dates. What has to be true to move from early alpha to beta and to 1.0.0 is on the [release criteria](release-criteria.md) page. Priorities were set from the published feature sets of Ghostty and iTerm2 and a three-model review (Claude, OpenAI and Grok answered independently and largely agreed), then adjusted for Cortya's focus: running several AI agents at once.
 
 ## Built
 - Terminal core on a proven VT engine, with real keyboard, mouse, selection across scrollback and clipboard handling.
