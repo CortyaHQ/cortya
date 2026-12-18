@@ -20,7 +20,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 
 ## Now
 - Settings pane: search, text fields, a key recorder and a font picker with live preview, built with screen-reader support. (The command palette, safe setting changes, About and Updates pages are already built.) Everything it changes is the same config file you can edit by hand.
-- More terminal essentials: clickable OSC 8 links, new sessions that start in the current folder, key remapping from the settings pane.
+- More terminal essentials: clickable OSC 8 links, key remapping from the settings pane.
 
 ## Next
 - **AI Connections and Ensemble.** Add your own AI services (Anthropic, OpenAI, xAI, local models) with an API key, then send one request to several of them from inside Cortya. Answers appear side by side, color coded, with cost shown live. Three modes: **Chorus** (everyone answers at once), **Quorum** (independent answers, cross-review, one summary with the disagreements shown) and **Conduct** (an orchestrated discussion that you watch, pause and steer). Keys go in the operating system's credential vault, never in the config file. Engines get no tools or file access in this mode, and every reply is treated as untrusted text. Using a vendor's signed-in command line tool instead of a key is planned later, once it can be done safely and within each vendor's terms.
