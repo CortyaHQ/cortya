@@ -12,6 +12,17 @@ This repository is the public home of Cortya: releases, documentation, the roadm
 
 Binaries published here are built by Cortya's release pipeline and are the only supported way to get Cortya. Nothing in this repository is hand-edited source code.
 
+## What Cortya does today
+
+- A terminal built on the Ghostty engine (libghostty-vt) with real keyboard, mouse, selection across scrollback and clipboard handling.
+- Several sessions per window, with a sidebar showing live agent status, cost and limits.
+- Built-in Claude Code integration: status line and a production safety guard, with no settings files to edit.
+- Symbols, CJK and emoji from fallback fonts; input method (IME) support.
+- Portable, layered configuration with export and import.
+- Signed checksums, an SBOM, and an update notice (one request to cortya.com, which you can turn off).
+
+Not built yet: a settings menu, splits, scrollback search, macOS and Linux, code signing, using several AI services side by side. See the [roadmap](docs/roadmap.md).
+
 ## Install and verify
 
 - Download from [cortya.com/download](https://cortya.com/download/): installer, portable executable or zip.
