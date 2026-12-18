@@ -17,11 +17,12 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - A terminal built on the Ghostty engine (libghostty-vt) with real keyboard, mouse, selection across scrollback and clipboard handling.
 - Several sessions per window, with a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and a production safety guard, with no settings files to edit.
+- Find in scrollback (Ctrl+Shift+F), Ctrl+click on links, and confirmation before closing a running program or pasting several lines into a shell that would run them.
 - Symbols, CJK and emoji from fallback fonts; input method (IME) support.
 - Portable, layered configuration with export and import.
 - Signed checksums, an SBOM, and an update notice (one request to cortya.com, which you can turn off).
 
-Not built yet: a settings menu, splits, scrollback search, macOS and Linux, code signing, using several AI services side by side. See the [roadmap](docs/roadmap.md).
+Not built yet: a settings menu, splits, macOS and Linux, code signing, using several AI services side by side. See the [roadmap](docs/roadmap.md).
 
 ## Install and verify
 
