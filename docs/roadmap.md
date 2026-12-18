@@ -8,6 +8,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Several sessions per window, each with its own shell, and a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and production safety guard with no settings files to edit.
 - Font fallback (symbols, CJK, emoji) and input method (IME) support.
+- Pane polish: drag dividers, zoom a pane, and split layouts restored with sessions.
 - Theme import from Ghostty and iTerm2 files, all themes in the command palette, and clickable links that programs mark themselves (OSC 8).
 - Splits: panes with their own sessions, keyboard split, focus and resize.
 - Session restore: reopen your sessions in their folders after a restart (new shells, folders only, opt-out).
