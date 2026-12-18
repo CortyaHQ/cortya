@@ -8,6 +8,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Several sessions per window, each with its own shell, and a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and production safety guard with no settings files to edit.
 - Font fallback (symbols, CJK, emoji) and input method (IME) support.
+- Theme import from Ghostty and iTerm2 files, all themes in the command palette, and clickable links that programs mark themselves (OSC 8).
 - Splits: panes with their own sessions, keyboard split, focus and resize.
 - Session restore: reopen your sessions in their folders after a restart (new shells, folders only, opt-out).
 - Scripting: `cortya-ctl` and a documented pipe protocol, off by default, with a separate switch for each capability.
@@ -20,7 +21,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 
 ## Now
 - Settings pane: search, text fields, a key recorder and a font picker with live preview, built with screen-reader support. (The command palette, safe setting changes, About and Updates pages are already built.) Everything it changes is the same config file you can edit by hand.
-- More terminal essentials: clickable OSC 8 links, key remapping from the settings pane.
+- More terminal essentials: key remapping from the settings pane.
 
 ## Next
 - **AI Connections and Ensemble.** Add your own AI services (Anthropic, OpenAI, xAI, local models) with an API key, then send one request to several of them from inside Cortya. Answers appear side by side, color coded, with cost shown live. Three modes: **Chorus** (everyone answers at once), **Quorum** (independent answers, cross-review, one summary with the disagreements shown) and **Conduct** (an orchestrated discussion that you watch, pause and steer). Keys go in the operating system's credential vault, never in the config file. Engines get no tools or file access in this mode, and every reply is treated as untrusted text. Using a vendor's signed-in command line tool instead of a key is planned later, once it can be done safely and within each vendor's terms.
@@ -31,7 +32,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Sessions that survive closing the window (restore of folders is in 0.11.0).
 - tmux integration (control mode, after splits).
 - Quick (drop-down) terminal with a global hotkey; background opacity and blur.
-- Theme picker and theme import (Ghostty and iTerm2 files) in the settings pane.
+- A visual theme picker with live preview in the settings pane.
 - macOS and Linux builds, tested on real machines.
 - Signed releases (code signing) and automatic updates.
 - Team configuration: shared, signed bundles so a team gets the same terminal.

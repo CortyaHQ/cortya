@@ -17,6 +17,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - A terminal built on the Ghostty engine (libghostty-vt) with real keyboard, mouse, selection across scrollback and clipboard handling.
 - Several sessions per window, with a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and a production safety guard, with no settings files to edit.
+- Themes from other terminals: `cortya theme import` takes a Ghostty theme file or an iTerm2 `.itermcolors` file (readability-checked), and every theme is selectable from the command palette. Ctrl+click opens links programs mark with OSC 8, asking first when the text differs from the target.
 - Splits: several panes in one window, each with its own session (Alt+Shift+Plus / Minus to split, Alt+Arrows to move, Alt+Shift+Arrows to resize); the sidebar still lists every session.
 - Session restore: Cortya remembers which sessions were open and their folders (and nothing else) and offers to reopen them as new shells at the next start (`sessions.restore`: ask, auto or off).
 - Scripting (off by default): `cortya-ctl` lists and drives sessions over a private, token-protected pipe; each capability (switch, read screen text, close, send input) is its own setting. See [docs/scripting.md](docs/scripting.md).
