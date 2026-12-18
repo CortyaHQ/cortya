@@ -17,6 +17,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - A terminal built on the Ghostty engine (libghostty-vt) with real keyboard, mouse, selection across scrollback and clipboard handling.
 - Several sessions per window, with a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and a production safety guard, with no settings files to edit.
+- Command palette (Ctrl+Shift+P): every command with its key, and settings you can flip or choose without editing a file (applied live, saved safely), plus About and Updates pages.
 - Themes: dark, light and high-contrast, following the Windows light/dark setting, plus your own theme files (refused if too hard to read).
 - Find in scrollback (Ctrl+Shift+F), Ctrl+click on links, and confirmation before closing a running program or pasting several lines into a shell that would run them.
 - Symbols, CJK and emoji from fallback fonts; input method (IME) support.

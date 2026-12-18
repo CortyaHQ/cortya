@@ -8,13 +8,14 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Several sessions per window, each with its own shell, and a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and production safety guard with no settings files to edit.
 - Font fallback (symbols, CJK, emoji) and input method (IME) support.
+- Command palette with live, safely saved setting changes, About and Updates pages.
 - Themes: dark, light and high-contrast, automatic light and dark, user theme files with a readability check.
 - Find in scrollback, Ctrl+click on links, confirmation before closing a running program and before pasting several lines into a shell that would run them.
 - Keyboard handling that follows the modern kitty keyboard protocol (so tools like Claude Code can tell Shift+Enter and other keys apart) and safe bracketed paste.
 - Installer, portable and zip downloads with signed checksums, SBOM and an update notice.
 
 ## Now
-- Settings and menu system: a command palette (find any command or setting by typing), a settings pane with search and live preview, About and Updates pages. Everything it changes is the same config file you can edit by hand.
+- Settings pane: search, text fields, a key recorder and a font picker with live preview, built with screen-reader support. (The command palette, safe setting changes, About and Updates pages are already built.) Everything it changes is the same config file you can edit by hand.
 - More terminal essentials: clickable OSC 8 links, new sessions that start in the current folder, key remapping from the settings pane.
 
 ## Next
