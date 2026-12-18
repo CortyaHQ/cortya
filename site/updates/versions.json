@@ -1,6 +1,81 @@
 {
     "releases":  [
                      {
+                         "version":  "0.6.0",
+                         "date":  "2026-12-18",
+                         "notes_url":  "https://cortya.com/changelog/",
+                         "withdrawn":  false,
+                         "notes_md":  "Cortya 0.6.0 (early alpha, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway).\n\n**Added**\n- Find in scrollback: Ctrl+Shift+F opens a find bar at the top of the terminal. Type to highlight every match in all your history (case-insensitive until you type a capital letter), Enter jumps to the next older match, Shift+Enter to a newer one, Esc closes. Works across Chinese, Japanese and Korean text. (#22)\n- Confirm before closing a running program: closing a session (Ctrl+Shift+W) or the window while a program is still running in it now asks first; Enter closes, Esc keeps it open. Turn it off with `sessions.confirm_close_running = false`. (#22)\n- Multi-line paste warning: pasting several lines into a shell that is not in bracketed-paste mode (so it would run every line) asks first. Turn it off with `paste.confirm_multiline = false`. (#22)\n- Clickable links: hold Ctrl and click an http or https address in the terminal to open it in your browser; the link is underlined while Ctrl is held. Only plain web addresses open. (#22)\n- The key for find is configurable as `keybindings.search`.\n\n**Fixed**\n- Scrollback kept only about 430 rows regardless of the scrollback setting. It now keeps the configured number of lines (10,000 by default), which also makes selecting and searching old output work as intended. (#30)\n\n**Known limits**\n- Links that wrap onto the next row are not joined; OSC 8 hyperlinks (links a program marks itself) are not clickable yet.\n- Search reads the text as of when you open it and when you type; output arriving while the bar is open is included on your next keystroke or Enter.\n- The confirmation names \"a program\", not which program.\n\nFiles: installer (`-setup.exe`), portable (`-portable.exe`), zip, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
+                         "assets":  [
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "installer",
+                                            "name":  "cortya-0.6.0-windows-x64-setup.exe",
+                                            "size":  4444451,
+                                            "sha256":  "e8220cdad23e8155658d0d6fbb33694075c3eedfb63cbc51680a97018964e04b",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.6.0/cortya-0.6.0-windows-x64-setup.exe",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/e8220cdad23e8155658d0d6fbb33694075c3eedfb63cbc51680a97018964e04b",
+                                                       "status":  "done",
+                                                       "flagged":  4,
+                                                       "total":  68
+                                                   }
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "portable",
+                                            "name":  "cortya-0.6.0-windows-x64-portable.exe",
+                                            "size":  9458688,
+                                            "sha256":  "a9eed64abe3f2a15609b4c13f85c93567759dab5dc7f49363237aeb19226f554",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.6.0/cortya-0.6.0-windows-x64-portable.exe",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/a9eed64abe3f2a15609b4c13f85c93567759dab5dc7f49363237aeb19226f554",
+                                                       "status":  "done",
+                                                       "flagged":  3,
+                                                       "total":  67
+                                                   }
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.6.0-windows-x64.zip",
+                                            "size":  3722769,
+                                            "sha256":  "ae8173c1cd7a2a6bc004b0c036530eaf621f062af60c84d44133e30e2909d28f",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.6.0/cortya-0.6.0-windows-x64.zip",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/ae8173c1cd7a2a6bc004b0c036530eaf621f062af60c84d44133e30e2909d28f",
+                                                       "status":  "done",
+                                                       "flagged":  0,
+                                                       "total":  66
+                                                   }
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sums",
+                                            "name":  "cortya-0.6.0-SHA256SUMS.txt",
+                                            "size":  393,
+                                            "sha256":  "9a7b828aa8ee0723fd723bd981b08c42b95c027e87ded965f4c22f46428367cd",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.6.0/cortya-0.6.0-SHA256SUMS.txt"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sig",
+                                            "name":  "cortya-0.6.0-SHA256SUMS.txt.sig",
+                                            "size":  294,
+                                            "sha256":  "dd51a08420e42b089ba3873002f737c74818eab4719049ed2ddc19ba963c0604",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.6.0/cortya-0.6.0-SHA256SUMS.txt.sig"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sbom",
+                                            "name":  "cortya-0.6.0-sbom.cdx.json",
+                                            "size":  60156,
+                                            "sha256":  "5dea5bb192a096706334dc8b530859c89180ab7be8ef6887da802328455b7a2c",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.6.0/cortya-0.6.0-sbom.cdx.json"
+                                        }
+                                    ]
+                     },
+                     {
                          "version":  "0.5.2",
                          "date":  "2026-12-18",
                          "notes_url":  "https://cortya.com/changelog/",
