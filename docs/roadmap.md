@@ -8,6 +8,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Several sessions per window, each with its own shell, and a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and production safety guard with no settings files to edit.
 - Font fallback (symbols, CJK, emoji) and input method (IME) support.
+- Output triggers (watch for phrases in output), broadcast input to all panes on screen, and a quick-window global hotkey.
 - Shell integration for PowerShell: jump between prompts, copy the last command's output, and a taskbar flash plus note when a long command finishes in the background.
 - Pane polish: drag dividers, zoom a pane, and split layouts restored with sessions.
 - Theme import from Ghostty and iTerm2 files, all themes in the command palette, and clickable links that programs mark themselves (OSC 8).
@@ -33,12 +34,11 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - GPU rendering, with an automatic fallback.
 - Sessions that survive closing the window (restore of folders is in 0.11.0).
 - tmux integration (control mode, after splits).
-- Quick (drop-down) terminal with a global hotkey; background opacity and blur.
 - A visual theme picker with live preview in the settings pane.
 - macOS and Linux builds, tested on real machines.
 - Signed releases (code signing) and automatic updates.
 - Team configuration: shared, signed bundles so a team gets the same terminal.
-- Output triggers (highlight or notify when text matches, for example an agent waiting for input) and broadcasting input to several sessions.
+- Output trigger actions beyond a flash (highlight, per-trigger commands), a drop-down quick terminal with background opacity and blur.
 - Inline images (kitty graphics, iTerm2 protocol, sixel).
 
 ## Later
