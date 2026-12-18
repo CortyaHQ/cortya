@@ -1,32 +1,41 @@
 # Cortya roadmap
 
-Cortya Alpha 0 (Windows, unsigned) is available at https://cortya.com/download/. This page tracks direction, not dates.
+Cortya Alpha 0 (Windows, unsigned) is available at https://cortya.com/download/. This page tracks direction, not dates. Priorities were set from the published feature sets of Ghostty and iTerm2 and a three-model review (Claude, OpenAI and Grok answered independently and largely agreed), then adjusted for Cortya's focus: running several AI agents at once.
 
 ## Built
-- Terminal core on a proven VT engine, with real keyboard, mouse, selection and clipboard handling.
+- Terminal core on a proven VT engine, with real keyboard, mouse, selection across scrollback and clipboard handling.
 - Layered, portable configuration with export and import.
-- Several sessions per window, each with its own shell, and a sidebar showing live agent status, cost and limits (in review).
+- Several sessions per window, each with its own shell, and a sidebar showing live agent status, cost and limits.
+- Built-in Claude Code integration: status line and production safety guard with no settings files to edit.
+- Font fallback (symbols, CJK, emoji) and input method (IME) support.
+- Installer, portable and zip downloads with signed checksums, SBOM and an update notice.
 
-## Now: first downloadable release (Windows)
-- Cortya branding throughout the app.
-- Built-in Claude Code integration: status line and production safety guard work out of the box, with no settings files to edit.
-- Installer and portable download from cortya.com.
-- A notice inside the app when a new version is available.
-- A repeatable, checked release process.
+## Now
+- Settings and menu system: a command palette (find any command or setting by typing), a settings pane with search and live preview, About and Updates pages. Everything it changes is the same config file you can edit by hand.
+- Terminal essentials people expect from day one: scrollback search, clickable links (OSC 8 and URL detection), bracketed paste with a warning for risky multi-line paste, confirmation before closing a session that is still running, new sessions that start in the current folder, key remapping.
+- Shift+Enter and modern keyboard handling (kitty keyboard protocol) so agent tools can tell keys apart.
 
 ## Next
+- **AI Connections and the Round Table.** Add your own AI services (Anthropic, OpenAI, xAI, local models) with an API key or with the vendor's own signed-in command line tool, then send one request to several of them from inside Cortya. Answers appear side by side, color coded, with cost shown live. Modes: fan-out, a light consensus (independent answers, cross-review, one summary with the disagreements highlighted) and an orchestrated discussion that you can watch, pause and steer. Keys go in the operating system's credential vault, never in the config file. Engines get no tools or file access in this mode.
+- Splits and panes; profiles (shell, colors, font per session); saved layouts and session restore.
+- Shell integration: jump between prompts, select or copy the last command's output, notifications when a long command finishes, desktop notifications.
+- Quick (drop-down) terminal with a global hotkey; background opacity and blur.
+- Theme engine and a first set of bundled themes with automatic light and dark.
 - macOS and Linux builds, tested on real machines.
-- Signed releases and automatic updates.
-- Splits and panes.
-- Theme engine and a first set of bundled themes.
+- Signed releases (code signing) and automatic updates.
 - Team configuration: shared, signed bundles so a team gets the same terminal.
+- Output triggers (highlight or notify when text matches, for example an agent waiting for input) and broadcasting input to several sessions.
+- Inline images (kitty graphics, iTerm2 protocol, sixel).
 
 ## Later
 - GPU rendering.
-- Support for more agents beyond Claude Code.
-- Session persistence across disconnects.
+- Ligatures and OpenType font features controls.
+- Processes that survive closing the window; session persistence across disconnects.
+- tmux integration; a scripting API.
+- Support for more agents beyond Claude Code; shared role presets for the Round Table.
+- Accessibility (screen readers) review.
 
 ## Principles
 - No telemetry unless you opt in.
-- Safe by default around production environments.
+- Safe by default around production environments and around your API keys.
 - The same experience on every operating system.
