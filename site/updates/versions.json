@@ -1,6 +1,81 @@
 {
     "releases":  [
                      {
+                         "version":  "0.5.1",
+                         "date":  "2026-12-18",
+                         "notes_url":  "https://cortya.com/changelog/",
+                         "withdrawn":  false,
+                         "notes_md":  "Cortya 0.5.1 (Alpha 0, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway). No change to how Cortya behaves; this release improves what we publish about it.\n\n**Added**\n- Each download on the download page now links its public VirusTotal report with the real result. A few antivirus engines flag the unsigned installer and portable exe by heuristics; the zip is clean. Code signing is the planned fix. (#12, #23)\n- The release process now checks that the README files still describe the product before anything is published. (#12)\n\n**Known limits**\n- 0.5.0 and older releases have no VirusTotal links on the page.\n\nFiles: installer (`-setup.exe`), portable (`-portable.exe`), zip, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
+                         "assets":  [
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "installer",
+                                            "name":  "cortya-0.5.1-windows-x64-setup.exe",
+                                            "size":  4432538,
+                                            "sha256":  "e44ca1ac1b137e7772a1fbfc24621ee3b3840635611514fb0befeb51eab25ae1",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.1/cortya-0.5.1-windows-x64-setup.exe",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/e44ca1ac1b137e7772a1fbfc24621ee3b3840635611514fb0befeb51eab25ae1",
+                                                       "status":  "done",
+                                                       "flagged":  3,
+                                                       "total":  68
+                                                   }
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "portable",
+                                            "name":  "cortya-0.5.1-windows-x64-portable.exe",
+                                            "size":  9420288,
+                                            "sha256":  "d4c7c736e169b5c6d457cb8372984d69ef7543596e3372b55bfb701fd90cec03",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.1/cortya-0.5.1-windows-x64-portable.exe",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/d4c7c736e169b5c6d457cb8372984d69ef7543596e3372b55bfb701fd90cec03",
+                                                       "status":  "done",
+                                                       "flagged":  3,
+                                                       "total":  68
+                                                   }
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.5.1-windows-x64.zip",
+                                            "size":  3703419,
+                                            "sha256":  "d3aff40d74c661eda692366b42417120928e316a88ad9c0aa4d93066ad4cffbd",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.1/cortya-0.5.1-windows-x64.zip",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/d3aff40d74c661eda692366b42417120928e316a88ad9c0aa4d93066ad4cffbd",
+                                                       "status":  "done",
+                                                       "flagged":  0,
+                                                       "total":  66
+                                                   }
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sums",
+                                            "name":  "cortya-0.5.1-SHA256SUMS.txt",
+                                            "size":  393,
+                                            "sha256":  "c8477043f0517158472e076d37b477b72cb8345d2bded92e25c715240ba89219",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.1/cortya-0.5.1-SHA256SUMS.txt"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sig",
+                                            "name":  "cortya-0.5.1-SHA256SUMS.txt.sig",
+                                            "size":  294,
+                                            "sha256":  "95bd66e2ba289b8c17c99daf1ba8651afd05f709f980f40d18f66f99815dd12a",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.1/cortya-0.5.1-SHA256SUMS.txt.sig"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sbom",
+                                            "name":  "cortya-0.5.1-sbom.cdx.json",
+                                            "size":  60156,
+                                            "sha256":  "b105a7f7f1b6615f42be39df62217f211b8662dbfdbcac75dd8f263ee6118b32",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.1/cortya-0.5.1-sbom.cdx.json"
+                                        }
+                                    ]
+                     },
+                     {
                          "version":  "0.5.0",
                          "date":  "2026-12-17",
                          "notes_url":  "https://cortya.com/changelog/",
