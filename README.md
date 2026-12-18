@@ -18,6 +18,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - Several sessions per window, with a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and a production safety guard, with no settings files to edit.
 - Themes from other terminals: `cortya theme import` takes a Ghostty theme file or an iTerm2 `.itermcolors` file (readability-checked), and every theme is selectable from the command palette. Ctrl+click opens links programs mark with OSC 8, asking first when the text differs from the target.
+- Shell integration (PowerShell): jump between prompts (Ctrl+Shift+Up/Down), copy the last command's output (Ctrl+Shift+O), and a taskbar flash plus note when a long command finishes in the background.
 - Pane polish: drag dividers with the mouse, Alt+Shift+Z zooms a pane, and split arrangements come back with session restore.
 - Splits: several panes in one window, each with its own session (Alt+Shift+Plus / Minus to split, Alt+Arrows to move, Alt+Shift+Arrows to resize); the sidebar still lists every session.
 - Session restore: Cortya remembers which sessions were open and their folders (and nothing else) and offers to reopen them as new shells at the next start (`sessions.restore`: ask, auto or off).
