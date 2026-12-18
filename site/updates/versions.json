@@ -1,6 +1,81 @@
 {
     "releases":  [
                      {
+                         "version":  "0.12.0",
+                         "date":  "2026-12-18",
+                         "notes_url":  "https://cortya.com/changelog/",
+                         "withdrawn":  false,
+                         "notes_md":  "Cortya 0.12.0 (early alpha, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway).\n\n**Added**\n- Splits (#16). Several panes in one window, each its own session. Alt+Shift+Plus splits the focused pane to the right, Alt+Shift+Minus splits it downward; the new session opens in the same folder and takes focus. Alt+Arrows move focus to the neighbouring pane, Alt+Shift+Arrows move the divider, and clicking in another pane focuses it. Ctrl+Shift+W closes the focused session and its pane; the neighbour takes the freed space. The mouse wheel scrolls the pane under the pointer.\n- Every pane has its own terminal size (programs in it see the right number of columns and rows, resized as you resize the window or the panes) and keeps drawing while it is not focused. The focused pane has a thin accent edge and a solid cursor; the others have hollow cursors.\n- The sidebar still lists every session. Choosing one that is not on screen (or opening a new session with Ctrl+Shift+T) shows it in the focused pane; the session it replaces keeps running and can be brought back from the sidebar.\n- Panes stop at 10 columns by 3 rows and at 16 panes; when there is no room Cortya says so.\n- All ten new keys are settings (`keybindings.split_right`, `split_down`, `focus_left/right/up/down`, `resize_left/right/up/down`) and the palette has Split right, Split down and Focus pane entries.\n- Scripting: `cortya-ctl split [right|down]` splits through the pipe (same switch as opening a session), and `sessions` now says which sessions are on screen (`shown`).\n\n**Known limits**\n- The split layout is not remembered between runs (the sessions and their folders are, see 0.11.0), dividers cannot be dragged with the mouse, there is no pane zoom, and screen readers are not told when focus moves between panes. These are tracked in #32.\n- Alt+Arrows no longer reach programs that use them (the same choice Windows Terminal makes); rebind `keybindings.focus_*` to something else if you need them.\n- Mouse clicks, the wheel and the keys were checked by automated tests of the layout and of a real window driven through `cortya-ctl`, not yet by hand; the hands-on pass is on the manual checklist.\n\nFiles: installer (`-setup.exe`), portable (`-portable.exe`), zip, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
+                         "assets":  [
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "installer",
+                                            "name":  "cortya-0.12.0-windows-x64-setup.exe",
+                                            "size":  4628011,
+                                            "sha256":  "58a2d0ca6c8c41e096f3f567926841eafad432ddc2152742a4729a101844d8ed",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.12.0/cortya-0.12.0-windows-x64-setup.exe",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/58a2d0ca6c8c41e096f3f567926841eafad432ddc2152742a4729a101844d8ed",
+                                                       "status":  "done",
+                                                       "flagged":  4,
+                                                       "total":  69
+                                                   }
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "portable",
+                                            "name":  "cortya-0.12.0-windows-x64-portable.exe",
+                                            "size":  11077632,
+                                            "sha256":  "8e15f2bd1e76205b483214f43479208df502b28fa476d6787b8968958fcf51a3",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.12.0/cortya-0.12.0-windows-x64-portable.exe",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/8e15f2bd1e76205b483214f43479208df502b28fa476d6787b8968958fcf51a3",
+                                                       "status":  "done",
+                                                       "flagged":  4,
+                                                       "total":  68
+                                                   }
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.12.0-windows-x64.zip",
+                                            "size":  4468519,
+                                            "sha256":  "f3accd3dc4142a188e745dff41fcdf5737207299788d6ae0496867290f60fc0d",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.12.0/cortya-0.12.0-windows-x64.zip",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/f3accd3dc4142a188e745dff41fcdf5737207299788d6ae0496867290f60fc0d",
+                                                       "status":  "done",
+                                                       "flagged":  0,
+                                                       "total":  66
+                                                   }
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sums",
+                                            "name":  "cortya-0.12.0-SHA256SUMS.txt",
+                                            "size":  397,
+                                            "sha256":  "7141487b61654cd81f8e3d20b98f52aa22b3a1b6e3dd053dbba2642097297cab",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.12.0/cortya-0.12.0-SHA256SUMS.txt"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sig",
+                                            "name":  "cortya-0.12.0-SHA256SUMS.txt.sig",
+                                            "size":  294,
+                                            "sha256":  "53be7a6aebaac6f40fc6bc1326e35b1e7221f6d33b920d8d1efb6a1da83f7555",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.12.0/cortya-0.12.0-SHA256SUMS.txt.sig"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sbom",
+                                            "name":  "cortya-0.12.0-sbom.cdx.json",
+                                            "size":  60157,
+                                            "sha256":  "c62fbfacec7570473b3faa5d8d86aa00f5fb4222e7773ac1edabed67791ad6bf",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.12.0/cortya-0.12.0-sbom.cdx.json"
+                                        }
+                                    ]
+                     },
+                     {
                          "version":  "0.11.0",
                          "date":  "2026-12-18",
                          "notes_url":  "https://cortya.com/changelog/",
@@ -654,63 +729,6 @@
                                             "size":  60156,
                                             "sha256":  "cd1a78f30a4e9cf9b3cba419cea84021ca5820c9a87f4dc0d693a943f296d613",
                                             "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.5.0/cortya-0.5.0-sbom.cdx.json"
-                                        }
-                                    ]
-                     },
-                     {
-                         "version":  "0.4.0",
-                         "date":  "2026-12-17",
-                         "notes_url":  "https://cortya.com/changelog/",
-                         "withdrawn":  false,
-                         "notes_md":  "Cortya 0.4.0 (Alpha 0, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway).\n\n**Added**\n- Select text that has scrolled out of view. Drag past the top or bottom edge of the window and the view scrolls and the selection grows; holding the pointer still outside the window keeps it scrolling. Copy returns every selected row, including the ones that are off screen. (#13)\n\n**Changed**\n- Scrolling no longer clears a selection. It stays on the same text and is highlighted again when you scroll back to it. Typing, a plain click or resizing the window still clears it.\n- Links on cortya.com that leave the site (GitHub, the roadmap, issues) now open in a new tab. (#17)\n\n**Known limits**\n- When the scrollback is full (the oldest lines are dropped as new ones arrive), a selection that includes the oldest rows can shift. Selections of recent output are not affected.\n\nFiles: installer (`-setup.exe`), portable (`-portable.exe`), zip, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
-                         "assets":  [
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "installer",
-                                            "name":  "cortya-0.4.0-windows-x64-setup.exe",
-                                            "size":  4396540,
-                                            "sha256":  "53e9ae20b49437633c37918508b67612c4e66e65f83adf9a2517aacbc4f1661e",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.4.0/cortya-0.4.0-windows-x64-setup.exe"
-                                        },
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "portable",
-                                            "name":  "cortya-0.4.0-windows-x64-portable.exe",
-                                            "size":  9343488,
-                                            "sha256":  "5f33f068d6a3fad15935ca99153e7eed47083998dd79cefc9adbe38e465a8804",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.4.0/cortya-0.4.0-windows-x64-portable.exe"
-                                        },
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "zip",
-                                            "name":  "cortya-0.4.0-windows-x64.zip",
-                                            "size":  3665607,
-                                            "sha256":  "4d0748885222dfee9d904dee80892f15d21a9bbeff5bcf745aa9031a83cca48c",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.4.0/cortya-0.4.0-windows-x64.zip"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sums",
-                                            "name":  "cortya-0.4.0-SHA256SUMS.txt",
-                                            "size":  393,
-                                            "sha256":  "780b4f4485e11d0a394a68a05a2713038f890c13d525c8d3152a0bd43c809df3",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.4.0/cortya-0.4.0-SHA256SUMS.txt"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sig",
-                                            "name":  "cortya-0.4.0-SHA256SUMS.txt.sig",
-                                            "size":  294,
-                                            "sha256":  "2aac30eabfe9b718e7ecf188e23bf539c93867382206f7b700710257a3693ba8",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.4.0/cortya-0.4.0-SHA256SUMS.txt.sig"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sbom",
-                                            "name":  "cortya-0.4.0-sbom.cdx.json",
-                                            "size":  60156,
-                                            "sha256":  "a0467dba694f320d57477d3b987c53bc3e2b2ed94668741deb3a33f3fc084b3d",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.4.0/cortya-0.4.0-sbom.cdx.json"
                                         }
                                     ]
                      }
