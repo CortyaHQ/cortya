@@ -8,6 +8,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Several sessions per window, each with its own shell, and a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and production safety guard with no settings files to edit.
 - Font fallback (symbols, CJK, emoji) and input method (IME) support.
+- Other agent CLIs (Codex, Gemini, Aider, opencode, Goose) shown as running in the sidebar, status only.
 - Command palette with live, safely saved setting changes, About and Updates pages.
 - Themes: dark, light and high-contrast, automatic light and dark, user theme files with a readability check.
 - Find in scrollback, Ctrl+click on links, confirmation before closing a running program and before pasting several lines into a shell that would run them.
@@ -22,7 +23,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - **AI Connections and Ensemble.** Add your own AI services (Anthropic, OpenAI, xAI, local models) with an API key, then send one request to several of them from inside Cortya. Answers appear side by side, color coded, with cost shown live. Three modes: **Chorus** (everyone answers at once), **Quorum** (independent answers, cross-review, one summary with the disagreements shown) and **Conduct** (an orchestrated discussion that you watch, pause and steer). Keys go in the operating system's credential vault, never in the config file. Engines get no tools or file access in this mode, and every reply is treated as untrusted text. Using a vendor's signed-in command line tool instead of a key is planned later, once it can be done safely and within each vendor's terms.
 - Splits and panes; profiles (shell, colors, font per session); saved layouts and session restore.
 - Shell integration: jump between prompts, select or copy the last command's output, notifications when a long command finishes, desktop notifications.
-- Support for more agents beyond Claude Code, through one adapter interface.
+- Richer status (model, cost, context) for more agents beyond Claude Code, adapter by adapter from each tool's documented hooks or output. (Other agents already show as running in the sidebar.)
 - GPU rendering, with an automatic fallback.
 - Sessions that survive closing the window, and restore of your layout.
 - tmux integration and a scripting API.
