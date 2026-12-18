@@ -8,6 +8,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Several sessions per window, each with its own shell, and a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and production safety guard with no settings files to edit.
 - Font fallback (symbols, CJK, emoji) and input method (IME) support.
+- Themes: dark, light and high-contrast, automatic light and dark, user theme files with a readability check.
 - Find in scrollback, Ctrl+click on links, confirmation before closing a running program and before pasting several lines into a shell that would run them.
 - Keyboard handling that follows the modern kitty keyboard protocol (so tools like Claude Code can tell Shift+Enter and other keys apart) and safe bracketed paste.
 - Installer, portable and zip downloads with signed checksums, SBOM and an update notice.
@@ -25,7 +26,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Sessions that survive closing the window, and restore of your layout.
 - tmux integration and a scripting API.
 - Quick (drop-down) terminal with a global hotkey; background opacity and blur.
-- Theme engine: a theme file format, bundled themes (including a light one) and automatic light and dark.
+- Theme picker and theme import (Ghostty and iTerm2 files) in the settings pane.
 - macOS and Linux builds, tested on real machines.
 - Signed releases (code signing) and automatic updates.
 - Team configuration: shared, signed bundles so a team gets the same terminal.
