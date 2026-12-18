@@ -1,6 +1,6 @@
 # Cortya roadmap
 
-Cortya Alpha 0 (Windows, unsigned) is available at https://cortya.com/download/. This page tracks direction, not dates. Priorities were set from the published feature sets of Ghostty and iTerm2 and a three-model review (Claude, OpenAI and Grok answered independently and largely agreed), then adjusted for Cortya's focus: running several AI agents at once.
+Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.com/download/. This page tracks direction, not dates. Priorities were set from the published feature sets of Ghostty and iTerm2 and a three-model review (Claude, OpenAI and Grok answered independently and largely agreed), then adjusted for Cortya's focus: running several AI agents at once.
 
 ## Built
 - Terminal core on a proven VT engine, with real keyboard, mouse, selection across scrollback and clipboard handling.
@@ -16,11 +16,15 @@ Cortya Alpha 0 (Windows, unsigned) is available at https://cortya.com/download/.
 - Terminal essentials people expect from day one: scrollback search, clickable links (OSC 8 and URL detection), a warning before pasting multiple lines, confirmation before closing a session that is still running, new sessions that start in the current folder, key remapping.
 
 ## Next
-- **AI Connections and the Round Table.** Add your own AI services (Anthropic, OpenAI, xAI, local models) with an API key, then send one request to several of them from inside Cortya. Answers appear side by side, color coded, with cost shown live. Modes: fan-out, a light consensus (independent answers, cross-review, one summary with the disagreements highlighted) and an orchestrated discussion that you can watch, pause and steer. Keys go in the operating system's credential vault, never in the config file. Engines get no tools or file access in this mode, and every reply is treated as untrusted text. Using a vendor's signed-in command line tool instead of a key is planned later, once it can be done safely and within each vendor's terms.
+- **AI Connections and Ensemble.** Add your own AI services (Anthropic, OpenAI, xAI, local models) with an API key, then send one request to several of them from inside Cortya. Answers appear side by side, color coded, with cost shown live. Three modes: **Chorus** (everyone answers at once), **Quorum** (independent answers, cross-review, one summary with the disagreements shown) and **Conduct** (an orchestrated discussion that you watch, pause and steer). Keys go in the operating system's credential vault, never in the config file. Engines get no tools or file access in this mode, and every reply is treated as untrusted text. Using a vendor's signed-in command line tool instead of a key is planned later, once it can be done safely and within each vendor's terms.
 - Splits and panes; profiles (shell, colors, font per session); saved layouts and session restore.
 - Shell integration: jump between prompts, select or copy the last command's output, notifications when a long command finishes, desktop notifications.
+- Support for more agents beyond Claude Code, through one adapter interface.
+- GPU rendering, with an automatic fallback.
+- Sessions that survive closing the window, and restore of your layout.
+- tmux integration and a scripting API.
 - Quick (drop-down) terminal with a global hotkey; background opacity and blur.
-- Theme engine and a first set of bundled themes with automatic light and dark.
+- Theme engine: a theme file format, bundled themes (including a light one) and automatic light and dark.
 - macOS and Linux builds, tested on real machines.
 - Signed releases (code signing) and automatic updates.
 - Team configuration: shared, signed bundles so a team gets the same terminal.
@@ -28,11 +32,8 @@ Cortya Alpha 0 (Windows, unsigned) is available at https://cortya.com/download/.
 - Inline images (kitty graphics, iTerm2 protocol, sixel).
 
 ## Later
-- GPU rendering.
 - Ligatures and OpenType font features controls.
-- Processes that survive closing the window; session persistence across disconnects.
-- tmux integration; a scripting API.
-- Support for more agents beyond Claude Code; shared role presets for the Round Table.
+- Shared role presets for Ensemble.
 - Accessibility (screen readers) review.
 
 ## Principles
