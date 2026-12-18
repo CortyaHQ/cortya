@@ -18,7 +18,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - Several sessions per window, with a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and a production safety guard, with no settings files to edit.
 - Themes from other terminals: `cortya theme import` takes a Ghostty theme file or an iTerm2 `.itermcolors` file (readability-checked), and every theme is selectable from the command palette. Ctrl+click opens links programs mark with OSC 8, asking first when the text differs from the target.
-- AI connections: `cortya ai add` stores your own Anthropic, OpenAI, xAI or OpenAI-compatible (including local) API key in the Windows credential store, tied to its address, with per-run, per-connection and monthly spend limits and `cortya ai test` / `ledger`. The side-by-side view comes later.
+- AI connections: `cortya ai add` stores your own Anthropic, OpenAI, xAI or OpenAI-compatible (including local) API key in the Windows credential store, tied to its address, with per-run, per-connection and monthly spend limits and `cortya ai test` / `ledger`. `cortya ask a,b` sends one prompt to several of them at once (Chorus). The side-by-side window view comes later.
 - Profiles: named shells with their own program, colors and folder, started from the palette or `cortya-ctl new --profile`, and remembered by name across restarts.
 - Output triggers (watch for phrases, flash the taskbar), broadcast input to all panes on screen, and a quick-window global hotkey.
 - Shell integration (PowerShell): jump between prompts (Ctrl+Shift+Up/Down), copy the last command's output (Ctrl+Shift+O), and a taskbar flash plus note when a long command finishes in the background.
