@@ -17,6 +17,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - A terminal built on the Ghostty engine (libghostty-vt) with real keyboard, mouse, selection across scrollback and clipboard handling.
 - Several sessions per window, with a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and a production safety guard, with no settings files to edit.
+- Scripting (off by default): `cortya-ctl` lists and drives sessions over a private, token-protected pipe; each capability (switch, read screen text, close, send input) is its own setting. See [docs/scripting.md](docs/scripting.md).
 - Other agent CLIs (Codex CLI, Gemini CLI, Aider, opencode, Goose) appear in the sidebar while they run (status only; Claude Code keeps its full status).
 - Command palette (Ctrl+Shift+P): every command with its key, and settings you can flip or choose without editing a file (applied live, saved safely), plus About and Updates pages.
 - Themes: dark, light and high-contrast, following the Windows light/dark setting, plus your own theme files (refused if too hard to read).
