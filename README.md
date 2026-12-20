@@ -27,6 +27,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - Session restore: Cortya remembers which sessions were open and their folders (and nothing else) and offers to reopen them as new shells at the next start (`sessions.restore`: ask, auto or off).
 - Scripting (off by default): `cortya-ctl` lists and drives sessions over a private, token-protected pipe; each capability (switch, read screen text, close, send input) is its own setting. See [docs/scripting.md](docs/scripting.md).
 - Other agent CLIs (Codex CLI, Gemini CLI, Aider, opencode, Goose) appear in the sidebar while they run (status only; Claude Code keeps its full status).
+- Settings page (Ctrl+comma, or "Settings" in the palette): tabs for General, Appearance, Keys, Sessions, AI, Agents, Scripting, Updates and Account, and one search across every setting. Each shows its value and whether it is the default, yours, your team's or your administrator's. Switches, choices, numbers, text, keys and lists change in place, apply live and are saved safely to the same config file you can edit by hand. The Updates and Account tabs show the live state.
 - Command palette (Ctrl+Shift+P): every command with its key, and settings you can flip or choose without editing a file (applied live, saved safely), plus About and Updates pages.
 - Themes: dark, light and high-contrast, following the Windows light/dark setting, plus your own theme files (refused if too hard to read).
 - Find in scrollback (Ctrl+Shift+F), Ctrl+click on links, and confirmation before closing a running program or pasting several lines into a shell that would run them.
@@ -35,7 +36,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - AI roles: mark an AI connection as a Voice, Counterpoint or Chair and ask a Counterpoint to look for what is wrong with the Voices' answers (command line; a second opinion, not proof). `cortya open <folder>` starts Cortya in a folder.
 - Signed checksums, an SBOM, and in-app updates: with the installer install, Cortya downloads each new version, checks its size and SHA-256 against the values published on cortya.com and installs it quietly when you close it (you can choose notice-only, or turn the check off entirely).
 
-Not built yet: a settings menu, splits, macOS and Linux, code signing, using several AI services side by side. See the [roadmap](docs/roadmap.md).
+Not built yet: macOS and Linux downloads, code signing, a key recorder and font picker in the settings page, and side-by-side AI answers. See the [roadmap](docs/roadmap.md).
 
 ## Install and verify
 
