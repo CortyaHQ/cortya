@@ -1,10 +1,10 @@
 {
-  "version": "0.23.1",
+  "version": "0.24.0",
   "notes_url": "https://cortya.com/changelog/",
   "download_url": "https://cortya.com/download/",
   "installer": {
-    "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.23.1/cortya-0.23.1-windows-x64-setup.exe",
-    "sha256": "8e5f01fce9c27d01015a19e7a70b30fd212c2dda81894d46998202af7ce5e147",
-    "size": 4522285
+    "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.24.0/cortya-0.24.0-windows-x64-setup.exe",
+    "sha256": "098b9ef93bfbc44f451b2cc797dcb758fcdc79e8d1af08901d7cd64a0a58b36c",
+    "size": 4527042
   }
 }
