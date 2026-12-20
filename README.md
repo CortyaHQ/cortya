@@ -18,7 +18,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - Several sessions per window, with a sidebar showing live agent status, cost and limits.
 - Built-in Claude Code integration: status line and a production safety guard, with no settings files to edit.
 - Themes from other terminals: `cortya theme import` takes a Ghostty theme file or an iTerm2 `.itermcolors` file (readability-checked), and every theme is selectable from the command palette. Ctrl+click opens links programs mark with OSC 8, asking first when the text differs from the target.
-- AI connections: `cortya ai add` stores your own Anthropic, OpenAI, xAI or OpenAI-compatible (including local) API key in the Windows credential store, tied to its address, with per-run, per-connection and monthly spend limits and `cortya ai test` / `ledger`. `cortya ask a,b` sends one prompt to several of them at once (Chorus). The side-by-side window view comes later.
+- AI connections: `cortya ai add` stores your own Anthropic, OpenAI, xAI or OpenAI-compatible (including local) API key in the Windows credential store, tied to its address, with per-run, per-connection and monthly spend limits and `cortya ai test` / `ledger`. `cortya ask a,b` sends one prompt to several of them at once (Chorus). In the window, Ctrl+Shift+A shows the answers side by side, one column per engine with its time and cost, when the window is wide enough (Left and Right switch between side by side and stacked).
 - Profiles: named shells with their own program, colors and folder, started from the palette or `cortya-ctl new --profile`, and remembered by name across restarts.
 - Output triggers (watch for phrases, flash the taskbar), broadcast input to all panes on screen, and a quick-window global hotkey.
 - Shell integration (PowerShell): jump between prompts (Ctrl+Shift+Up/Down), copy the last command's output (Ctrl+Shift+O), and a taskbar flash plus note when a long command finishes in the background.
@@ -36,7 +36,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - AI roles: mark an AI connection as a Voice, Counterpoint or Chair and ask a Counterpoint to look for what is wrong with the Voices' answers (command line; a second opinion, not proof). `cortya open <folder>` starts Cortya in a folder.
 - Signed checksums, an SBOM, and in-app updates: with the installer install, Cortya downloads each new version, checks its size and SHA-256 against the values published on cortya.com and installs it quietly when you close it; the window title always shows the version, and the first start after an update says so (you can choose notice-only, or turn the check off entirely).
 
-Not built yet: macOS and Linux downloads, code signing, a key recorder and font picker in the settings page, and side-by-side AI answers. See the [roadmap](docs/roadmap.md).
+Not built yet: macOS and Linux downloads, code signing, a key recorder and font picker in the settings page. See the [roadmap](docs/roadmap.md).
 
 ## Install and verify
 
