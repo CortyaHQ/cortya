@@ -1,6 +1,6 @@
 # Cortya roadmap
 
-Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.com/download/. This page tracks direction, not dates. What has to be true to move from early alpha to beta and to 1.0.0 is on the [release criteria](release-criteria.md) page. Priorities were set from the published feature sets of Ghostty and iTerm2 and a three-model review (Claude, OpenAI and Grok answered independently and largely agreed), then adjusted for Cortya's focus: running several AI agents at once.
+Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.com/download/. This page tracks direction, not dates. What has to be true to move from early alpha to beta and to 1.0.0 is on the [release criteria](release-criteria.md) page. Priorities are set by Cortya's focus: running several AI agents at once.
 
 ## Built
 - Terminal core on a proven VT engine, with real keyboard, mouse, selection across scrollback and clipboard handling.
@@ -13,7 +13,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Output triggers (watch for phrases in output), broadcast input to all panes on screen, and a quick-window global hotkey.
 - Shell integration for PowerShell: jump between prompts, copy the last command's output, and a taskbar flash plus note when a long command finishes in the background.
 - Pane polish: drag dividers, zoom a pane, and split layouts restored with sessions.
-- Theme import from Ghostty and iTerm2 files, all themes in the command palette, and clickable links that programs mark themselves (OSC 8).
+- Theme import from other terminals' theme files, all themes in the command palette, and clickable links that programs mark themselves (OSC 8).
 - Splits: panes with their own sessions, keyboard split, focus and resize.
 - Session restore: reopen your sessions in their folders after a restart (new shells, folders only, opt-out).
 - Scripting: `cortya-ctl` and a documented pipe protocol, off by default, with a separate switch for each capability.
@@ -29,7 +29,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - More terminal essentials: key remapping from the settings pane.
 
 ## Next
-- **AI Connections and Ensemble.** (Connections and spend limits shipped in 0.18.0 on the command line; asking from inside the window, with a review step and an answers page, shipped in 0.19.0; the side-by-side columns are next.) Add your own AI services (Anthropic, OpenAI, xAI, local models) with an API key, then send one request to several of them from inside Cortya. Answers appear side by side, color coded, with cost shown live. Three modes: **Chorus** (everyone answers at once), **Quorum** (independent answers, cross-review, one summary with the disagreements shown) and **Conduct** (an orchestrated discussion that you watch, pause and steer). Keys go in the operating system's credential vault, never in the config file. Engines get no tools or file access in this mode, and every reply is treated as untrusted text. Using a vendor's signed-in command line tool instead of a key is planned later, once it can be done safely and within each vendor's terms.
+- **AI Connections and Ensemble.** (Connections and spend limits shipped in 0.18.0 on the command line; asking from inside the window, with a review step and an answers page, shipped in 0.19.0; the side-by-side columns are next.) Add your own AI services (hosted services or local models) with an API key, then send one request to several of them from inside Cortya. Answers appear side by side, color coded, with cost shown live. Three modes: **Chorus** (everyone answers at once), **Quorum** (independent answers, cross-review, one summary with the disagreements shown) and **Conduct** (an orchestrated discussion that you watch, pause and steer). Keys go in the operating system's credential vault, never in the config file. Engines get no tools or file access in this mode, and every reply is treated as untrusted text. Using a vendor's signed-in command line tool instead of a key is planned later, once it can be done safely and within each vendor's terms.
 - Font per session and window position in saved layouts.
 - Shell integration beyond PowerShell (cmd, bash and zsh), selecting a command's output with the mouse, and true Windows toast notifications.
 - Richer status (model, cost, context) for more agents beyond Claude Code, adapter by adapter from each tool's documented hooks or output. (Other agents already show as running in the sidebar.)
@@ -40,7 +40,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - macOS and Linux builds with the same features as Windows, tested on real machines ([#44](https://github.com/CortyaHQ/cortya/issues/44)). Linux already builds, passes its tests and opens a window in automated builds; macOS builds and passes its tests; downloads appear only after testing on real machines.
 - Signed releases (code signing) and automatic updates.
 - Output trigger actions beyond a flash (highlight, per-trigger commands), a drop-down quick terminal with background opacity and blur.
-- Inline images (kitty graphics, iTerm2 protocol, sixel).
+- Inline images (common terminal image protocols and sixel).
 - Ensemble roles ([#43](https://github.com/CortyaHQ/cortya/issues/43)): mark each AI connection as a Voice (consensus), a Counterpoint (an adversarial model that challenges the answer on security, correctness and cost, with evidence) or the Chair (writes the summary), and choose the model per service. Teams can set and lock the lineup. Later: checking claims by running tests, a Counterpoint review before a command or an agent's plan runs, local models as a private Counterpoint.
 - Editor integration ([#42](https://github.com/CortyaHQ/cortya/issues/42)): a `cortya://` link and `cortya open` / `cortya ask` commands for any editor; a VS Code extension (also Cursor and Windsurf) to open a folder in Cortya and ask the models about a selection, file or problem; Cortya sessions offered to editor-based agents through MCP (off by default); then JetBrains.
 - Account panel ([#41](https://github.com/CortyaHQ/cortya/issues/41)): Settings shows your terminal's ID, user, email, account type and sync state (read-only), with a Sync now button. Optional sync of your settings across your own machines, off until you turn it on, with per-category switches, history and per-machine pins; API keys do not sync by default.
