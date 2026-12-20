@@ -1,6 +1,67 @@
 {
     "releases":  [
                      {
+                         "version":  "0.23.0",
+                         "date":  "2026-12-20",
+                         "notes_url":  "https://cortya.com/changelog/",
+                         "withdrawn":  false,
+                         "notes_md":  "Cortya 0.23.0 (early alpha, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway).\n\n**Added**\n- A Settings page (#20). Press Ctrl+comma, or choose \"Settings\" in the command palette (Ctrl+Shift+P). Tabs along the top (General, Appearance, Keys, Sessions, AI, Agents, Scripting, Updates, Account) switch with Left and Right; typing searches every setting on every tab at once. Each setting shows its current value and whether it is the default, yours, your team\u0027s or your administrator\u0027s. Enter flips a switch, steps through the choices (theme, theme mode, cursor style...) or lets you type a number, name, key or list; an empty value goes back to the default. Changes apply right away and are saved to the same config file you can edit by hand; a value that does not fit is refused with a reason and nothing is written. Settings an administrator or team has set are shown as locked and say who set them.\n- The Updates tab shows the installed version, whether a newer one is known and where the download stands, with \"Check for updates now\" and \"Install update when I close Cortya\", and the two update settings. The Account tab shows your install ID and what, if anything, is managed.\n- The key for the Settings page can be changed (Key: settings, default Ctrl+comma).\n\nFiles: installer (`-setup.exe`), zip, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
+                         "assets":  [
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.23.0-windows-x64.zip",
+                                            "size":  3799507,
+                                            "sha256":  "f9b73c3088f0a81731798028e9cdc7a29984a560c140d5d41a1e922aa80c4b8a",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.23.0/cortya-0.23.0-windows-x64.zip",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/f9b73c3088f0a81731798028e9cdc7a29984a560c140d5d41a1e922aa80c4b8a",
+                                                       "status":  "done",
+                                                       "flagged":  0,
+                                                       "total":  67
+                                                   }
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "installer",
+                                            "name":  "cortya-0.23.0-windows-x64-setup.exe",
+                                            "size":  4523418,
+                                            "sha256":  "2ec4abb91c393e57b0738ca9b6edc287fdb0f135f1c362df99893233fe466add",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.23.0/cortya-0.23.0-windows-x64-setup.exe",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/2ec4abb91c393e57b0738ca9b6edc287fdb0f135f1c362df99893233fe466add",
+                                                       "status":  "done",
+                                                       "flagged":  4,
+                                                       "total":  69
+                                                   }
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sums",
+                                            "name":  "cortya-0.23.0-SHA256SUMS.txt",
+                                            "size":  292,
+                                            "sha256":  "a8d59c583195d1ab8de0dd07c7df683d156cf3ded9d3bce187acbb822e73e789",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.23.0/cortya-0.23.0-SHA256SUMS.txt"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sig",
+                                            "name":  "cortya-0.23.0-SHA256SUMS.txt.sig",
+                                            "size":  294,
+                                            "sha256":  "368993ea09c892274f86d8faf1f7cfe7ccf85f2d18fd2f614762e5e991598c9c",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.23.0/cortya-0.23.0-SHA256SUMS.txt.sig"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sbom",
+                                            "name":  "cortya-0.23.0-sbom.cdx.json",
+                                            "size":  68020,
+                                            "sha256":  "62fdaf93b964851e0c69b743aa59733a75a2c6e22522869b62bb5f7a3fc4170d",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.23.0/cortya-0.23.0-sbom.cdx.json"
+                                        }
+                                    ]
+                     },
+                     {
                          "version":  "0.22.0",
                          "date":  "2026-12-20",
                          "notes_url":  "https://cortya.com/changelog/",
@@ -630,81 +691,6 @@
                                             "size":  60157,
                                             "sha256":  "362cd20e1a2a0117ffc17107ab7edb4444cb06deb66570a95c68dda7fa0ef282",
                                             "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.16.0/cortya-0.16.0-sbom.cdx.json"
-                                        }
-                                    ]
-                     },
-                     {
-                         "version":  "0.15.0",
-                         "date":  "2026-12-18",
-                         "notes_url":  "https://cortya.com/changelog/",
-                         "withdrawn":  false,
-                         "notes_md":  "Cortya 0.15.0 (early alpha, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway).\n\n**Added: shell integration for PowerShell**\n- Jump between prompts: Ctrl+Shift+Up and Ctrl+Shift+Down scroll to the previous and next command prompt (past the last one goes to the bottom). Both are in the command palette and are settings (`keybindings.prompt_prev`, `prompt_next`).\n- Copy the last command\u0027s output: Ctrl+Shift+O copies what the last finished command printed (`keybindings.copy_last_output`). Selecting a command\u0027s output by hand is no longer needed.\n- Long-command alert: when a command that ran at least `notifications.long_command_seconds` (default 15, 0 turns it off) finishes while Cortya is in the background or you are in another session, the taskbar button flashes and a note names the session and the exit code. This is a taskbar flash and an in-app note; true Windows toast notifications are a separate item.\n- Scripting: `cortya-ctl last-output \u003cid\u003e` (needs `allow_read_text`) and `cortya-ctl prompt prev|next` (needs `allow_navigate`).\n\n**How it works, and what it touches**\n- The automatically chosen PowerShell gets a longer start-up wrapper around your prompt. It adds the standard prompt marks (OSC 133) and one numbers-only report per finished command (exit code, milliseconds). Your prompt function, profile and tools such as oh-my-posh and Starship are untouched, and a failure inside the wrapper is swallowed so the prompt never breaks. It also adds a small Enter-key handler that marks where output starts, only when Enter is still PowerShell\u0027s default binding; if you rebound Enter it is left alone and last-output falls back to everything after the prompt line.\n- `shell.integration = \"off\"` turns all of it off. A shell you configure yourself is never changed. cmd and other shells are not instrumented yet.\n\n**Known limits**\n- PowerShell only. The exit code is 0 or 1, or the program\u0027s own code after a native command.\n- A prompt that prints several lines can include its extra lines in \"copy last output\" if Enter was rebound (see above).\n- Output that was cleared (`cls`) or has scrolled out of the scrollback cannot be copied.\n- True toast notifications, and notifications for programs other than PowerShell, are not done.\n\nFiles: installer (`-setup.exe`), portable (`-portable.exe`), zip, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
-                         "assets":  [
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "installer",
-                                            "name":  "cortya-0.15.0-windows-x64-setup.exe",
-                                            "size":  4674654,
-                                            "sha256":  "a8b779959351116d29980824c510e05a60a3efc55c3da981263ac8db3157d0ef",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.15.0/cortya-0.15.0-windows-x64-setup.exe",
-                                            "vt":  {
-                                                       "link":  "https://www.virustotal.com/gui/file/a8b779959351116d29980824c510e05a60a3efc55c3da981263ac8db3157d0ef",
-                                                       "status":  "done",
-                                                       "flagged":  4,
-                                                       "total":  68
-                                                   }
-                                        },
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "portable",
-                                            "name":  "cortya-0.15.0-windows-x64-portable.exe",
-                                            "size":  11215872,
-                                            "sha256":  "a05d62518d0b37a7e971d654b5090b8b8b04e7a3c86b3d756a06610c511da28f",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.15.0/cortya-0.15.0-windows-x64-portable.exe",
-                                            "vt":  {
-                                                       "link":  "https://www.virustotal.com/gui/file/a05d62518d0b37a7e971d654b5090b8b8b04e7a3c86b3d756a06610c511da28f",
-                                                       "status":  "done",
-                                                       "flagged":  3,
-                                                       "total":  69
-                                                   }
-                                        },
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "zip",
-                                            "name":  "cortya-0.15.0-windows-x64.zip",
-                                            "size":  4533481,
-                                            "sha256":  "ad488df1ad895646c61bb0369b422f227462351f0439be7b9f98bd1a5df186ab",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.15.0/cortya-0.15.0-windows-x64.zip",
-                                            "vt":  {
-                                                       "link":  "https://www.virustotal.com/gui/file/ad488df1ad895646c61bb0369b422f227462351f0439be7b9f98bd1a5df186ab",
-                                                       "status":  "done",
-                                                       "flagged":  0,
-                                                       "total":  66
-                                                   }
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sums",
-                                            "name":  "cortya-0.15.0-SHA256SUMS.txt",
-                                            "size":  397,
-                                            "sha256":  "3225ffa56baefe7f2e5936dcd65b679d931812b75cd4d5c52e36e3757d245ad6",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.15.0/cortya-0.15.0-SHA256SUMS.txt"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sig",
-                                            "name":  "cortya-0.15.0-SHA256SUMS.txt.sig",
-                                            "size":  294,
-                                            "sha256":  "200a6848c2554c34a3c553fe4e798cd7ecbc80a479787fa887962d64771ba13c",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.15.0/cortya-0.15.0-SHA256SUMS.txt.sig"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sbom",
-                                            "name":  "cortya-0.15.0-sbom.cdx.json",
-                                            "size":  60157,
-                                            "sha256":  "adfbf77b88395429e09581c92701d9107337f06da58f83145cb464895e4bf00c",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.15.0/cortya-0.15.0-sbom.cdx.json"
                                         }
                                     ]
                      }
