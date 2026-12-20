@@ -34,7 +34,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - Symbols, CJK and emoji from fallback fonts; input method (IME) support.
 - Portable, layered configuration with export and import, an optional administrator-managed settings file whose settings are enforced, and a read-only Account panel (`cortya account`).
 - AI roles: mark an AI connection as a Voice, Counterpoint or Chair and ask a Counterpoint to look for what is wrong with the Voices' answers (command line; a second opinion, not proof). `cortya open <folder>` starts Cortya in a folder.
-- Signed checksums, an SBOM, and in-app updates: with the installer install, Cortya downloads each new version, checks its size and SHA-256 against the values published on cortya.com and installs it quietly when you close it (you can choose notice-only, or turn the check off entirely).
+- Signed checksums, an SBOM, and in-app updates: with the installer install, Cortya downloads each new version, checks its size and SHA-256 against the values published on cortya.com and installs it quietly when you close it; the window title always shows the version, and the first start after an update says so (you can choose notice-only, or turn the check off entirely).
 
 Not built yet: macOS and Linux downloads, code signing, a key recorder and font picker in the settings page, and side-by-side AI answers. See the [roadmap](docs/roadmap.md).
 
