@@ -22,7 +22,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - Profiles: named shells with their own program, colors and folder, started from the palette or `cortya-ctl new --profile`, and remembered by name across restarts.
 - Output triggers (watch for phrases, flash the taskbar), broadcast input to all panes on screen, and a quick-window global hotkey.
 - Shell integration (PowerShell): jump between prompts (Ctrl+Shift+Up/Down), copy the last command's output (Ctrl+Shift+O), and a taskbar flash plus note when a long command finishes in the background.
-- Pane polish: drag dividers with the mouse, Alt+Shift+Z zooms a pane, and split arrangements come back with session restore.
+- Pane polish: drag dividers with the mouse, drag the sidebar's edge to resize it (saved as `sidebar.width`; a locked width stays put), Alt+Shift+Z zooms a pane, and split arrangements come back with session restore.
 - Splits: several panes in one window, each with its own session (Alt+Shift+Plus / Minus to split, Alt+Arrows to move, Alt+Shift+Arrows to resize); the sidebar still lists every session.
 - Session restore: Cortya remembers which sessions were open and their folders (and nothing else) and offers to reopen them as new shells at the next start (`sessions.restore`: ask, auto or off).
 - Scripting (off by default): `cortya-ctl` lists and drives sessions over a private, token-protected pipe; each capability (switch, read screen text, close, send input) is its own setting. See [docs/scripting.md](docs/scripting.md).
