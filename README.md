@@ -34,6 +34,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - Symbols, CJK and emoji from fallback fonts; input method (IME) support.
 - Portable, layered configuration with export and import, an optional administrator-managed settings file whose settings are enforced, and a read-only Account panel (`cortya account`).
 - AI connections in the window: the Settings AI tab (Ctrl+comma) lists your connections and adds, tests, changes the model or role of, replaces the key of, and removes them, with the key typed hidden and kept only in the credential store.
+- Your own signed-in Claude Code as an engine, with no key: `cortya ai add NAME --provider claude-code` (or the Settings AI tab). It runs on your computer with its tools off and answers in text only, counts against your own plan, and Cortya never sees its sign-in.
 - AI roles: mark an AI connection as a Voice, Counterpoint or Chair and ask a Counterpoint to look for what is wrong with the Voices' answers (command line; a second opinion, not proof). `cortya open <folder>` starts Cortya in a folder.
 - Signed checksums, an SBOM, and in-app updates: with the installer install, Cortya downloads each new version, checks its size and SHA-256 against the values published on cortya.com and installs it quietly when you close it; the window title always shows the version, and the first start after an update says so (you can choose notice-only, or turn the check off entirely).
 
