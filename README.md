@@ -31,7 +31,8 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - Themes: dark, light and high-contrast, following the Windows light/dark setting, plus your own theme files (refused if too hard to read).
 - Find in scrollback (Ctrl+Shift+F), Ctrl+click on links, and confirmation before closing a running program or pasting several lines into a shell that would run them.
 - Symbols, CJK and emoji from fallback fonts; input method (IME) support.
-- Portable, layered configuration with export and import.
+- Portable, layered configuration with export and import, an optional administrator-managed settings file whose settings are enforced, and a read-only Account panel (`cortya account`).
+- AI roles: mark an AI connection as a Voice, Counterpoint or Chair and ask a Counterpoint to look for what is wrong with the Voices' answers (command line; a second opinion, not proof). `cortya open <folder>` starts Cortya in a folder.
 - Signed checksums, an SBOM, and in-app updates: with the installer install, Cortya downloads each new version, checks its size and SHA-256 against the values published on cortya.com and installs it quietly when you close it (you can choose notice-only, or turn the check off entirely).
 
 Not built yet: a settings menu, splits, macOS and Linux, code signing, using several AI services side by side. See the [roadmap](docs/roadmap.md).
