@@ -39,7 +39,8 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - A visual theme picker with live preview in the settings pane.
 - macOS and Linux builds, tested on real machines.
 - Signed releases (code signing) and automatic updates.
-- Team configuration: shared, signed bundles so a team gets the same terminal.
+- Teams (planned, after the beta features): shared, signed configuration so a team gets the same terminal; an admin console to invite people, manage connections centrally, set budgets and model rules, and see usage and spend by person, project and session; each install has its own identity and reports nothing unless you or your team admin turn it on, and you can always see exactly what is reported. Provider keys are meant to stay with the admin, not on every laptop.
+- Editor integration: open a folder in Cortya and ask the models about a selection, file or problem from VS Code (and its forks such as Cursor), then JetBrains; Cortya is also planned to offer its sessions to editor-based agents through MCP, off by default.
 - Output trigger actions beyond a flash (highlight, per-trigger commands), a drop-down quick terminal with background opacity and blur.
 - Inline images (kitty graphics, iTerm2 protocol, sixel).
 
