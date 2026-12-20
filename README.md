@@ -2,7 +2,7 @@
 
 The orchestrator terminal: a cross-platform terminal built around agent sessions, for people who build platforms.
 
-**Status: early alpha for Windows, available at [cortya.com/download](https://cortya.com/download/). Unsigned build; macOS and Linux are planned.**
+**Status: early alpha for Windows, available at [cortya.com/download](https://cortya.com/download/). Unsigned build. macOS and Linux build and pass automated tests but are not offered for download until tested on real machines.**
 
 This repository is the public home of Cortya: releases, documentation, the roadmap and feedback. Development happens in a private repository.
 
@@ -32,13 +32,13 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - Find in scrollback (Ctrl+Shift+F), Ctrl+click on links, and confirmation before closing a running program or pasting several lines into a shell that would run them.
 - Symbols, CJK and emoji from fallback fonts; input method (IME) support.
 - Portable, layered configuration with export and import.
-- Signed checksums, an SBOM, and an update notice (one request to cortya.com, which you can turn off).
+- Signed checksums, an SBOM, and in-app updates: with the installer install, Cortya downloads each new version, checks its size and SHA-256 against the values published on cortya.com and installs it quietly when you close it (you can choose notice-only, or turn the check off entirely).
 
 Not built yet: a settings menu, splits, macOS and Linux, code signing, using several AI services side by side. See the [roadmap](docs/roadmap.md).
 
 ## Install and verify
 
-- Download from [cortya.com/download](https://cortya.com/download/): installer, portable executable or zip.
+- Download from [cortya.com/download](https://cortya.com/download/): installer or zip (the zip is portable: extract it anywhere and run it).
 - Or with [Scoop](https://scoop.sh): `scoop bucket add cortya https://github.com/CortyaHQ/cortya` then `scoop install cortya`.
 - Every file's SHA-256 is on the download page. Each release also has a signed checksum list and an SBOM; the signing key and the verify command are on [cortya.com/security](https://cortya.com/security/).
 - Report a vulnerability privately: see [SECURITY.md](SECURITY.md).

@@ -22,10 +22,9 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Themes: dark, light and high-contrast, automatic light and dark, user theme files with a readability check.
 - Find in scrollback, Ctrl+click on links, confirmation before closing a running program and before pasting several lines into a shell that would run them.
 - Keyboard handling that follows the modern kitty keyboard protocol (so tools like Claude Code can tell Shift+Enter and other keys apart) and safe bracketed paste.
-- Installer, portable and zip downloads with signed checksums, SBOM and an update notice.
+- Installer and zip downloads (the zip is the portable option) with signed checksums, SBOM and in-app updates for installer installs.
 
 ## Now
-- In-app product updates ([#46](https://github.com/CortyaHQ/cortya/issues/46)): choose off, notify or automatic. Automatic downloads the new installer in the background, checks its SHA-256 against the value published on cortya.com and installs it when you close Cortya, so you never have to track versions. Installer installs only; the Updates page shows installed and latest version and the state of any download.
 - Settings pane: search, text fields, a key recorder and a font picker with live preview, built with screen-reader support. (The command palette, safe setting changes, About and Updates pages are already built.) Everything it changes is the same config file you can edit by hand.
 - More terminal essentials: key remapping from the settings pane.
 
