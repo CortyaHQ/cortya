@@ -25,6 +25,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Installer, portable and zip downloads with signed checksums, SBOM and an update notice.
 
 ## Now
+- In-app product updates ([#46](https://github.com/CortyaHQ/cortya/issues/46)): choose off, notify or automatic. Automatic downloads the new installer in the background, checks its SHA-256 against the value published on cortya.com and installs it when you close Cortya, so you never have to track versions. Installer installs only; the Updates page shows installed and latest version and the state of any download.
 - Settings pane: search, text fields, a key recorder and a font picker with live preview, built with screen-reader support. (The command palette, safe setting changes, About and Updates pages are already built.) Everything it changes is the same config file you can edit by hand.
 - More terminal essentials: key remapping from the settings pane.
 
@@ -38,7 +39,8 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - tmux integration (control mode, after splits).
 - A visual theme picker with live preview in the settings pane.
 - macOS and Linux builds with the same features as Windows, tested on real machines ([#44](https://github.com/CortyaHQ/cortya/issues/44)). Linux already builds, passes its tests and opens a window in automated builds; macOS builds and passes its tests; downloads appear only after testing on real machines.
-- Signed releases (code signing) and automatic updates.
+- Signed releases (code signing); the in-app updater will also check the signature before installing.
+- Settings updates and contexts ([#47](https://github.com/CortyaHQ/cortya/issues/47)): a second kind of update next to product updates. Cortya compares its version with the current release and its local settings with the central ones. Individuals choose whether to enroll in settings sync and how product updates happen; team and enterprise admins set the managed settings. Personal and team or enterprise contexts are switchable and kept separate, so if team access ends the personal account and its data stay with the person.
 - Output trigger actions beyond a flash (highlight, per-trigger commands), a drop-down quick terminal with background opacity and blur.
 - Inline images (the kitty graphics and iTerm2 image protocols, and sixel; compatibility only).
 - Ensemble roles ([#43](https://github.com/CortyaHQ/cortya/issues/43)): mark each AI connection as a Voice (consensus), a Counterpoint (an adversarial model that challenges the answer on security, correctness and cost, with evidence) or the Chair (writes the summary), and choose the model per service. Teams can set and lock the lineup. Later: checking claims by running tests, a Counterpoint review before a command or an agent's plan runs, local models as a private Counterpoint.
