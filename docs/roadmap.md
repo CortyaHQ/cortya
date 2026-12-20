@@ -37,12 +37,15 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Sessions that survive closing the window (restore of folders is in 0.11.0).
 - tmux integration (control mode, after splits).
 - A visual theme picker with live preview in the settings pane.
-- macOS and Linux builds, tested on real machines.
+- macOS and Linux builds with the same features as Windows, tested on real machines ([#44](https://github.com/CortyaHQ/cortya/issues/44)). Linux already builds, passes its tests and opens a window in automated builds; macOS builds and passes its tests; downloads appear only after testing on real machines.
 - Signed releases (code signing) and automatic updates.
-- Teams (planned, after the beta features): shared, signed configuration so a team gets the same terminal; an admin console to invite people, manage connections centrally, set budgets and model rules, and see usage and spend by person, project and session; each install has its own identity and reports nothing unless you or your team admin turn it on, and you can always see exactly what is reported. Provider keys are meant to stay with the admin, not on every laptop.
-- Editor integration: open a folder in Cortya and ask the models about a selection, file or problem from VS Code (and its forks such as Cursor), then JetBrains; Cortya is also planned to offer its sessions to editor-based agents through MCP, off by default.
 - Output trigger actions beyond a flash (highlight, per-trigger commands), a drop-down quick terminal with background opacity and blur.
 - Inline images (kitty graphics, iTerm2 protocol, sixel).
+- Ensemble roles ([#43](https://github.com/CortyaHQ/cortya/issues/43)): mark each AI connection as a Voice (consensus), a Counterpoint (an adversarial model that challenges the answer on security, correctness and cost, with evidence) or the Chair (writes the summary), and choose the model per service. Teams can set and lock the lineup. Later: checking claims by running tests, a Counterpoint review before a command or an agent's plan runs, local models as a private Counterpoint.
+- Editor integration ([#42](https://github.com/CortyaHQ/cortya/issues/42)): a `cortya://` link and `cortya open` / `cortya ask` commands for any editor; a VS Code extension (also Cursor and Windsurf) to open a folder in Cortya and ask the models about a selection, file or problem; Cortya sessions offered to editor-based agents through MCP (off by default); then JetBrains.
+- Account panel ([#41](https://github.com/CortyaHQ/cortya/issues/41)): Settings shows your terminal's ID, user, email, account type and sync state (read-only), with a Sync now button. Optional sync of your settings across your own machines, off until you turn it on, with per-category switches, history and per-machine pins; API keys do not sync by default.
+- Managed settings ([#40](https://github.com/CortyaHQ/cortya/issues/40)): admins deploy settings to a team and decide which are enforced and which users may change; a managed file at a standard location for Intune, GPO and Jamf, signed settings bundles, and console push with rollback and staged rollout.
+- Teams ([#39](https://github.com/CortyaHQ/cortya/issues/39), planned after the beta features, for teams of up to about 50): each install has its own ID; an admin console to invite people, see every terminal with its last sync and versions, and see AI usage and spend by person, project and session; a central AI gateway so provider keys stay with the admin and are rotated centrally; budgets, model rules and an audit log. Nothing is reported unless you or your team admin turn it on, and you can always see exactly what is reported.
 
 ## Later
 - Ligatures and OpenType font features controls.
