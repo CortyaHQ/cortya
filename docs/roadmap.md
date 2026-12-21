@@ -25,7 +25,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Installer and zip downloads (the zip is the portable option) with signed checksums, SBOM and in-app updates for installer installs.
 
 ## Now
-- Settings page ([#20](https://github.com/CortyaHQ/cortya/issues/20)): (built in 0.23.0: category tabs, search across every setting, in-place switches, choices, numbers, text, keys and lists with where each value comes from, locked settings explained, and live Updates and Account tabs; the command palette, safe setting changes, About and Updates pages came earlier) still to come: a key recorder, a font picker with live preview, and screen-reader support checked with real screen readers. Everything it changes is the same config file you can edit by hand.
+- Settings page ([#20](https://github.com/CortyaHQ/cortya/issues/20)): (built in 0.23.0: category tabs, search across every setting, in-place switches, choices, numbers, text, keys and lists with where each value comes from, locked settings explained, and live Updates and Account tabs; the command palette, safe setting changes, About and Updates pages came earlier) a key recorder and a font picker with live font changes shipped in 0.28.0) still to come: a theme preview, and screen-reader support checked with real screen readers. Everything it changes is the same config file you can edit by hand.
 - More terminal essentials: key remapping from the settings pane.
 
 ## Next
