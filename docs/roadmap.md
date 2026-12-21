@@ -17,6 +17,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Splits: panes with their own sessions, keyboard split, focus and resize.
 - Session restore: reopen your sessions in their folders after a restart (new shells, folders only, opt-out).
 - A configuration guide for people and AI assistants on cortya.com, generated from the app, with `cortya config --schema/--get/--set/--unset` and live reload of config-file edits ([#54](https://github.com/CortyaHQ/cortya/issues/54)).
+- A theme picker with live preview in the palette and Settings ([#56](https://github.com/CortyaHQ/cortya/issues/56); a picker with color swatches is still to come).
 - Built-in help: `cortya --help`, `cortya --version`, and Help entries in the palette and Settings ([#55](https://github.com/CortyaHQ/cortya/issues/55)).
 - Scripting: `cortya-ctl` and a documented pipe protocol, off by default, with a separate switch for each capability.
 - Other agent CLIs (Codex, Gemini, Aider, opencode, Goose) shown as running in the sidebar, status only.
@@ -38,7 +39,6 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - GPU rendering, with an automatic fallback. Measured first (see [#24](https://github.com/CortyaHQ/cortya/issues/24)): at normal window sizes the current renderer is fast enough, so this waits until a very large window feels slow or an effect needs it; row-level redraw is the cheaper step to try first.
 - Sessions that survive closing the window (restore of folders is in 0.11.0).
 - tmux integration (control mode, after splits).
-- A visual theme picker with live preview in the settings page (themes can already be stepped through there and in the palette).
 - macOS and Linux builds with the same features as Windows, tested on real machines ([#44](https://github.com/CortyaHQ/cortya/issues/44)). Linux already builds, passes its tests and opens a window in automated builds; macOS builds and passes its tests; downloads appear only after testing on real machines.
 - Signed releases (code signing); the in-app updater will also check the signature before installing.
 - Settings updates and contexts ([#47](https://github.com/CortyaHQ/cortya/issues/47)): a second kind of update next to product updates. Cortya compares its version with the current release and its local settings with the central ones. Individuals choose whether to enroll in settings sync and how product updates happen; team and enterprise admins set the managed settings. Personal and team or enterprise contexts are switchable and kept separate, so if team access ends the personal account and its data stay with the person.
