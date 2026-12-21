@@ -5,10 +5,11 @@
 - All guides: https://cortya.com/docs/
 - Configure Cortya (settings, config file, keys, commands): https://cortya.com/docs/configuration.md
 - Scripting Cortya (cortya-ctl and its pipe protocol): https://cortya.com/docs/scripting.md
+- Ensemble (ask several AI models, Quorum, Conduct; its settings): https://cortya.com/docs/ensemble.md
 - The same as a web page: https://cortya.com/docs/configuration/
 - Every setting as JSON: https://cortya.com/docs/config-schema.json
 - Download and verify: https://cortya.com/download/
 - Security and reporting: https://cortya.com/security/
 - Release notes: https://cortya.com/changelog/
 
-Current version: 0.39.0. To change a setting: cortya config --set KEY VALUE (see the configuration page for rules).
+Current version: 0.40.0. To change a setting: cortya config --set KEY VALUE (see the configuration page for rules).

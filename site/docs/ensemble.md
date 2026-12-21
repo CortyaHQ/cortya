@@ -1,0 +1,78 @@
+# Ensemble: ask several AI models and compare
+
+Ensemble lets you put one question to several AI services you already pay for, then compare, cross-check and summarise what they say. It is new and used from the command line (the in-window version comes later). It is a second opinion, not proof: models can all be wrong together, so check what matters before acting.
+
+Cortya has no AI of its own and no account. Every call goes straight from your computer to the service you chose, with your own key.
+
+## Your connections and keys
+
+A connection is a named link to one AI service and model (Anthropic, OpenAI, xAI, or any service or local model that speaks the OpenAI style of API).
+
+```
+cortya ai add claude --provider anthropic --model claude-haiku-5-5
+cortya ai list
+cortya ai test claude
+```
+
+The key is read from the keyboard or a pipe and goes into the operating system's credential store, tied to the service's address. It is never written to a settings file, never exported by `cortya config --export`, and never sent anywhere but its own service. Settings hold connection names only.
+
+## Roles
+
+Each connection has a role: **Voice** (answers the question), **Counterpoint** (looks for what is wrong with the Voices' answers) or **Chair** (writes the report). Change one with `cortya ai role NAME voice|counterpoint|chair`, and the model with `cortya ai model NAME MODEL`.
+
+## Chorus: ask several at once
+
+```
+cortya ask claude,openai
+cortya ask claude,openai --counterpoint grok --lens security
+```
+
+Type the question or pipe it in. Cortya shows who will receive it and the most it can cost, and asks first. From a pipe, `--yes` is required. A Counterpoint must be a different connection from the Voices; the lenses are correctness, security, privacy, performance and maintainability.
+
+## Quorum: blind cross-review and a Chair's report
+
+```
+cortya quorum claude,openai,grok --chair grok
+```
+
+1. The Voices answer on their own.
+2. Each Voice reviews the other answers without knowing who wrote them (names removed, order shuffled for each reviewer) and gives each a verdict: **APPROVE**, **REVISE** or **REJECT**. Anything a reviewer does not say clearly counts as unreadable, never as approval.
+3. Cortya counts the tally itself, so it does not depend on any model, and labels the result consensus, mixed, contested or unclear.
+4. The Chair writes a short report: agreement, disagreement, confidence and next step.
+
+A Quorum takes 2 to 5 Voices. The Chair should be a different connection from the Voices, because a model should not judge its own answer; Cortya warns when it is the same.
+
+## Conduct: a capped discussion
+
+```
+cortya conduct claude,openai --chair grok --turns 4 --role claude="the user's advocate" --role openai="the maintainer"
+```
+
+Participants take turns in a fixed order, at most 8 turns and 4 participants. Each turn sees only the topic, its own role, a rolling summary and the latest messages, never the whole transcript, so the cost does not grow with the square of the turns. The Chair keeps the summary and writes the conclusion.
+
+## Cost and safety
+
+- Before anything is sent, Cortya shows who gets the text and an upper bound on the cost. Quorum and Conduct also stop before a dollar budget you set (default $0.50), keeping the Chair's step in reserve.
+- A price Cortya does not know stops the run before anything is sent. If the built-in price table is old, you are told.
+- Your monthly and per-connection limits in Settings still apply to every call (`cortya ai ledger` shows the spend).
+- The question is scanned for things that look like secrets before it is sent, and you are asked first.
+- Everything a model says is treated as untrusted text: cleaned, shown as text, quoted to the next model as data, and never run or sent to the terminal.
+- `cortya ai verdicts` shows how often each reviewer has approved, asked for a revision or rejected. A reviewer that almost always says the same thing tells you little.
+
+## Settings
+
+Everything above can be set once instead of typed each time, in Settings under AI, with `cortya config --set`, in the config file, in a team base file or in an administrator's managed file (which can lock any of them). Command-line flags override the settings for one run; a locked setting cannot be overridden, and a locked number is a ceiling. The full list, with defaults, is below and in the [configuration guide](https://cortya.com/docs/configuration/).
+
+| Setting | What it is | Default |
+|---|---|---|
+| `ai.limit_connection_cents` | The most one AI connection may cost in a calendar month, by this computer's own count. 1000 = $10.00 (whole number, 0 to 1000000) | `1000` |
+| `ai.limit_month_cents` | The most all AI connections together may cost in a calendar month, by this computer's own count (approximate). 2500 = $25.00 (whole number, 0 to 1000000) | `2500` |
+| `ai.limit_run_cents` | The most one AI run may cost, counting the worst case of each call before it is sent. 100 = $1.00. Local to this computer; also set limits at each provider (whole number, 0 to 100000) | `100` |
+| `ai.max_engines` | How many AI connections one Ensemble run may use at once (1 to 6). More engines cost more and take longer (whole number, 1 to 6) | `3` |
+| `ensemble.budget_cents` | The most one Quorum or Conduct may cost, checked before each step against the worst case. 50 = $0.50. A command-line --max-dollars can lower it; if your team or administrator locks it, it cannot be raised. The AI limits above still apply too (whole number, 1 to 5000) | `50` |
+| `ensemble.chair` | The connection (its name from cortya ai list) that writes the report for Quorum and Conduct. Empty uses the one connection set to the chair role. A different connection from the Voices is better, because a model should not judge its own answer. Only the name is stored here, never a key (text) | `(empty)` |
+| `ensemble.conduct_roles` | The angle each participant takes in a Conduct, one entry per connection, written name=text. Example: ["grok=the skeptic", "claude=the user's advocate"]. Each is limited to 200 characters (list of text) | `(empty)` |
+| `ensemble.conduct_turns` | How many turns a Conduct discussion takes (1 to 8) (whole number, 1 to 8) | `4` |
+| `ensemble.max_tokens` | The longest answer each Voice may give in a Quorum. Longer answers cost more; models that think before answering need room, so very small values may give empty answers (whole number, 16 to 4096) | `1024` |
+| `ensemble.verdict_log` | Keep a local list of which verdicts each reviewer gave (names and verdict words only, no question or answer text) so cortya ai verdicts can show whether a reviewer ever disagrees (true or false) | `true` |
+| `ensemble.voices` | Connections (names from cortya ai list) used for Quorum and Conduct when you do not name any on the command line; 2 to 5 for Quorum, 2 to 4 for Conduct. Example: ["claude", "openai"] (list of text) | `(empty)` |

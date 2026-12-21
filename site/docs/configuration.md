@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.39.0)
+# Configure Cortya (version 0.40.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -50,7 +50,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 
 ### Keys
 
-- `keybindings.copy`: Copy the selection. Values: key combination, for example ctrl+shift+a; default ctrl+shift+c.
+- `keybindings.copy`: Copy the selected text to the clipboard. Values: key combination, for example ctrl+shift+a; default ctrl+shift+c.
 - `keybindings.paste`: Paste from the clipboard. Values: key combination, for example ctrl+shift+a; default ctrl+shift+v.
 - `keybindings.font_increase`: Increase the font size. Values: key combination, for example ctrl+shift+a; default ctrl+shift+plus.
 - `keybindings.font_decrease`: Decrease the font size. Values: key combination, for example ctrl+shift+a; default ctrl+shift+minus.
@@ -97,6 +97,13 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `ai.limit_run_cents`: The most one AI run may cost, counting the worst case of each call before it is sent. 100 = $1.00. Local to this computer; also set limits at each provider. Values: whole number, 0 to 100000; default 100.
 - `ai.limit_connection_cents`: The most one AI connection may cost in a calendar month, by this computer's own count. 1000 = $10.00. Values: whole number, 0 to 1000000; default 1000.
 - `ai.limit_month_cents`: The most all AI connections together may cost in a calendar month, by this computer's own count (approximate). 2500 = $25.00. Values: whole number, 0 to 1000000; default 2500.
+- `ensemble.chair`: The connection (its name from cortya ai list) that writes the report for Quorum and Conduct. Empty uses the one connection set to the chair role. A different connection from the Voices is better, because a model should not judge its own answer. Only the name is stored here, never a key. Values: text; default (empty).
+- `ensemble.voices`: Connections (names from cortya ai list) used for Quorum and Conduct when you do not name any on the command line; 2 to 5 for Quorum, 2 to 4 for Conduct. Example: ["claude", "openai"]. Values: list of text; default (empty).
+- `ensemble.budget_cents`: The most one Quorum or Conduct may cost, checked before each step against the worst case. 50 = $0.50. A command-line --max-dollars can lower it; if your team or administrator locks it, it cannot be raised. The AI limits above still apply too. Values: whole number, 1 to 5000; default 50.
+- `ensemble.max_tokens`: The longest answer each Voice may give in a Quorum. Longer answers cost more; models that think before answering need room, so very small values may give empty answers. Values: whole number, 16 to 4096; default 1024.
+- `ensemble.conduct_turns`: How many turns a Conduct discussion takes (1 to 8). Values: whole number, 1 to 8; default 4.
+- `ensemble.conduct_roles`: The angle each participant takes in a Conduct, one entry per connection, written name=text. Example: ["grok=the skeptic", "claude=the user's advocate"]. Each is limited to 200 characters. Values: list of text; default (empty).
+- `ensemble.verdict_log`: Keep a local list of which verdicts each reviewer gave (names and verdict words only, no question or answer text) so cortya ai verdicts can show whether a reviewer ever disagrees. Values: true or false; default true.
 
 ### Agents
 

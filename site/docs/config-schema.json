@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.39.0",
+  "cortya_version": "0.40.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -145,7 +145,7 @@
     {
       "category": "Keys",
       "default": "ctrl+shift+c",
-      "description": "Copy the selection",
+      "description": "Copy the selected text to the clipboard",
       "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
       "key": "keybindings.copy",
       "label": "Key: copy",
@@ -507,6 +507,75 @@
       "min": 0,
       "restart_required": false,
       "type": "integer"
+    },
+    {
+      "category": "AI",
+      "default": "",
+      "description": "The connection (its name from cortya ai list) that writes the report for Quorum and Conduct. Empty uses the one connection set to the chair role. A different connection from the Voices is better, because a model should not judge its own answer. Only the name is stored here, never a key",
+      "key": "ensemble.chair",
+      "label": "Ensemble Chair",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "AI",
+      "default": [],
+      "description": "Connections (names from cortya ai list) used for Quorum and Conduct when you do not name any on the command line; 2 to 5 for Quorum, 2 to 4 for Conduct. Example: [\"claude\", \"openai\"]",
+      "key": "ensemble.voices",
+      "label": "Ensemble Voices",
+      "restart_required": false,
+      "type": "string_list"
+    },
+    {
+      "category": "AI",
+      "default": 50,
+      "description": "The most one Quorum or Conduct may cost, checked before each step against the worst case. 50 = $0.50. A command-line --max-dollars can lower it; if your team or administrator locks it, it cannot be raised. The AI limits above still apply too",
+      "key": "ensemble.budget_cents",
+      "label": "Ensemble budget per run (US cents)",
+      "max": 5000,
+      "min": 1,
+      "restart_required": false,
+      "type": "integer"
+    },
+    {
+      "category": "AI",
+      "default": 1024,
+      "description": "The longest answer each Voice may give in a Quorum. Longer answers cost more; models that think before answering need room, so very small values may give empty answers",
+      "key": "ensemble.max_tokens",
+      "label": "Ensemble answer length (tokens)",
+      "max": 4096,
+      "min": 16,
+      "restart_required": false,
+      "type": "integer"
+    },
+    {
+      "category": "AI",
+      "default": 4,
+      "description": "How many turns a Conduct discussion takes (1 to 8)",
+      "key": "ensemble.conduct_turns",
+      "label": "Conduct turns",
+      "max": 8,
+      "min": 1,
+      "restart_required": false,
+      "type": "integer"
+    },
+    {
+      "category": "AI",
+      "default": [],
+      "description": "The angle each participant takes in a Conduct, one entry per connection, written name=text. Example: [\"grok=the skeptic\", \"claude=the user's advocate\"]. Each is limited to 200 characters",
+      "key": "ensemble.conduct_roles",
+      "label": "Conduct roles",
+      "restart_required": false,
+      "type": "string_list"
+    },
+    {
+      "category": "AI",
+      "default": true,
+      "description": "Keep a local list of which verdicts each reviewer gave (names and verdict words only, no question or answer text) so cortya ai verdicts can show whether a reviewer ever disagrees",
+      "key": "ensemble.verdict_log",
+      "label": "Keep a verdict list",
+      "restart_required": false,
+      "type": "boolean"
     },
     {
       "category": "Keys",
