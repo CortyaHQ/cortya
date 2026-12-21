@@ -21,6 +21,8 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - AI connections: `cortya ai add` stores your own Anthropic, OpenAI, xAI or OpenAI-compatible (including local) API key in the Windows credential store, tied to its address, with per-run, per-connection and monthly spend limits and `cortya ai test` / `ledger`. `cortya ask a,b` sends one prompt to several of them at once (Chorus). In the window, Ctrl+Shift+A shows the answers side by side, one column per engine with its time and cost, when the window is wide enough (Left and Right switch between side by side and stacked).
 - Profiles: named shells with their own program, colors and folder, started from the palette or `cortya-ctl new --profile`, and remembered by name across restarts.
 - Output triggers (watch for phrases, flash the taskbar), broadcast input to all panes on screen, and a quick-window global hotkey.
+- Select a command's output: Alt+click on any finished command's output selects all of it, and Ctrl+Alt+O selects the last one (then copy as usual).
+- The window reopens where you left it (position, size, maximized) if that place is still on a connected monitor.
 - Shell integration (PowerShell): jump between prompts (Ctrl+Shift+Up/Down), copy the last command's output (Ctrl+Shift+O), and a taskbar flash plus note when a long command finishes in the background.
 - Pane polish: drag dividers with the mouse, drag the sidebar's edge to resize it (saved as `sidebar.width`; a locked width stays put), Alt+Shift+Z zooms a pane, and split arrangements come back with session restore.
 - Splits: several panes in one window, each with its own session (Alt+Shift+Plus / Minus to split, Alt+Arrows to move, Alt+Shift+Arrows to resize); the sidebar still lists every session.
