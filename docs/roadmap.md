@@ -18,6 +18,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Session restore: reopen your sessions in their folders after a restart (new shells, folders only, opt-out).
 - A configuration guide for people and AI assistants on cortya.com, generated from the app, with `cortya config --schema/--get/--set/--unset` and live reload of config-file edits ([#54](https://github.com/CortyaHQ/cortya/issues/54)).
 - A theme picker with live preview in the palette and Settings ([#56](https://github.com/CortyaHQ/cortya/issues/56); a picker with color swatches is still to come).
+- `cortya doctor`, a read-only report of what is set up and what is wrong ([#57](https://github.com/CortyaHQ/cortya/issues/57)).
 - Built-in help: `cortya --help`, `cortya --version`, and Help entries in the palette and Settings ([#55](https://github.com/CortyaHQ/cortya/issues/55)).
 - Scripting: `cortya-ctl` and a documented pipe protocol, off by default, with a separate switch for each capability.
 - Other agent CLIs (Codex, Gemini, Aider, opencode, Goose) shown as running in the sidebar, status only.
