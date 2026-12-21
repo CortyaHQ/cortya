@@ -2,7 +2,7 @@
 
 The orchestrator terminal: a cross-platform terminal built around agent sessions, for people who build platforms.
 
-**Status: early alpha for Windows, available at [cortya.com/download](https://cortya.com/download/). Unsigned build. macOS and Linux build and pass automated tests but are not offered for download until tested on real machines.**
+**Status: early alpha, released publicly for Windows x64, macOS (Apple silicon) and Linux (x86-64)** at [cortya.com/download](https://cortya.com/download/). The Windows build is unsigned (SmartScreen will warn); the macOS app is signed with a Developer ID and notarized by Apple; Linux packages are checked with the signed checksum list. macOS and Linux are new and have had the least real-world testing.
 
 This repository is the public home of Cortya: releases, documentation, the roadmap and feedback. Development happens in a private repository.
 
@@ -50,7 +50,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 
 - Settings: in the Keys tab, Enter on a binding records the key combination you press (it needs Ctrl, Alt or Win and must not already be used; Backspace restores the default). Font family is a picker over your installed fonts and font changes apply at once.
 
-Not built yet: macOS and Linux downloads, code signing, a theme preview in the settings page. See the [roadmap](docs/roadmap.md).
+Not built yet: Windows code signing, automatic updates on macOS and Linux (the app tells you when a newer version exists; you download it), Intel Mac and Arm Linux builds, a theme preview in the settings page. See the [roadmap](docs/roadmap.md).
 
 ## Install and verify
 
