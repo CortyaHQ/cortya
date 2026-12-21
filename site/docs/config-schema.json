@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.41.0",
+  "cortya_version": "0.42.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -788,6 +788,29 @@
       "label": "How updates are applied",
       "restart_required": false,
       "type": "choice"
+    },
+    {
+      "category": "Updates",
+      "choices": [
+        "when-idle",
+        "when-asked",
+        "never"
+      ],
+      "default": "when-idle",
+      "description": "when-idle installs a downloaded update only when you close the last Cortya window and nothing is running in it (the default; a running program is never interrupted); when-asked installs only when you choose Install update now; never leaves it to you. Applies to installer installs",
+      "key": "updates.apply",
+      "label": "When updates install",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "Updates",
+      "default": "",
+      "description": "A version number you do not want, such as 0.42.0. It is not installed by itself; a newer one still is. Empty skips nothing",
+      "key": "updates.skip_version",
+      "label": "Skip this version",
+      "restart_required": false,
+      "type": "string"
     },
     {
       "category": "Updates",

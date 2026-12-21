@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.41.0)
+# Configure Cortya (version 0.42.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -122,4 +122,6 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 ### Updates
 
 - `updates.mode`: auto downloads a new version in the background, checks it against its published SHA-256 and installs it when you close Cortya (installer installs only); notify only shows a notice. Values: one of: auto, notify; default auto.
+- `updates.apply`: when-idle installs a downloaded update only when you close the last Cortya window and nothing is running in it (the default; a running program is never interrupted); when-asked installs only when you choose Install update now; never leaves it to you. Applies to installer installs. Values: one of: when-idle, when-asked, never; default when-idle.
+- `updates.skip_version`: A version number you do not want, such as 0.42.0. It is not installed by itself; a newer one still is. Empty skips nothing. Values: text; default (empty).
 - `updates.check`: Look for a newer version at start and daily; off means no network request. Values: true or false; default true.

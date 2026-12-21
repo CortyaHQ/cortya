@@ -70,6 +70,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--ink) 10%,var(--g
 .btn svg{width:19px;height:19px;flex:none}
 .meta{margin:6px 0 0;font-size:14px;color:var(--dim)}
 .meta a{color:var(--muted)}
+.hero-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 10px;text-align:center}.hero-os{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 14px;border:1px solid var(--line2);border-radius:16px;background:var(--surface-veil)}.hero-os.you{border-color:var(--accent,currentColor)}.hero-os .btn.lg{padding:14px 18px;font-size:16px}.hero-os .meta{margin:0;font-size:14px}@media (max-width:820px){.hero-dl{grid-template-columns:1fr}}
 .soon-note{max-width:52ch;margin:0 auto;padding:14px 18px;border:1px dashed var(--line2);border-radius:14px;color:var(--muted);background:var(--surface-veil)}
 [hidden]{display:none!important}
 /* sections */
@@ -262,7 +263,7 @@ footer.site{align-items:center}
   var os = /android|iphone|ipad|ipod/i.test(p) ? 'other' : /win/i.test(p) ? 'win' : /mac/i.test(p) ? 'mac' : /linux|x11|cros|bsd/i.test(p) ? 'lin' : 'win';
   if (os === 'mac' || os === 'lin') { var r = d.getElementById('t-' + os); if (r) r.checked = true; }
   var heroes = d.querySelectorAll('[data-hero]');
-  for (var i = 0; i < heroes.length; i++) { heroes[i].hidden = heroes[i].getAttribute('data-hero') !== (os === 'mac' || os === 'lin' ? os : 'win'); }
+  for (var i = 0; i < heroes.length; i++) { if (heroes[i].getAttribute('data-hero') === (os === 'mac' || os === 'lin' ? os : 'win')) { heroes[i].className += ' you'; } }
 })();</script>
 </body>
 </html>
