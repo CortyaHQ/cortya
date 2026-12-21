@@ -1,6 +1,67 @@
 {
     "releases":  [
                      {
+                         "version":  "0.37.0",
+                         "date":  "2026-12-21",
+                         "notes_url":  "https://cortya.com/changelog/",
+                         "withdrawn":  false,
+                         "notes_md":  "Cortya 0.37.0 (early alpha, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway).\n\n**Added** (#58)\n- A scripting guide on cortya.com (https://cortya.com/docs/scripting/, and as plain text at /docs/scripting.md): how to turn scripting on, every `cortya-ctl` command and the switch it needs, the pipe protocol for other tools, its limits, and what protects it. It is generated from the project\u0027s own scripting document.\n- A guides hub at https://cortya.com/docs/ listing every guide; the top menu\u0027s Docs item now goes there, and `/llms.txt` lists the guides for AI assistants. The release build checks that the hub, the guides and the plain-text copies are published and name no private project.\n\nFiles: installer (`-setup.exe`), zip, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
+                         "assets":  [
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.37.0-windows-x64.zip",
+                                            "size":  3892373,
+                                            "sha256":  "48d523f85271b15cccd9652da316c3865425e6f0843d2af05ffb49d5006ce0d0",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.37.0/cortya-0.37.0-windows-x64.zip",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/48d523f85271b15cccd9652da316c3865425e6f0843d2af05ffb49d5006ce0d0",
+                                                       "status":  "done",
+                                                       "flagged":  0,
+                                                       "total":  53
+                                                   }
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "installer",
+                                            "name":  "cortya-0.37.0-windows-x64-setup.exe",
+                                            "size":  4580380,
+                                            "sha256":  "a8b088857be53e5a6f37fd7a942bb762c48b0c31017bb040bbfa1f8ad3b2078d",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.37.0/cortya-0.37.0-windows-x64-setup.exe",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/a8b088857be53e5a6f37fd7a942bb762c48b0c31017bb040bbfa1f8ad3b2078d",
+                                                       "status":  "done",
+                                                       "flagged":  4,
+                                                       "total":  68
+                                                   }
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sums",
+                                            "name":  "cortya-0.37.0-SHA256SUMS.txt",
+                                            "size":  292,
+                                            "sha256":  "70dd707c1272c9b953fa098a1f06e2f7b54fdd60cf8db3ef5789452618d9c905",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.37.0/cortya-0.37.0-SHA256SUMS.txt"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sig",
+                                            "name":  "cortya-0.37.0-SHA256SUMS.txt.sig",
+                                            "size":  294,
+                                            "sha256":  "74656d788cd41222964cf38026729484eba527d4f20efb06bdcb217a4dd52b43",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.37.0/cortya-0.37.0-SHA256SUMS.txt.sig"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sbom",
+                                            "name":  "cortya-0.37.0-sbom.cdx.json",
+                                            "size":  68020,
+                                            "sha256":  "048e414494daf1f92dcbceb34468710aef1eef257045f51b279b4a51a7a629c9",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.37.0/cortya-0.37.0-sbom.cdx.json"
+                                        }
+                                    ]
+                     },
+                     {
                          "version":  "0.36.0",
                          "date":  "2026-12-21",
                          "notes_url":  "https://cortya.com/changelog/",
@@ -544,65 +605,6 @@
                                             "size":  68020,
                                             "sha256":  "bf9904662f3837469471ff3e7edb43c6061106e31707257d2bdd414db5e3d3d3",
                                             "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.28.0/cortya-0.28.0-sbom.cdx.json"
-                                        }
-                                    ]
-                     },
-                     {
-                         "version":  "0.27.0",
-                         "date":  "2026-12-21",
-                         "notes_url":  "https://cortya.com/changelog/",
-                         "withdrawn":  false,
-                         "notes_md":  "Cortya 0.27.0 (early alpha, Windows x64, unsigned: SmartScreen will warn, choose More info, then Run anyway).\n\n**Added**\n- Use the account you already have instead of an API key (#49, first route). A new connection kind, \"claude-code\", runs the Claude Code you are already signed into as one engine: `cortya ai add NAME --provider claude-code` or Add a connection in the Settings AI tab. Nothing is stored: Claude Code keeps its own sign-in and Cortya never sees its tokens. It is run as a plain text engine (print mode with its tools switched off, nothing saved, a fresh empty working folder, the prompt on standard input, `ANTHROPIC_API_KEY` removed from its environment so your sign-in is used), with a time limit and a size limit, and its answer is cleaned and shown as untrusted text like every other engine\u0027s.\n- It works everywhere a connection does: `cortya ask`, Ask AI in the window (side by side with key-based engines), Counterpoint, `cortya ai test` and the Settings AI tab. Before sending, the review names where the text goes (\"your own signed-in Claude Code on this computer\"). Use is counted against your own plan and is not metered or limited by Cortya\u0027s spend limits; answers show \"your plan\" instead of a price.\n\nFiles: installer (`-setup.exe`), zip, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
-                         "assets":  [
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "zip",
-                                            "name":  "cortya-0.27.0-windows-x64.zip",
-                                            "size":  3853607,
-                                            "sha256":  "1c23fd0ee2f149da41556a5b4a0b33ee8cf19be3496f5a7fbb2402392ef0f30a",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.27.0/cortya-0.27.0-windows-x64.zip",
-                                            "vt":  {
-                                                       "link":  "https://www.virustotal.com/gui/file/1c23fd0ee2f149da41556a5b4a0b33ee8cf19be3496f5a7fbb2402392ef0f30a",
-                                                       "status":  "pending"
-                                                   }
-                                        },
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "installer",
-                                            "name":  "cortya-0.27.0-windows-x64-setup.exe",
-                                            "size":  4555293,
-                                            "sha256":  "59bd9b7093e1428a40a77fea0547109c0fa12beb9aa33fd1cec9716ae6f9c4dc",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.27.0/cortya-0.27.0-windows-x64-setup.exe",
-                                            "vt":  {
-                                                       "link":  "https://www.virustotal.com/gui/file/59bd9b7093e1428a40a77fea0547109c0fa12beb9aa33fd1cec9716ae6f9c4dc",
-                                                       "status":  "done",
-                                                       "flagged":  3,
-                                                       "total":  68
-                                                   }
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sums",
-                                            "name":  "cortya-0.27.0-SHA256SUMS.txt",
-                                            "size":  292,
-                                            "sha256":  "c9bc4a6e6fb2e32780bc17aa009fe44bee9fb6df0285b2d7a97808c5fd62274a",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.27.0/cortya-0.27.0-SHA256SUMS.txt"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sig",
-                                            "name":  "cortya-0.27.0-SHA256SUMS.txt.sig",
-                                            "size":  294,
-                                            "sha256":  "2a1e47c71cff550a7e57a475c5c7c3b2e1ae5796fa4ed30748eb96748886f085",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.27.0/cortya-0.27.0-SHA256SUMS.txt.sig"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sbom",
-                                            "name":  "cortya-0.27.0-sbom.cdx.json",
-                                            "size":  68020,
-                                            "sha256":  "0cd703f7191fa75f25809a1d271400e536ca89ff61358d9590f9c515d54e4595",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.27.0/cortya-0.27.0-sbom.cdx.json"
                                         }
                                     ]
                      }
