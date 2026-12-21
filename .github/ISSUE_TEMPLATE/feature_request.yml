@@ -1,0 +1,36 @@
+name: Request a feature
+description: Tell us about a problem you have and what would help. Ideas that others can vote on live in Discussions.
+labels: ["feature-request", "considering"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping shape Cortya. Please check the [roadmap](https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md) and the [open ideas](https://github.com/CortyaHQ/cortya/discussions/categories/ideas) first; if yours is there, add a 👍 or a comment instead of a new request.
+        Do not include passwords, API keys or private code.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do, and what gets in the way?
+      description: Describe the situation, not the solution. A real example is the most useful thing you can give us.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: Optional. Your idea of how it could work.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today instead?
+      description: Optional. Workarounds, other tools.
+  - type: input
+    id: version
+    attributes:
+      label: Cortya version
+      description: Filled in for you when you open this from the app. Run `cortya --version` to find it.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: ["Windows", "macOS", "Linux"]

@@ -1,0 +1,39 @@
+name: Report a bug
+description: Something did not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. If this could be a security problem, please do not post it here: use [private vulnerability reporting](https://github.com/CortyaHQ/cortya/security/advisories/new).
+        Do not include passwords, API keys or private code. Running `cortya doctor` and pasting its output helps a lot.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it happen?
+      description: The steps you took, as exactly as you can.
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+  - type: input
+    id: version
+    attributes:
+      label: Cortya version
+      description: Filled in for you when you open this from the app. Run `cortya --version` to find it.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: ["Windows", "macOS", "Linux"]
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `cortya doctor` (optional)
+      render: text

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Share or vote on an idea
+    url: https://github.com/CortyaHQ/cortya/discussions/categories/ideas
+    about: Browse ideas, add a 👍 to the ones you want, or start a new one.
+  - name: Report a security problem privately
+    url: https://github.com/CortyaHQ/cortya/security/advisories/new
+    about: Please do not report vulnerabilities in public issues.
+  - name: Read the guides
+    url: https://cortya.com/docs/
+    about: Configuration and scripting guides for people and assistants.
