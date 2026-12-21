@@ -1,0 +1,733 @@
+{
+  "cortya_version": "0.33.0",
+  "file_format": "TOML",
+  "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
+  "schema_version": 1,
+  "settings": [
+    {
+      "category": "Font",
+      "default": "Consolas",
+      "description": "Name of an installed monospace font",
+      "key": "font.family",
+      "label": "Font family",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "Font",
+      "default": 18.0,
+      "description": "Text size in points (Ctrl+Shift+Plus and Minus change it for this window)",
+      "key": "font.size",
+      "label": "Font size",
+      "max": 72.0,
+      "min": 6.0,
+      "restart_required": false,
+      "type": "number"
+    },
+    {
+      "category": "Appearance",
+      "default": 1.0,
+      "description": "How solid the whole window is, from 0.3 (very see-through) to 1.0 (solid). The text becomes see-through too. Applies at once",
+      "key": "window.opacity",
+      "label": "Window opacity",
+      "max": 1.0,
+      "min": 0.3,
+      "restart_required": false,
+      "type": "number"
+    },
+    {
+      "category": "Appearance",
+      "default": "cortya",
+      "description": "cortya, cortya-dark, cortya-light, cortya-contrast, or the name of a file in the themes folder",
+      "key": "theme.name",
+      "label": "Theme",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "Appearance",
+      "choices": [
+        "system",
+        "dark",
+        "light"
+      ],
+      "default": "system",
+      "description": "Follow Windows light/dark, or always dark, or always light (for the automatic Cortya theme)",
+      "key": "theme.mode",
+      "label": "Theme mode",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "Appearance",
+      "default": "",
+      "description": "Overrides the theme's text color (#RRGGBB)",
+      "format": "#RRGGBB",
+      "key": "colors.foreground",
+      "label": "Text color",
+      "restart_required": false,
+      "type": "color"
+    },
+    {
+      "category": "Appearance",
+      "default": "",
+      "description": "Overrides the theme's background color (#RRGGBB)",
+      "format": "#RRGGBB",
+      "key": "colors.background",
+      "label": "Background color",
+      "restart_required": false,
+      "type": "color"
+    },
+    {
+      "category": "Appearance",
+      "default": "",
+      "description": "Overrides the theme's cursor color (#RRGGBB)",
+      "format": "#RRGGBB",
+      "key": "colors.cursor",
+      "label": "Cursor color",
+      "restart_required": false,
+      "type": "color"
+    },
+    {
+      "category": "Appearance",
+      "default": [],
+      "description": "Replaces the first entries of the theme's 16 ANSI colors",
+      "format": "#RRGGBB",
+      "key": "colors.palette",
+      "label": "ANSI colors",
+      "max_items": 16,
+      "restart_required": false,
+      "type": "color_list"
+    },
+    {
+      "category": "Appearance",
+      "choices": [
+        "block",
+        "bar",
+        "underline"
+      ],
+      "default": "block",
+      "description": "Block, bar or underline",
+      "key": "cursor.style",
+      "label": "Cursor style",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "General",
+      "default": 10000,
+      "description": "How many lines of history each session keeps",
+      "key": "terminal.scrollback_lines",
+      "label": "Scrollback lines",
+      "max": 1000000,
+      "min": 0,
+      "restart_required": false,
+      "type": "integer"
+    },
+    {
+      "category": "General",
+      "default": false,
+      "description": "Copy text to the clipboard as soon as you select it",
+      "key": "terminal.copy_on_select",
+      "label": "Copy on select",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "General",
+      "default": [],
+      "description": "Program (and arguments) to start in new sessions; empty picks your usual shell (PowerShell or cmd on Windows, $SHELL on macOS and Linux)",
+      "key": "shell.command",
+      "label": "Shell command",
+      "restart_required": false,
+      "type": "string_list"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+c",
+      "description": "Copy the selection",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.copy",
+      "label": "Key: copy",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+v",
+      "description": "Paste from the clipboard",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.paste",
+      "label": "Key: paste",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+plus",
+      "description": "Increase the font size",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.font_increase",
+      "label": "Key: bigger text",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+minus",
+      "description": "Decrease the font size",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.font_decrease",
+      "label": "Key: smaller text",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+t",
+      "description": "Start another session",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.new_session",
+      "label": "Key: new session",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+w",
+      "description": "Close the current session",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.close_session",
+      "label": "Key: close session",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+tab",
+      "description": "Switch to the next session",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.next_session",
+      "label": "Key: next session",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+tab",
+      "description": "Switch to the previous session",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.prev_session",
+      "label": "Key: previous session",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+b",
+      "description": "Show or hide the sidebar",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.toggle_sidebar",
+      "label": "Key: toggle sidebar",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+f",
+      "description": "Search the scrollback",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.search",
+      "label": "Key: find",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+shift+plus",
+      "description": "Open a new session in a pane to the right of this one",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.split_right",
+      "label": "Key: split right",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+shift+minus",
+      "description": "Open a new session in a pane below this one",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.split_down",
+      "label": "Key: split down",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+shift+z",
+      "description": "Show only the focused pane at full size, press again to bring the others back",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.zoom_pane",
+      "label": "Key: zoom pane",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+left",
+      "description": "Move to the pane on the left",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.focus_left",
+      "label": "Key: focus pane left",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+right",
+      "description": "Move to the pane on the right",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.focus_right",
+      "label": "Key: focus pane right",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+up",
+      "description": "Move to the pane above",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.focus_up",
+      "label": "Key: focus pane up",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+down",
+      "description": "Move to the pane below",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.focus_down",
+      "label": "Key: focus pane down",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+shift+left",
+      "description": "Move the divider on the left of this pane (or the one it shares) leftward",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.resize_left",
+      "label": "Key: pane edge left",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+shift+right",
+      "description": "Move the divider toward the right",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.resize_right",
+      "label": "Key: pane edge right",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+shift+up",
+      "description": "Move the divider upward",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.resize_up",
+      "label": "Key: pane edge up",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+shift+down",
+      "description": "Move the divider downward",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.resize_down",
+      "label": "Key: pane edge down",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+p",
+      "description": "Open the command palette",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.palette",
+      "label": "Key: command palette",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+u",
+      "description": "Open the download page when an update is shown",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.open_update",
+      "label": "Key: open update",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "choices": [
+        "alt",
+        "ctrl",
+        "super",
+        "off"
+      ],
+      "default": "alt",
+      "description": "Modifier for jumping to session 1 to 9 (off sends the digits to the shell)",
+      "key": "keybindings.goto_session_modifier",
+      "label": "Jump-to-session modifier",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "Sessions",
+      "default": true,
+      "description": "Otherwise the session stays open showing [process exited]",
+      "key": "sessions.close_on_exit",
+      "label": "Close session when its shell exits",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "General",
+      "default": "",
+      "description": "A system-wide hotkey such as ctrl+alt+space or win+` that brings Cortya to the front from any program and, pressed again, minimises it. Empty turns it off. Takes effect at the next start",
+      "key": "quick.hotkey",
+      "label": "Quick window hotkey",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "Sessions",
+      "default": [],
+      "description": "Phrases to watch for in any session's output (case-insensitive, up to 32); when one appears while you are not looking at that session the taskbar flashes and a note names it. Example: [\"do you want to proceed\", \"(y/n)\"]",
+      "key": "triggers.watch",
+      "label": "Watch for text",
+      "restart_required": false,
+      "type": "string_list"
+    },
+    {
+      "category": "Keys",
+      "default": "alt+shift+b",
+      "description": "Turn typing into every pane on screen (and back); only for split panes",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.broadcast",
+      "label": "Key: broadcast input",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+comma",
+      "description": "Open the Settings page",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.settings",
+      "label": "Key: settings",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+a",
+      "description": "Ask all your AI connections the same question (add connections first with cortya ai add)",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.ask_ai",
+      "label": "Key: ask AI",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Sessions",
+      "default": 15,
+      "description": "When a command that ran at least this long finishes while you are in another window or session, flash the taskbar and show a note; 0 turns it off. Needs the PowerShell shell integration",
+      "key": "notifications.long_command_seconds",
+      "label": "Long command alert (seconds)",
+      "max": 86400,
+      "min": 0,
+      "restart_required": false,
+      "type": "integer"
+    },
+    {
+      "category": "General",
+      "default": true,
+      "description": "Also show a Windows notification (not only a taskbar flash) when a long command finishes or a watched phrase appears while you are in another window",
+      "key": "notifications.toast",
+      "label": "Windows notifications",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "AI",
+      "default": 3,
+      "description": "How many AI connections one Ensemble run may use at once (1 to 6). More engines cost more and take longer",
+      "key": "ai.max_engines",
+      "label": "AI engines per run",
+      "max": 6,
+      "min": 1,
+      "restart_required": false,
+      "type": "integer"
+    },
+    {
+      "category": "AI",
+      "default": 100,
+      "description": "The most one AI run may cost, counting the worst case of each call before it is sent. 100 = $1.00. Local to this computer; also set limits at each provider",
+      "key": "ai.limit_run_cents",
+      "label": "AI limit per run (US cents)",
+      "max": 100000,
+      "min": 0,
+      "restart_required": false,
+      "type": "integer"
+    },
+    {
+      "category": "AI",
+      "default": 1000,
+      "description": "The most one AI connection may cost in a calendar month, by this computer's own count. 1000 = $10.00",
+      "key": "ai.limit_connection_cents",
+      "label": "AI limit per connection per month (US cents)",
+      "max": 1000000,
+      "min": 0,
+      "restart_required": false,
+      "type": "integer"
+    },
+    {
+      "category": "AI",
+      "default": 2500,
+      "description": "The most all AI connections together may cost in a calendar month, by this computer's own count (approximate). 2500 = $25.00",
+      "key": "ai.limit_month_cents",
+      "label": "AI limit per month, all connections (US cents)",
+      "max": 1000000,
+      "min": 0,
+      "restart_required": false,
+      "type": "integer"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+up",
+      "description": "Scroll back to the previous command prompt",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.prompt_prev",
+      "label": "Key: previous prompt",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+down",
+      "description": "Scroll forward to the next command prompt (past the last one: to the bottom)",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.prompt_next",
+      "label": "Key: next prompt",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+o",
+      "description": "Copy the output of the last finished command",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.copy_last_output",
+      "label": "Key: copy last output",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+alt+o",
+      "description": "Select the output of the last finished command (Alt+click on any command output selects that one)",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.select_last_output",
+      "label": "Key: select last output",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Sessions",
+      "default": true,
+      "description": "Ask before closing a session or window while a program is running",
+      "key": "sessions.confirm_close_running",
+      "label": "Confirm closing a running program",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "Sessions",
+      "choices": [
+        "off",
+        "ask",
+        "auto"
+      ],
+      "default": "ask",
+      "description": "At start, reopen last time's sessions (new shells in the same folders): off remembers nothing, ask offers, auto just does it",
+      "key": "sessions.restore",
+      "label": "Restore sessions",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "General",
+      "choices": [
+        "auto",
+        "off"
+      ],
+      "default": "auto",
+      "description": "Let the automatically chosen PowerShell tell Cortya its folder (needed to restore folders); your prompt and profile are left alone",
+      "key": "shell.integration",
+      "label": "Shell integration",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "Sessions",
+      "default": true,
+      "description": "Ask before pasting several lines into a shell that would run each line",
+      "key": "paste.confirm_multiline",
+      "label": "Confirm multi-line paste",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "General",
+      "default": true,
+      "description": "The list of sessions and agents at the left",
+      "key": "sidebar.visible",
+      "label": "Show sidebar",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "General",
+      "default": 28,
+      "description": "Width in character cells",
+      "key": "sidebar.width",
+      "label": "Sidebar width",
+      "max": 60,
+      "min": 12,
+      "restart_required": false,
+      "type": "integer"
+    },
+    {
+      "category": "General",
+      "choices": [
+        "window",
+        "machine",
+        "both"
+      ],
+      "default": "window",
+      "description": "This window's sessions, other terminals' agents, or both",
+      "key": "sidebar.scope",
+      "label": "Sidebar scope",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "Agents",
+      "choices": [
+        "auto",
+        "off"
+      ],
+      "default": "auto",
+      "description": "Show Claude Code's status in the sidebar (auto) or leave PATH alone (off)",
+      "key": "agents.claude.integration",
+      "label": "Claude Code integration",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "Agents",
+      "choices": [
+        "auto",
+        "off"
+      ],
+      "default": "auto",
+      "description": "Show Codex CLI, Gemini CLI, Aider, opencode and Goose in the sidebar while they run (status only; nothing is injected or read)",
+      "key": "agents.presence",
+      "label": "Show other agents",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "Scripting",
+      "default": false,
+      "description": "Let cortya-ctl list and drive sessions (off by default; restart Cortya after changing it)",
+      "key": "scripting.enabled",
+      "label": "Scripting",
+      "restart_required": true,
+      "type": "boolean"
+    },
+    {
+      "category": "Scripting",
+      "default": true,
+      "description": "Allow focusing a session and opening a new one",
+      "key": "scripting.allow_navigate",
+      "label": "Scripting: switch and open sessions",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "Scripting",
+      "default": false,
+      "description": "Allow reading session text (screens can hold passwords and tokens)",
+      "key": "scripting.allow_read_text",
+      "label": "Scripting: read screen text",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "Scripting",
+      "default": false,
+      "description": "Allow closing sessions (a running program still refuses unless input is allowed)",
+      "key": "scripting.allow_close",
+      "label": "Scripting: close sessions",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "Scripting",
+      "default": false,
+      "description": "Allow typing into sessions (this runs commands as you)",
+      "key": "scripting.allow_input",
+      "label": "Scripting: send input",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "Scripting",
+      "default": false,
+      "description": "Allow the scripting pipe when Cortya runs as administrator",
+      "key": "scripting.allow_elevated",
+      "label": "Scripting in an administrator Cortya",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "Updates",
+      "choices": [
+        "auto",
+        "notify"
+      ],
+      "default": "auto",
+      "description": "auto downloads a new version in the background, checks it against its published SHA-256 and installs it when you close Cortya (installer installs only); notify only shows a notice",
+      "key": "updates.mode",
+      "label": "How updates are applied",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "Updates",
+      "default": true,
+      "description": "Look for a newer version at start and daily; off means no network request",
+      "key": "updates.check",
+      "label": "Check for updates",
+      "restart_required": false,
+      "type": "boolean"
+    }
+  ]
+}
