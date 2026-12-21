@@ -16,6 +16,7 @@ Cortya is in early alpha (Windows, unsigned) and is available at https://cortya.
 - Theme import from the Ghostty and iTerm2 theme file formats (compatibility only), all themes in the command palette, and clickable links that programs mark themselves (OSC 8).
 - Splits: panes with their own sessions, keyboard split, focus and resize.
 - Session restore: reopen your sessions in their folders after a restart (new shells, folders only, opt-out).
+- A configuration guide for people and AI assistants on cortya.com, generated from the app, with `cortya config --schema/--get/--set/--unset` and live reload of config-file edits ([#54](https://github.com/CortyaHQ/cortya/issues/54)).
 - Scripting: `cortya-ctl` and a documented pipe protocol, off by default, with a separate switch for each capability.
 - Other agent CLIs (Codex, Gemini, Aider, opencode, Goose) shown as running in the sidebar, status only.
 - Command palette with live, safely saved setting changes, About and Updates pages.
