@@ -252,12 +252,12 @@ html.theme-anim, html.theme-anim *{
 
 /* --- back-to-top --- */
 .totop{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:30;
-  width:44px;height:44px;border-radius:50%;border:1px solid var(--hairline);cursor:pointer;
+  height:46px;padding:0 18px 0 15px;gap:8px;border-radius:999px;border:1px solid rgba(var(--accent-rgb),.45);cursor:pointer;font:600 14px/1 var(--display,system-ui,sans-serif);
   background:var(--surface-veil);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  color:var(--ink-2);display:grid;place-items:center;
+  color:var(--ink);display:inline-flex;align-items:center;box-shadow:0 6px 22px rgba(0,0,0,.22);
   opacity:0;transform:translateY(8px);pointer-events:none;
   transition:opacity .4s var(--ease,ease),transform .4s var(--ease,ease),color .3s,border-color .3s;}
-.totop svg{width:15px;height:15px;}
+.totop svg{width:16px;height:16px;}
 .totop.is-on{opacity:1;transform:none;pointer-events:auto;}
 .totop:hover{color:var(--accent);border-color:rgba(var(--accent-rgb),.4);}
 .totop:focus-visible{outline:2px solid var(--accent);outline-offset:3px;opacity:1;pointer-events:auto;}

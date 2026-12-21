@@ -172,7 +172,7 @@
     var ticking = false;
     function check() {
       ticking = false;
-      btn.classList.toggle('is-on', window.scrollY > window.innerHeight * 1.5);
+      btn.classList.toggle('is-on', window.scrollY > Math.min(600, window.innerHeight * 0.8));
     }
     window.addEventListener('scroll', function () {
       if (!ticking) {
