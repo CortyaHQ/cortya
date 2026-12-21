@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.40.0)
+# Configure Cortya (version 0.41.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -112,7 +112,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 
 ### Scripting
 
-- `scripting.enabled`: Let cortya-ctl list and drive sessions (off by default; restart Cortya after changing it) (restart required). Values: true or false; default false.
+- `scripting.enabled`: Let cortya-ctl and scripts on this computer list sessions and switch between them (on by default; reading the screen, closing sessions and typing into them are separate switches below and are off by default; restart Cortya after changing this) (restart required). Values: true or false; default true.
 - `scripting.allow_navigate`: Allow focusing a session and opening a new one. Values: true or false; default true.
 - `scripting.allow_read_text`: Allow reading session text (screens can hold passwords and tokens). Values: true or false; default false.
 - `scripting.allow_close`: Allow closing sessions (a running program still refuses unless input is allowed). Values: true or false; default false.

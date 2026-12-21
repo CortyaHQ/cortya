@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.40.0",
+  "cortya_version": "0.41.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -724,8 +724,8 @@
     },
     {
       "category": "Scripting",
-      "default": false,
-      "description": "Let cortya-ctl list and drive sessions (off by default; restart Cortya after changing it)",
+      "default": true,
+      "description": "Let cortya-ctl and scripts on this computer list sessions and switch between them (on by default; reading the screen, closing sessions and typing into them are separate switches below and are off by default; restart Cortya after changing this)",
       "key": "scripting.enabled",
       "label": "Scripting",
       "restart_required": true,

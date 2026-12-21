@@ -2,15 +2,15 @@
 
 Cortya can be driven from a script with `cortya-ctl`, a small command line program that ships next to `cortya.exe` (in the installer, the zip and, with the installer's PATH option, on your PATH). It talks to a running Cortya over a private named pipe.
 
-**Scripting is off by default.** Until you turn it on, Cortya opens no pipe at all.
+**Scripting is on by default, and you can turn it off.** Out of the box a script can list your sessions and switch between them, open one and split a pane. Reading what is on a screen, closing sessions and typing into them are separate switches that are off until you turn them on. Turn scripting off completely in Settings under Scripting, or with `cortya config --set scripting.enabled false` (restart Cortya); then Cortya opens no pipe at all. A team file or an administrator can lock it either way.
 
-## Turning it on
+## Choosing what scripts may do
 
 In your `config.toml` (open it from the command palette, Ctrl+Shift+P, "Open config file"):
 
 ```toml
 [scripting]
-enabled = true            # restart Cortya after changing this
+enabled = true            # on by default; set false to turn scripting off (restart Cortya after changing this)
 allow_navigate = true     # focus a session, open a new one (on by default)
 allow_read_text = false   # read what is on a session's screen
 allow_close = false       # close sessions

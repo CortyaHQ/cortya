@@ -225,11 +225,11 @@ footer.site{align-items:center}
   <main id="main">
 <section class="hero" style="padding-bottom:8px"><h1>Scripting Cortya</h1><p class="meta"><a href="/docs/">All guides</a> &middot; <a href="/docs/scripting.md">this page as plain text</a></p></section>
 <section class="block doc"><p>Cortya can be driven from a script with <code>cortya-ctl</code>, a small command line program that ships next to <code>cortya.exe</code> (in the installer, the zip and, with the installer&#39;s PATH option, on your PATH). It talks to a running Cortya over a private named pipe.</p>
-<p><strong>Scripting is off by default.</strong> Until you turn it on, Cortya opens no pipe at all.</p>
-<h2 id="turning-it-on">Turning it on</h2>
+<p><strong>Scripting is on by default, and you can turn it off.</strong> Out of the box a script can list your sessions and switch between them, open one and split a pane. Reading what is on a screen, closing sessions and typing into them are separate switches that are off until you turn them on. Turn scripting off completely in Settings under Scripting, or with <code>cortya config --set scripting.enabled false</code> (restart Cortya); then Cortya opens no pipe at all. A team file or an administrator can lock it either way.</p>
+<h2 id="choosing-what-scripts-may-do">Choosing what scripts may do</h2>
 <p>In your <code>config.toml</code> (open it from the command palette, Ctrl+Shift+P, &quot;Open config file&quot;):</p>
 <div class="codeblock"><span class="cap">toml</span><pre id="doc-code-1">[scripting]
-enabled = true            # restart Cortya after changing this
+enabled = true            # on by default; set false to turn scripting off (restart Cortya after changing this)
 allow_navigate = true     # focus a session, open a new one (on by default)
 allow_read_text = false   # read what is on a session&#39;s screen
 allow_close = false       # close sessions
