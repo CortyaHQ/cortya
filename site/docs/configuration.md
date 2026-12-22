@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.42.1)
+# Configure Cortya (version 0.43.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -22,12 +22,12 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 
 ### Font
 
-- `font.family`: Name of an installed monospace font. Values: text; default Consolas.
+- `font.family`: Name of an installed monospace font (the default is Consolas on Windows, Menlo on macOS and DejaVu Sans Mono on Linux; if the font is not installed Cortya uses another common monospace font). Values: text; default Consolas.
 - `font.size`: Text size in points (Ctrl+Shift+Plus and Minus change it for this window). Values: number, 6.0 to 72.0; default 18.0.
 
 ### Appearance
 
-- `window.opacity`: How solid the whole window is, from 0.3 (very see-through) to 1.0 (solid). The text becomes see-through too. Applies at once. Values: number, 0.3 to 1.0; default 1.0.
+- `window.opacity`: How solid the whole window is, from 0.3 (very see-through) to 1.0 (solid). The text becomes see-through too. Applies at once. Windows only for now: on macOS and Linux the setting is accepted but the window stays solid. Values: number, 0.3 to 1.0; default 1.0.
 - `theme.name`: cortya, cortya-dark, cortya-light, cortya-contrast, or the name of a file in the themes folder. Values: text; default cortya.
 - `theme.mode`: Follow Windows light/dark, or always dark, or always light (for the automatic Cortya theme). Values: one of: system, dark, light; default system.
 - `colors.foreground`: Overrides the theme's text color (#RRGGBB). Values: color, #RRGGBB; default (empty).
@@ -41,8 +41,8 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `terminal.scrollback_lines`: How many lines of history each session keeps. Values: whole number, 0 to 1000000; default 10000.
 - `terminal.copy_on_select`: Copy text to the clipboard as soon as you select it. Values: true or false; default false.
 - `shell.command`: Program (and arguments) to start in new sessions; empty picks your usual shell (PowerShell or cmd on Windows, $SHELL on macOS and Linux). Values: list of text; default (empty).
-- `quick.hotkey`: A system-wide hotkey such as ctrl+alt+space or win+` that brings Cortya to the front from any program and, pressed again, minimises it. Empty turns it off. Takes effect at the next start. Values: text; default (empty).
-- `notifications.toast`: Also show a Windows notification (not only a taskbar flash) when a long command finishes or a watched phrase appears while you are in another window. Values: true or false; default true.
+- `quick.hotkey`: A system-wide hotkey such as ctrl+alt+space or win+` that brings Cortya to the front from any program and, pressed again, minimises it. Empty turns it off. Takes effect at the next start. Windows only for now: on macOS and Linux the setting is accepted but does nothing yet (Wayland has no standard for a global hotkey at all). Values: text; default (empty).
+- `notifications.toast`: Also show a desktop notification (not only a taskbar or dock flash) when a long command finishes or a watched phrase appears while you are in another window. On macOS the system shows it; on Linux it needs notify-send (package libnotify-bin or libnotify) and is skipped silently without it. Values: true or false; default true.
 - `shell.integration`: Let the automatically chosen PowerShell tell Cortya its folder (needed to restore folders); your prompt and profile are left alone. Values: one of: auto, off; default auto.
 - `sidebar.visible`: The list of sessions and agents at the left. Values: true or false; default true.
 - `sidebar.width`: Width in character cells. Values: whole number, 12 to 60; default 28.

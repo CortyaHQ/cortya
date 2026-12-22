@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.42.1",
+  "cortya_version": "0.43.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -7,7 +7,7 @@
     {
       "category": "Font",
       "default": "Consolas",
-      "description": "Name of an installed monospace font",
+      "description": "Name of an installed monospace font (the default is Consolas on Windows, Menlo on macOS and DejaVu Sans Mono on Linux; if the font is not installed Cortya uses another common monospace font)",
       "key": "font.family",
       "label": "Font family",
       "restart_required": false,
@@ -27,7 +27,7 @@
     {
       "category": "Appearance",
       "default": 1.0,
-      "description": "How solid the whole window is, from 0.3 (very see-through) to 1.0 (solid). The text becomes see-through too. Applies at once",
+      "description": "How solid the whole window is, from 0.3 (very see-through) to 1.0 (solid). The text becomes see-through too. Applies at once. Windows only for now: on macOS and Linux the setting is accepted but the window stays solid",
       "key": "window.opacity",
       "label": "Window opacity",
       "max": 1.0,
@@ -399,7 +399,7 @@
     {
       "category": "General",
       "default": "",
-      "description": "A system-wide hotkey such as ctrl+alt+space or win+` that brings Cortya to the front from any program and, pressed again, minimises it. Empty turns it off. Takes effect at the next start",
+      "description": "A system-wide hotkey such as ctrl+alt+space or win+` that brings Cortya to the front from any program and, pressed again, minimises it. Empty turns it off. Takes effect at the next start. Windows only for now: on macOS and Linux the setting is accepted but does nothing yet (Wayland has no standard for a global hotkey at all)",
       "key": "quick.hotkey",
       "label": "Quick window hotkey",
       "restart_required": false,
@@ -458,9 +458,9 @@
     {
       "category": "General",
       "default": true,
-      "description": "Also show a Windows notification (not only a taskbar flash) when a long command finishes or a watched phrase appears while you are in another window",
+      "description": "Also show a desktop notification (not only a taskbar or dock flash) when a long command finishes or a watched phrase appears while you are in another window. On macOS the system shows it; on Linux it needs notify-send (package libnotify-bin or libnotify) and is skipped silently without it",
       "key": "notifications.toast",
-      "label": "Windows notifications",
+      "label": "Desktop notifications",
       "restart_required": false,
       "type": "boolean"
     },
