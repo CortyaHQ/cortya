@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.46.0)
+# Configure Cortya (version 0.47.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -63,6 +63,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `keybindings.split_right`: Open a new session in a pane to the right of this one. Values: key combination, for example ctrl+shift+a; default alt+shift+plus.
 - `keybindings.split_down`: Open a new session in a pane below this one. Values: key combination, for example ctrl+shift+a; default alt+shift+minus.
 - `keybindings.zoom_pane`: Show only the focused pane at full size, press again to bring the others back. Values: key combination, for example ctrl+shift+a; default alt+shift+z.
+- `keybindings.rename_session`: Give the current session a name of your own, shown in the left panel (empty goes back to the automatic name, the folder it is in). Values: key combination, for example ctrl+shift+a; default ctrl+shift+r.
 - `keybindings.focus_left`: Move to the pane on the left. Values: key combination, for example ctrl+shift+a; default alt+left.
 - `keybindings.focus_right`: Move to the pane on the right. Values: key combination, for example ctrl+shift+a; default alt+right.
 - `keybindings.focus_up`: Move to the pane above. Values: key combination, for example ctrl+shift+a; default alt+up.

@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.46.0",
+  "cortya_version": "0.47.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -269,6 +269,16 @@
       "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
       "key": "keybindings.zoom_pane",
       "label": "Key: zoom pane",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+r",
+      "description": "Give the current session a name of your own, shown in the left panel (empty goes back to the automatic name, the folder it is in)",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.rename_session",
+      "label": "Key: rename session",
       "restart_required": false,
       "type": "key_binding"
     },
