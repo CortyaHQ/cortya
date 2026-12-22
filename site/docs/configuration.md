@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.43.0)
+# Configure Cortya (version 0.44.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -23,7 +23,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 ### Font
 
 - `font.family`: Name of an installed monospace font (the default is Consolas on Windows, Menlo on macOS and DejaVu Sans Mono on Linux; if the font is not installed Cortya uses another common monospace font). Values: text; default Consolas.
-- `font.size`: Text size in points (Ctrl+Shift+Plus and Minus change it for this window). Values: number, 6.0 to 72.0; default 18.0.
+- `font.size`: Text size in points. Ctrl+Shift+Plus and Minus change it for the session you are in (each session keeps its own size until Cortya closes). Values: number, 6.0 to 72.0; default 18.0.
 
 ### Appearance
 
@@ -52,7 +52,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 
 - `keybindings.copy`: Copy the selected text to the clipboard. Values: key combination, for example ctrl+shift+a; default ctrl+shift+c.
 - `keybindings.paste`: Paste from the clipboard. Values: key combination, for example ctrl+shift+a; default ctrl+shift+v.
-- `keybindings.font_increase`: Increase the font size. Values: key combination, for example ctrl+shift+a; default ctrl+shift+plus.
+- `keybindings.font_increase`: Increase the text size of the current session. Values: key combination, for example ctrl+shift+a; default ctrl+shift+plus.
 - `keybindings.font_decrease`: Decrease the font size. Values: key combination, for example ctrl+shift+a; default ctrl+shift+minus.
 - `keybindings.new_session`: Start another session. Values: key combination, for example ctrl+shift+a; default ctrl+shift+t.
 - `keybindings.close_session`: Close the current session. Values: key combination, for example ctrl+shift+a; default ctrl+shift+w.
