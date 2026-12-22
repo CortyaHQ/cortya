@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.47.0",
+  "cortya_version": "0.48.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -649,6 +649,15 @@
       "label": "Restore sessions",
       "restart_required": false,
       "type": "choice"
+    },
+    {
+      "category": "Sessions",
+      "default": false,
+      "description": "Run new sessions in a small background host so they keep running when you close the window, and come back (with their screen) when you open Cortya again. Closing a session's tab still ends it; `cortya host --stop` ends them all. Off by default",
+      "key": "sessions.background",
+      "label": "Keep sessions running",
+      "restart_required": false,
+      "type": "boolean"
     },
     {
       "category": "General",

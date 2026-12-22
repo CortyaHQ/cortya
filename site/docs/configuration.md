@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.47.0)
+# Configure Cortya (version 0.48.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -90,6 +90,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `notifications.long_command_seconds`: When a command that ran at least this long finishes while you are in another window or session, flash the taskbar and show a note; 0 turns it off. Needs the PowerShell shell integration. Values: whole number, 0 to 86400; default 15.
 - `sessions.confirm_close_running`: Ask before closing a session or window while a program is running. Values: true or false; default true.
 - `sessions.restore`: At start, reopen last time's sessions (new shells in the same folders): off remembers nothing, ask offers, auto just does it. Values: one of: off, ask, auto; default ask.
+- `sessions.background`: Run new sessions in a small background host so they keep running when you close the window, and come back (with their screen) when you open Cortya again. Closing a session's tab still ends it; `cortya host --stop` ends them all. Off by default. Values: true or false; default false.
 - `paste.confirm_multiline`: Ask before pasting several lines into a shell that would run each line. Values: true or false; default true.
 
 ### AI
