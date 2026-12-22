@@ -33,6 +33,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - Select a command's output: Alt+click on any finished command's output selects all of it, and Ctrl+Alt+O selects the last one (then copy as usual).
 - The window reopens where you left it (position, size, maximized) if that place is still on a connected monitor.
 - Shell integration (PowerShell): jump between prompts (Ctrl+Shift+Up/Down), copy the last command's output (Ctrl+Shift+O), and a taskbar flash plus note when a long command finishes in the background.
+- Text size per session (Ctrl+Shift+Plus and Minus change the session you are in), prompt marks in cmd.exe as in the other shells, and a Settings page that works from the keyboard alone (Home, End, Page Up, Page Down move through a long tab).
 - Pane polish: drag dividers with the mouse, drag the sidebar's edge to resize it (saved as `sidebar.width`; a locked width stays put), Alt+Shift+Z zooms a pane, and split arrangements come back with session restore.
 - Splits: several panes in one window, each with its own session (Alt+Shift+Plus / Minus to split, Alt+Arrows to move, Alt+Shift+Arrows to resize); the sidebar still lists every session.
 - Session restore: Cortya remembers which sessions were open and their folders (and nothing else) and offers to reopen them as new shells at the next start (`sessions.restore`: ask, auto or off).
