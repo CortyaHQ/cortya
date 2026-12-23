@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.48.0)
+# Configure Cortya (version 0.49.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -106,6 +106,9 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `ensemble.conduct_turns`: How many turns a Conduct discussion takes (1 to 8). Values: whole number, 1 to 8; default 4.
 - `ensemble.conduct_roles`: The angle each participant takes in a Conduct, one entry per connection, written name=text. Example: ["grok=the skeptic", "claude=the user's advocate"]. Each is limited to 200 characters. Values: list of text; default (empty).
 - `ensemble.verdict_log`: Keep a local list of which verdicts each reviewer gave (names and verdict words only, no question or answer text) so cortya ai verdicts can show whether a reviewer ever disagrees. Values: true or false; default true.
+- `personas.enabled`: Let Ensemble Voices take a role (CTO, security engineer...) from the public persona catalog. Roles are text a model is given, shown to you before you install them; nothing is downloaded until you run cortya persona add. Turn off to ignore all roles. Values: true or false; default true.
+- `personas.source`: Where roles are downloaded from: an https address that serves index.json and a roles folder. Every file is checked against the SHA-256 in the index and against strict format rules before it is installed. The default is the public Cortya catalog. Values: text; default https://raw.githubusercontent.com/CortyaHQ/cortya-personas/main.
+- `ensemble.personas`: The role each Voice takes in Quorum and Conduct, one entry per connection, written connection=role. Example: ["claude=cto", "openai=security-engineer"]. The role must be installed (cortya persona add ID). The Chair and the reviewers stay neutral. A --persona flag overrides this for one run. Values: list of text; default (empty).
 
 ### Agents
 

@@ -12,4 +12,4 @@
 - Security and reporting: https://cortya.com/security/
 - Release notes: https://cortya.com/changelog/
 
-Current version: 0.48.0. To change a setting: cortya config --set KEY VALUE (see the configuration page for rules).
+Current version: 0.49.0. To change a setting: cortya config --set KEY VALUE (see the configuration page for rules).

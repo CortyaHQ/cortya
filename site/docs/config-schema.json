@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.48.0",
+  "cortya_version": "0.49.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -658,6 +658,33 @@
       "label": "Keep sessions running",
       "restart_required": false,
       "type": "boolean"
+    },
+    {
+      "category": "AI",
+      "default": true,
+      "description": "Let Ensemble Voices take a role (CTO, security engineer...) from the public persona catalog. Roles are text a model is given, shown to you before you install them; nothing is downloaded until you run cortya persona add. Turn off to ignore all roles",
+      "key": "personas.enabled",
+      "label": "Personas",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "AI",
+      "default": "https://raw.githubusercontent.com/CortyaHQ/cortya-personas/main",
+      "description": "Where roles are downloaded from: an https address that serves index.json and a roles folder. Every file is checked against the SHA-256 in the index and against strict format rules before it is installed. The default is the public Cortya catalog",
+      "key": "personas.source",
+      "label": "Persona catalog address",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "AI",
+      "default": [],
+      "description": "The role each Voice takes in Quorum and Conduct, one entry per connection, written connection=role. Example: [\"claude=cto\", \"openai=security-engineer\"]. The role must be installed (cortya persona add ID). The Chair and the reviewers stay neutral. A --persona flag overrides this for one run",
+      "key": "ensemble.personas",
+      "label": "Ensemble personas",
+      "restart_required": false,
+      "type": "string_list"
     },
     {
       "category": "General",

@@ -50,6 +50,24 @@ cortya conduct claude,openai --chair grok --turns 4 --role claude="the user's ad
 
 Participants take turns in a fixed order, at most 8 turns and 4 participants. Each turn sees only the topic, its own role, a rolling summary and the latest messages, never the whole transcript, so the cost does not grow with the square of the turns. The Chair keeps the summary and writes the conclusion.
 
+## Personas: give a Voice a role
+
+A model answers better when it is told what hat to wear. The public persona catalog has roles for building software: CTO, software architect, senior software engineer, frontend and backend developer, QA engineer, security engineer, DevOps engineer, site reliability engineer, product manager, UX designer and technical writer.
+
+```
+cortya persona list
+cortya persona add security-engineer
+cortya quorum claude,openai --persona claude=cto --persona openai=security-engineer
+```
+
+- `cortya persona add ID` downloads the role, checks it, shows you all of it and installs it only when you agree. A role is a few paragraphs of plain text: what it owns, how it works, what it will not do, how it speaks, 30 personality traits and how it behaves in a group. It runs nothing and changes nothing on your computer.
+- Every file is checked against the SHA-256 and size in the catalog's index and against strict format rules (no HTML, links, code fences or control characters, fixed headings, 8 KiB at most). A file that fails any check is not installed. `cortya persona update` shows you a newer version before it replaces the old one.
+- Every role has 30 traits, each from 1 to 10 (humor, honesty, skepticism, risk tolerance, decisiveness, verbosity, patience and so on) with a few words on what the number means for that role. They are what makes one role different from another. `cortya persona tune ID` lists them; `cortya persona tune ID "Risk Tolerance" 3` changes one for you only. The role file is not touched, a role update keeps your changes, and `--reset` removes them.
+- Each role also has a notes file that only you write: `cortya persona note cto "we ship Rust only"`. The newest notes are added to what that role is given. They stay on your computer and are only ever sent, inside a request, to the connection you chose for that role. `cortya persona notes ID` shows them; `cortya persona forget ID` deletes them.
+- In Quorum a role is given to a Voice for its own answer. In Conduct it is added to that participant's instructions. The Chair and the reviewers stay neutral on purpose. Set `ensemble.personas` (for example `["claude=cto", "openai=security-engineer"]`) to use roles every time.
+- A role is guidance about perspective. It does not change any rule Cortya or the model follows, and a role never gives a model any ability or credential. Turn the whole feature off with `personas.enabled`.
+- Cortya does not write notes for you or change a role or its traits by itself. The catalog is public at https://github.com/CortyaHQ/cortya-personas.
+
 ## Cost and safety
 
 - Before anything is sent, Cortya shows who gets the text and an upper bound on the cost. Quorum and Conduct also stop before a dollar budget you set (default $0.50), keeping the Chair's step in reserve.
@@ -74,5 +92,6 @@ Everything above can be set once instead of typed each time, in Settings under A
 | `ensemble.conduct_roles` | The angle each participant takes in a Conduct, one entry per connection, written name=text. Example: ["grok=the skeptic", "claude=the user's advocate"]. Each is limited to 200 characters (list of text) | `(empty)` |
 | `ensemble.conduct_turns` | How many turns a Conduct discussion takes (1 to 8) (whole number, 1 to 8) | `4` |
 | `ensemble.max_tokens` | The longest answer each Voice may give in a Quorum. Longer answers cost more; models that think before answering need room, so very small values may give empty answers (whole number, 16 to 4096) | `1024` |
+| `ensemble.personas` | The role each Voice takes in Quorum and Conduct, one entry per connection, written connection=role. Example: ["claude=cto", "openai=security-engineer"]. The role must be installed (cortya persona add ID). The Chair and the reviewers stay neutral. A --persona flag overrides this for one run (list of text) | `(empty)` |
 | `ensemble.verdict_log` | Keep a local list of which verdicts each reviewer gave (names and verdict words only, no question or answer text) so cortya ai verdicts can show whether a reviewer ever disagrees (true or false) | `true` |
 | `ensemble.voices` | Connections (names from cortya ai list) used for Quorum and Conduct when you do not name any on the command line; 2 to 5 for Quorum, 2 to 4 for Conduct. Example: ["claude", "openai"] (list of text) | `(empty)` |
