@@ -16,6 +16,12 @@ cortya ai test claude
 
 The key is read from the keyboard with echo off, from a pipe, or from an environment variable you name (`--key-env VAR`), and goes into the operating system's credential store (Windows Credential Manager, the macOS Keychain, or the Linux Secret Service: GNOME Keyring or KWallet), tied to the service's address. It is never written to a settings file, never exported by `cortya config --export`, and never sent anywhere but its own service. Settings hold connection names only. On Linux a keyring service must be running; if there is none, Cortya says so and stores nothing.
 
+## Roles and starting prompts in the window (0.57.0)
+
+**Prompt Dictionary.** Open the command palette (Ctrl+Shift+P) and choose Prompt Dictionary. Type to filter the list by name or category, press Enter on one, and answer its questions one line at a time (Enter alone skips a question, and the brief then says it is left to a sensible default). Cortya opens Ask AI with the finished brief already in the box, in the mode the entry suggests, and goes straight to the review step: who receives it and the most it can cost are shown before anything is sent, and E edits the brief. An entry that suits a Conduct runs as a Quorum for now, with a note saying so.
+
+**Roles.** In a Quorum's review step press R. The picker lists each Voice, the Reviewers and the Chair with the role each has now; choose one, then choose from your installed roles (or no role). The choice is saved in your settings (`ensemble.personas`, `ensemble.reviewer_persona`, `ensemble.chair_persona`) and the review step shows it. Installing a role is still done from a terminal (`cortya persona add ID`), because it downloads files and shows you the role first; the picker tells you so when none are installed.
+
 ## First run in the window: the quick start
 
 With no connections yet, choosing Ask AI (or Connect your AI in the command palette, Ctrl+Shift+P) opens a quick start instead of asking you to type a command. It explains the two ways to give Cortya access (one OpenRouter key, or your own key per vendor), takes the OpenRouter key hidden, and sets up three connections with it: `or-claude` (Claude Haiku), `or-gemini` (Gemini) and `or-gpt-oss` (gpt-oss), all through OpenRouter. It sends one tiny test question first; if the key is refused nothing is kept. Esc leaves the screen at any point before the test starts. You can change or remove the connections afterwards in Settings > AI.
