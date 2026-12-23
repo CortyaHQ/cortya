@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.61.0",
+  "cortya_version": "0.62.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -741,6 +741,15 @@
       "label": "tmux session name",
       "restart_required": false,
       "type": "string"
+    },
+    {
+      "category": "Sessions",
+      "default": true,
+      "description": "When the connection to tmux drops (the network goes away, ssh ends) try to attach again by itself, up to 5 times a little apart, and open the session's panes as fresh tabs; what ran in tmux kept running",
+      "key": "tmux.reconnect",
+      "label": "tmux reconnect",
+      "restart_required": false,
+      "type": "boolean"
     },
     {
       "category": "General",

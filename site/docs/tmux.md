@@ -25,7 +25,14 @@ Whatever the target, tmux 2.9 or newer is needed. `tmux.binary` is a program nam
 - `tmux.target` (default `local`): where tmux runs.
 - `tmux.binary` (default `tmux`): the tmux program for a local target.
 - `tmux.history_lines` (default 2000, 0 to 50000): history fetched when you attach.
+- `tmux.reconnect` (default on): when the connection drops, attach again by itself (see below).
 - `tmux.session_name` (default `cortya`): the session to join or create. Letters, digits, underscore, hyphen and dot, up to 64, not starting with a hyphen or dot.
+
+## When the connection drops
+
+If the connection ends without tmux saying so (the network goes away, the ssh process ends), Cortya says so in a notice and tries to attach again by itself: up to 5 attempts, waiting 2, 5, 10, 20 and 30 seconds before them. When one works, the session's panes open as fresh tabs with their history and the old, dead tabs close. What ran in tmux kept running the whole time. After the fifth failure it stops and tells you; run Attach tmux session when the connection is back. Turn it off with `tmux.reconnect = false`.
+
+It does not reconnect when tmux itself ended the connection (someone detached the client, the session was closed, tmux was stopped) or when you closed the tabs: those are on purpose.
 
 ## What protects you
 
@@ -34,5 +41,4 @@ Everything tmux sends is treated as untrusted text. Cortya reads tmux's control 
 ## Not yet
 
 - Splits shown as splits, and tmux's own layout (each pane is its own tab for now).
-- Reconnecting by itself. If the connection drops (or the SSH host goes away), the tab ends; run Attach tmux session again and the same pane comes back, because tmux kept it running.
 - tmux's prefix keys are sent as typed to the pane, so your tmux configuration still applies inside the pane, but Cortya does not draw tmux's status line.

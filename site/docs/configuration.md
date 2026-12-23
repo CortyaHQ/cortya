@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.61.0)
+# Configure Cortya (version 0.62.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -95,6 +95,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `tmux.binary`: The tmux program Attach tmux session runs for a local target: a plain name (tmux) or a full path. It needs tmux 2.9 or newer. Cortya runs it with fixed arguments and never through a shell. Values: text; default tmux.
 - `tmux.history_lines`: How many lines of a tmux pane's history are fetched when you attach, so the tab starts with its scrollback (0 to 50000). Values: whole number, 0 to 50000; default 2000.
 - `tmux.session_name`: The tmux session Attach tmux session joins, or creates if it does not exist yet: letters, digits, underscore, hyphen and dot, up to 64. Values: text; default cortya.
+- `tmux.reconnect`: When the connection to tmux drops (the network goes away, ssh ends) try to attach again by itself, up to 5 times a little apart, and open the session's panes as fresh tabs; what ran in tmux kept running. Values: true or false; default true.
 - `paste.confirm_multiline`: Ask before pasting several lines into a shell that would run each line. Values: true or false; default true.
 
 ### AI
