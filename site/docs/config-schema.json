@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.52.0",
+  "cortya_version": "0.53.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -701,6 +701,35 @@
       "description": "A role id the Chair takes when it writes the report, for example product-manager. Empty means a neutral Chair, which is the default",
       "key": "ensemble.chair_persona",
       "label": "Chair persona",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "Sessions",
+      "default": "tmux",
+      "description": "The tmux program Attach tmux session runs: a plain name (tmux) or a full path. It needs tmux 2.9 or newer. Cortya runs it with fixed arguments and never through a shell",
+      "key": "tmux.binary",
+      "label": "tmux program",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "Sessions",
+      "default": 2000,
+      "description": "How many lines of a tmux pane's history are fetched when you attach, so the tab starts with its scrollback (0 to 50000)",
+      "key": "tmux.history_lines",
+      "label": "tmux history lines",
+      "max": 50000,
+      "min": 0,
+      "restart_required": false,
+      "type": "integer"
+    },
+    {
+      "category": "Sessions",
+      "default": "cortya",
+      "description": "The tmux session Attach tmux session joins, or creates if it does not exist yet: letters, digits, underscore, hyphen and dot, up to 64",
+      "key": "tmux.session_name",
+      "label": "tmux session name",
       "restart_required": false,
       "type": "string"
     },
