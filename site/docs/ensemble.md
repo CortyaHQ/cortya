@@ -16,6 +16,10 @@ cortya ai test claude
 
 The key is read from the keyboard with echo off, from a pipe, or from an environment variable you name (`--key-env VAR`), and goes into the operating system's credential store (Windows Credential Manager, the macOS Keychain, or the Linux Secret Service: GNOME Keyring or KWallet), tied to the service's address. It is never written to a settings file, never exported by `cortya config --export`, and never sent anywhere but its own service. Settings hold connection names only. On Linux a keyring service must be running; if there is none, Cortya says so and stores nothing.
 
+## Suggested role notes (0.59.0)
+
+When a Conduct ends with a conclusion and at least one participant took a role, the finished page offers N: suggest role notes. That makes one small call to the Chair (metered like any other call) asking for at most one short lesson per role, based on the record. Each suggestion is shown to you in full, one at a time, and is saved to that role's notes only if you press Y or Enter; N skips it and Esc stops. A saved note is given to that role in your future runs (and is checked for secrets before any run, like your own notes). A suggestion that contains a link or looks like a secret is dropped before you see it, and the text is cleaned and limited to a short line. Notes are plain text files on your computer; `cortya persona notes ID` shows them and `cortya persona forget ID` deletes all notes for a role.
+
 ## Conduct in the window (0.58.1)
 
 Choose Ask AI: Conduct in the command palette (Ctrl+Shift+P), type the topic, and press Enter for the review step. It shows the participants (your `ensemble.voices`, at most four) with the angle each takes (`ensemble.conduct_roles`) and any role (R opens the role picker), the Chair, the number of turns (`ensemble.conduct_turns`), and the budget the run will not pass (`ensemble.budget_cents`, with the Chair's conclusion kept in reserve). Enter starts it.
