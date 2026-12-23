@@ -16,6 +16,20 @@ cortya ai test claude
 
 The key is read from the keyboard with echo off, from a pipe, or from an environment variable you name (`--key-env VAR`), and goes into the operating system's credential store (Windows Credential Manager, the macOS Keychain, or the Linux Secret Service: GNOME Keyring or KWallet), tied to the service's address. It is never written to a settings file, never exported by `cortya config --export`, and never sent anywhere but its own service. Settings hold connection names only. On Linux a keyring service must be running; if there is none, Cortya says so and stores nothing.
 
+## One key for many models: OpenRouter
+
+If you do not want a separate key and sign-up for every vendor, add connections through OpenRouter, an aggregator: one key reaches many vendors' models, and each connection picks a different model by its `vendor/model` id.
+
+```
+cortya ai add or-claude --provider openrouter --model anthropic/claude-sonnet-5.5
+cortya ai add or-gpt --provider openrouter --model openai/gpt-5.5
+cortya ai add or-gemini --provider openrouter --model google/gemini-helium
+```
+
+Each connection asks for the key (the same OpenRouter key every time, or `--key-env`). It is kept in the credential store and sent only to openrouter.ai, like any other key. A Chorus or Quorum over these connections works exactly as before.
+
+**What changes, plainly:** with an aggregator your prompts pass through OpenRouter and then the model's own provider, under their terms and not ours; with a key held directly at each vendor they go to that vendor only. Cortya asks OpenRouter to use only providers that do not keep prompts (`data_collection: deny`), and a model that has no such provider fails with an error saying so. The check for secret-looking text before sending still applies. Prices are OpenRouter's listed price per token for the model; the models Cortya has read the price of are in its table, and any other model is costed at the highest known price (so the cost shown can only be too high) until it is added. Buying credits from OpenRouter may carry a fee, which Cortya does not see.
+
 - `cortya ai keys` lists every connection: whether a key is stored, the one address it may be sent to, when it was last used and this month's spend.
 - `cortya ai rotate NAME` replaces a key only if the new one works: it is tried with one small call first, and the old key is kept if the call fails. `cortya ai key NAME` replaces it without the test.
 
