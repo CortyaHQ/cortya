@@ -16,6 +16,10 @@ cortya ai test claude
 
 The key is read from the keyboard with echo off, from a pipe, or from an environment variable you name (`--key-env VAR`), and goes into the operating system's credential store (Windows Credential Manager, the macOS Keychain, or the Linux Secret Service: GNOME Keyring or KWallet), tied to the service's address. It is never written to a settings file, never exported by `cortya config --export`, and never sent anywhere but its own service. Settings hold connection names only. On Linux a keyring service must be running; if there is none, Cortya says so and stores nothing.
 
+## First run in the window: the quick start
+
+With no connections yet, choosing Ask AI (or Connect your AI in the command palette, Ctrl+Shift+P) opens a quick start instead of asking you to type a command. It explains the two ways to give Cortya access (one OpenRouter key, or your own key per vendor), takes the OpenRouter key hidden, and sets up three connections with it: `or-claude` (Claude Haiku), `or-gemini` (Gemini) and `or-gpt-oss` (gpt-oss), all through OpenRouter. It sends one tiny test question first; if the key is refused nothing is kept. Esc leaves the screen at any point before the test starts. You can change or remove the connections afterwards in Settings > AI.
+
 ## One key for many models: OpenRouter
 
 If you do not want a separate key and sign-up for every vendor, add connections through OpenRouter, an aggregator: one key reaches many vendors' models, and each connection picks a different model by its `vendor/model` id.
