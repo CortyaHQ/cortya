@@ -1,14 +1,16 @@
 # tmux in Cortya
 
-tmux keeps your terminal sessions running on a machine, even when you close the window. Cortya can attach to a tmux session and show it as a normal tab, with Cortya's scrolling, search, copy and themes. This is an early step: **it shows one pane, the first one of the session you name.** tmux windows and splits come in a later release. tmux can run on this computer, inside WSL, or on another computer over SSH.
+tmux keeps your terminal sessions running on a machine, even when you close the window. Cortya can attach to a tmux session and show it as a normal tab, with Cortya's scrolling, search, copy and themes. **Every tmux pane is a tab.** A tmux window shows as a tab named after it; extra panes of a window are numbered tabs; windows you create inside tmux appear as new tabs by themselves, and renaming a window renames its tab. Splits shown as real splits come in a later release. tmux can run on this computer, inside WSL, or on another computer over SSH.
 
 ## Attach a session
 
 1. Open the command palette (Ctrl+Shift+P) and choose **Attach tmux session**.
 2. Cortya joins the tmux session named in Settings (`tmux.session_name`, `cortya` by default), or creates it if it does not exist.
-3. A new tab shows the pane with its history (`tmux.history_lines` lines, 2000 by default), and what you type goes to it.
+3. Tabs open for the session's panes, each with its history (`tmux.history_lines` lines, 2000 by default), and what you type goes to the pane in front. The tab titles start with `tmux:`.
 
-Closing the tab detaches. tmux and everything running in it keeps going, and attaching again brings the same pane back.
+When tmux's own active window changes (for example you press your tmux prefix and `n`, or create a window) and you are in one of its tabs, the matching tab comes to the front.
+
+Closing a tab lets go of its pane: the pane keeps running in tmux, and comes back as a tab if you attach again. Closing the last tab, or the window, detaches. tmux and everything running in it keeps going. A pane that ends inside tmux closes its tab.
 
 ## Where tmux runs (`tmux.target`)
 
@@ -27,10 +29,10 @@ Whatever the target, tmux 2.9 or newer is needed. `tmux.binary` is a program nam
 
 ## What protects you
 
-Everything tmux sends is treated as untrusted text. Cortya reads tmux's control stream with a strict parser that never hands it to the terminal engine; only the output of the pane you chose reaches the screen, and only after its history has arrived and been confirmed with a secret value that no pane can print. What you type is sent to tmux as hexadecimal bytes, never as text that tmux could interpret, and typing is ignored while history is still being replayed so a replay can never be answered. Counts of windows, panes and waiting commands are capped, and anything unexpected ends the attach with a plain message instead of guessing.
+Everything tmux sends is treated as untrusted text. Cortya reads tmux's control stream with a strict parser that never hands it to the terminal engine; only the output of a pane reaches that pane's tab, and only after its history has arrived and been confirmed with a secret value that no pane can print. What you type is sent to tmux as hexadecimal bytes, never as text that tmux could interpret, and typing is ignored while history is still being replayed so a replay can never be answered. Counts of windows, panes and waiting commands are capped, and anything unexpected ends the attach with a plain message instead of guessing.
 
 ## Not yet
 
-- More than one pane or window, splits and tmux's own layout.
+- Splits shown as splits, and tmux's own layout (each pane is its own tab for now).
 - Reconnecting by itself. If the connection drops (or the SSH host goes away), the tab ends; run Attach tmux session again and the same pane comes back, because tmux kept it running.
 - tmux's prefix keys are sent as typed to the pane, so your tmux configuration still applies inside the pane, but Cortya does not draw tmux's status line.
