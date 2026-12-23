@@ -3,6 +3,7 @@
 Cortya is in early alpha (Windows, macOS and Linux; the Windows build is not code-signed yet) and is available at https://cortya.com/download/. This page tracks direction, not dates. What has to be true to move from early alpha to beta and to 1.0.0 is on the [release criteria](release-criteria.md) page. Priorities are set by Cortya's focus: running several AI agents at once.
 
 ## Built
+- Conduct, more honest (0.55.1, [#75](https://github.com/CortyaHQ/cortya/issues/75)): fewer cut-off turns, the Chair told what failed, no questions to nobody, personas shown in the run header.
 - One key for many models (0.55.0, [#74](https://github.com/CortyaHQ/cortya/issues/74)): OpenRouter as a provider, with private-by-default routing and prices read from its list.
 - tmux targets (0.54.0, [#26](https://github.com/CortyaHQ/cortya/issues/26)): `tmux.target` local, WSL or SSH (your own ssh, key login), and a tmux line in `cortya doctor`.
 - tmux, first step (0.53.0, [#26](https://github.com/CortyaHQ/cortya/issues/26)): attach a local tmux session as a tab with its history, from the command palette. One pane; settings `tmux.binary`, `tmux.history_lines`, `tmux.session_name`.
