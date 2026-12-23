@@ -16,9 +16,17 @@ cortya ai test claude
 
 The key is read from the keyboard with echo off, from a pipe, or from an environment variable you name (`--key-env VAR`), and goes into the operating system's credential store (Windows Credential Manager, the macOS Keychain, or the Linux Secret Service: GNOME Keyring or KWallet), tied to the service's address. It is never written to a settings file, never exported by `cortya config --export`, and never sent anywhere but its own service. Settings hold connection names only. On Linux a keyring service must be running; if there is none, Cortya says so and stores nothing.
 
+## Conduct in the window (0.58.1)
+
+Choose Ask AI: Conduct in the command palette (Ctrl+Shift+P), type the topic, and press Enter for the review step. It shows the participants (your `ensemble.voices`, at most four) with the angle each takes (`ensemble.conduct_roles`) and any role (R opens the role picker), the Chair, the number of turns (`ensemble.conduct_turns`), and the budget the run will not pass (`ensemble.budget_cents`, with the Chair's conclusion kept in reserve). Enter starts it.
+
+The discussion appears turn by turn and follows the newest lines; scroll with Up/Down, End goes back to following. A turn that was cut off at the length limit says so. Esc asks the run to stop after the call in progress (a call already on its way may still be billed); Esc again leaves the page.
+
+**Questions for you.** A participant that cannot go on without a fact only you know may end its message with one question. The discussion pauses and the page shows it; type an answer and press Enter, or press Enter on an empty line to skip it. Your answer joins the discussion like any message, so the other participants and the Chair see it, and it is checked for secrets before it is sent (a secret-looking answer is not sent). At most two questions are asked in one run, and a skipped question is simply left open. At the end the page lists what was asked and what you answered.
+
 ## Roles and starting prompts in the window (0.57.0)
 
-**Prompt Dictionary.** Open the command palette (Ctrl+Shift+P) and choose Prompt Dictionary. Type to filter the list by name or category, press Enter on one, and answer its questions one line at a time (Enter alone skips a question, and the brief then says it is left to a sensible default). Cortya opens Ask AI with the finished brief already in the box, in the mode the entry suggests, and goes straight to the review step: who receives it and the most it can cost are shown before anything is sent, and E edits the brief. An entry that suits a Conduct runs as a Quorum for now, with a note saying so.
+**Prompt Dictionary.** Open the command palette (Ctrl+Shift+P) and choose Prompt Dictionary. Type to filter the list by name or category, press Enter on one, and answer its questions one line at a time (Enter alone skips a question, and the brief then says it is left to a sensible default). Cortya opens Ask AI with the finished brief already in the box, in the mode the entry suggests, and goes straight to the review step: who receives it and the most it can cost are shown before anything is sent, and E edits the brief. An entry that suits a Conduct opens as a Conduct.
 
 **Roles.** In a Quorum's review step press R. The picker lists each Voice, the Reviewers and the Chair with the role each has now; choose one, then choose from your installed roles (or no role). The choice is saved in your settings (`ensemble.personas`, `ensemble.reviewer_persona`, `ensemble.chair_persona`) and the review step shows it. Installing a role is still done from a terminal (`cortya persona add ID`), because it downloads files and shows you the role first; the picker tells you so when none are installed.
 
