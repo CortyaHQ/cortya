@@ -3,6 +3,7 @@
 Cortya is in early alpha (Windows, macOS and Linux; the Windows build is not code-signed yet) and is available at https://cortya.com/download/. This page tracks direction, not dates. What has to be true to move from early alpha to beta and to 1.0.0 is on the [release criteria](release-criteria.md) page. Priorities are set by Cortya's focus: running several AI agents at once.
 
 ## Built
+- Suggested role notes (0.59.0, [#79](https://github.com/CortyaHQ/cortya/issues/79)): after a Conduct the Chair can suggest one lesson per role; you approve each one before it is saved. Still to come: the unlock prompt for keys.
 - Conduct in the window (0.58.1, [#78](https://github.com/CortyaHQ/cortya/issues/78)): a live discussion page, a pause when a participant has a real question for you, and Esc to stop.
 - Roles and starting prompts in the window (0.57.0, [#77](https://github.com/CortyaHQ/cortya/issues/77)): a Prompt Dictionary picker and a role picker in a Quorum's review step. Installing a role from the window is still to come.
 - First run in the window (0.56.0, [#76](https://github.com/CortyaHQ/cortya/issues/76)): a quick start in the window that takes one OpenRouter key, tests it and sets up three models. Next in the window: role and prompt pickers ([#77](https://github.com/CortyaHQ/cortya/issues/77)), Conduct ([#78](https://github.com/CortyaHQ/cortya/issues/78)), suggested notes you approve ([#79](https://github.com/CortyaHQ/cortya/issues/79)).
