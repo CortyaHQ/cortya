@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.53.0",
+  "cortya_version": "0.54.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -706,8 +706,17 @@
     },
     {
       "category": "Sessions",
+      "default": "local",
+      "description": "Where tmux runs: local (this computer), wsl or wsl:DISTRO (Windows only, inside WSL), or ssh://host or ssh://user@host (another computer, using your own ssh with key-based login: Cortya cannot answer a password or host-key question, so connect once in a terminal first). Nothing else is accepted",
+      "key": "tmux.target",
+      "label": "tmux target",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "Sessions",
       "default": "tmux",
-      "description": "The tmux program Attach tmux session runs: a plain name (tmux) or a full path. It needs tmux 2.9 or newer. Cortya runs it with fixed arguments and never through a shell",
+      "description": "The tmux program Attach tmux session runs for a local target: a plain name (tmux) or a full path. It needs tmux 2.9 or newer. Cortya runs it with fixed arguments and never through a shell",
       "key": "tmux.binary",
       "label": "tmux program",
       "restart_required": false,

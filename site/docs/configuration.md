@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.53.0)
+# Configure Cortya (version 0.54.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -91,7 +91,8 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `sessions.confirm_close_running`: Ask before closing a session or window while a program is running. Values: true or false; default true.
 - `sessions.restore`: At start, reopen last time's sessions (new shells in the same folders): off remembers nothing, ask offers, auto just does it. Values: one of: off, ask, auto; default ask.
 - `sessions.background`: Run new sessions in a small background host so they keep running when you close the window, and come back (with their screen) when you open Cortya again. Closing a session's tab still ends it; `cortya host --stop` ends them all. Off by default. Values: true or false; default false.
-- `tmux.binary`: The tmux program Attach tmux session runs: a plain name (tmux) or a full path. It needs tmux 2.9 or newer. Cortya runs it with fixed arguments and never through a shell. Values: text; default tmux.
+- `tmux.target`: Where tmux runs: local (this computer), wsl or wsl:DISTRO (Windows only, inside WSL), or ssh://host or ssh://user@host (another computer, using your own ssh with key-based login: Cortya cannot answer a password or host-key question, so connect once in a terminal first). Nothing else is accepted. Values: text; default local.
+- `tmux.binary`: The tmux program Attach tmux session runs for a local target: a plain name (tmux) or a full path. It needs tmux 2.9 or newer. Cortya runs it with fixed arguments and never through a shell. Values: text; default tmux.
 - `tmux.history_lines`: How many lines of a tmux pane's history are fetched when you attach, so the tab starts with its scrollback (0 to 50000). Values: whole number, 0 to 50000; default 2000.
 - `tmux.session_name`: The tmux session Attach tmux session joins, or creates if it does not exist yet: letters, digits, underscore, hyphen and dot, up to 64. Values: text; default cortya.
 - `paste.confirm_multiline`: Ask before pasting several lines into a shell that would run each line. Values: true or false; default true.
