@@ -3,6 +3,7 @@
 Cortya is in early alpha (Windows, macOS and Linux; the Windows build is not code-signed yet) and is available at https://cortya.com/download/. This page tracks direction, not dates. What has to be true to move from early alpha to beta and to 1.0.0 is on the [release criteria](release-criteria.md) page. Priorities are set by Cortya's focus: running several AI agents at once.
 
 ## Built
+- Font picker (0.61.0, [#80](https://github.com/CortyaHQ/cortya/issues/80)): every installed monospace font is offered, Windows included. Key remapping with a recorder was already there.
 - tmux windows as tabs (0.60.0, [#26](https://github.com/CortyaHQ/cortya/issues/26)): every tmux pane is a tab. Next: panes as real splits with tmux's layout, and reconnecting by itself.
 - Suggested role notes (0.59.0, [#79](https://github.com/CortyaHQ/cortya/issues/79)): after a Conduct the Chair can suggest one lesson per role; you approve each one before it is saved. Still to come: the unlock prompt for keys.
 - Conduct in the window (0.58.1, [#78](https://github.com/CortyaHQ/cortya/issues/78)): a live discussion page, a pause when a participant has a real question for you, and Esc to stop.
