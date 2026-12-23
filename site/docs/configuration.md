@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.50.0)
+# Configure Cortya (version 0.51.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -108,7 +108,9 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `ensemble.verdict_log`: Keep a local list of which verdicts each reviewer gave (names and verdict words only, no question or answer text) so cortya ai verdicts can show whether a reviewer ever disagrees. Values: true or false; default true.
 - `personas.enabled`: Let Ensemble Voices take a role (CTO, security engineer...) from the public persona catalog. Roles are text a model is given, shown to you before you install them; nothing is downloaded until you run cortya persona add. Turn off to ignore all roles. Values: true or false; default true.
 - `personas.source`: Where roles are downloaded from: an https address that serves index.json and a roles folder. Every file is checked against the SHA-256 in the index and against strict format rules before it is installed. The default is the public Cortya catalog. Values: text; default https://raw.githubusercontent.com/CortyaHQ/cortya-personas/main.
-- `ensemble.personas`: The role each Voice takes in Quorum and Conduct, one entry per connection, written connection=role. Example: ["claude=cto", "openai=security-engineer"]. The role must be installed (cortya persona add ID). The Chair and the reviewers stay neutral. A --persona flag overrides this for one run. Values: list of text; default (empty).
+- `ensemble.personas`: The role each Voice takes in Quorum and Conduct, one entry per connection, written connection=role. Example: ["claude=cto", "openai=security-engineer"]. The role must be installed (cortya persona add ID). The Chair and the reviewers stay neutral unless you set a role for them below. A --persona flag overrides this for one run. Values: list of text; default (empty).
+- `ensemble.reviewer_persona`: A role id (from cortya persona list, installed with cortya persona add) that every reviewer in a Quorum looks through, for example security-engineer for a security-minded cross-review. Empty means neutral reviewers, which is the default and the fairer choice. Values: text; default (empty).
+- `ensemble.chair_persona`: A role id the Chair takes when it writes the report, for example product-manager. Empty means a neutral Chair, which is the default. Values: text; default (empty).
 
 ### Agents
 

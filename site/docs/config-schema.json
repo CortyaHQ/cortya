@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.50.0",
+  "cortya_version": "0.51.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -680,11 +680,29 @@
     {
       "category": "AI",
       "default": [],
-      "description": "The role each Voice takes in Quorum and Conduct, one entry per connection, written connection=role. Example: [\"claude=cto\", \"openai=security-engineer\"]. The role must be installed (cortya persona add ID). The Chair and the reviewers stay neutral. A --persona flag overrides this for one run",
+      "description": "The role each Voice takes in Quorum and Conduct, one entry per connection, written connection=role. Example: [\"claude=cto\", \"openai=security-engineer\"]. The role must be installed (cortya persona add ID). The Chair and the reviewers stay neutral unless you set a role for them below. A --persona flag overrides this for one run",
       "key": "ensemble.personas",
       "label": "Ensemble personas",
       "restart_required": false,
       "type": "string_list"
+    },
+    {
+      "category": "AI",
+      "default": "",
+      "description": "A role id (from cortya persona list, installed with cortya persona add) that every reviewer in a Quorum looks through, for example security-engineer for a security-minded cross-review. Empty means neutral reviewers, which is the default and the fairer choice",
+      "key": "ensemble.reviewer_persona",
+      "label": "Reviewer persona",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "AI",
+      "default": "",
+      "description": "A role id the Chair takes when it writes the report, for example product-manager. Empty means a neutral Chair, which is the default",
+      "key": "ensemble.chair_persona",
+      "label": "Chair persona",
+      "restart_required": false,
+      "type": "string"
     },
     {
       "category": "General",

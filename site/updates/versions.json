@@ -1,6 +1,105 @@
 {
     "releases":  [
                      {
+                         "version":  "0.51.0",
+                         "date":  "2026-12-23",
+                         "notes_url":  "https://cortya.com/changelog/",
+                         "withdrawn":  false,
+                         "notes_md":  "Cortya 0.51.0 (early alpha). Windows x64 is unsigned: SmartScreen will warn, choose More info, then Run anyway.\n\n**Added** (#71)\n- Ten more roles in the public persona catalog (22 in all): full stack developer, mobile developer, data engineer, machine learning engineer, cloud architect, database administrator, UI designer, engineering manager, project manager and copywriter, each with the same 30 tunable traits. `cortya persona list` shows them; nothing is installed until you add a role.\n- A role for the reviewers and one for the Chair in a Quorum, both off by default (a neutral panel is the fairer choice): `--reviewer-persona ROLE` / `ensemble.reviewer_persona` makes every reviewer look through one role, for example a security engineer for a security-minded cross-review; `--chair-persona ROLE` / `ensemble.chair_persona` gives the Chair a hat. The same text rules apply as for Voices.\n- In the window, the Quorum review step shows which role each Voice takes, and which role the reviewers and the Chair take if you set one, before anything is sent.\n\n**Fixed**\n- The cost shown before a Quorum did not count the text of a persona, so with roles it could understate the cost bound. It now counts the roles of the Voices, the reviewers and the Chair, in the command line and in the window. (The limit enforced while the run is under way already counted it, so nothing could pass its budget.)\n\n**Not in this release, said plainly**\n- No role picker in the window yet: roles are chosen with `ensemble.personas`, `ensemble.reviewer_persona` and `ensemble.chair_persona` (Settings, AI) or the command-line flags. The window shows what was chosen.\n- Roles still do not learn from your runs. Suggesting a note after a run, saved only if you approve it, is not built yet.\n\nFiles: installer (`-setup.exe`), zip, the macOS zip, the Linux `.deb`, `.rpm` and `.tar.gz`, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
+                         "assets":  [
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.51.0-windows-x64.zip",
+                                            "size":  4171621,
+                                            "sha256":  "09f79e0f71cca1d2f032181ab257f45d81b4785877ffaa419375d95f7f821c30",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.51.0/cortya-0.51.0-windows-x64.zip",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/09f79e0f71cca1d2f032181ab257f45d81b4785877ffaa419375d95f7f821c30",
+                                                       "status":  "done",
+                                                       "flagged":  0,
+                                                       "total":  67
+                                                   }
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "installer",
+                                            "name":  "cortya-0.51.0-windows-x64-setup.exe",
+                                            "size":  4762221,
+                                            "sha256":  "06bb1a8288d7c2967650e3abc48db8e4d359329d1f29ef3ba0cf7e30ef27e921",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.51.0/cortya-0.51.0-windows-x64-setup.exe",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/06bb1a8288d7c2967650e3abc48db8e4d359329d1f29ef3ba0cf7e30ef27e921",
+                                                       "status":  "done",
+                                                       "flagged":  4,
+                                                       "total":  70
+                                                   }
+                                        },
+                                        {
+                                            "os":  "macos",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.51.0-macos-aarch64.zip",
+                                            "size":  5181810,
+                                            "sha256":  "b82da8e205f31d8e8ec0473b2b4ce7b94bb5893ca840dc3cc49fba43428ab51c",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.51.0/cortya-0.51.0-macos-aarch64.zip",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/b82da8e205f31d8e8ec0473b2b4ce7b94bb5893ca840dc3cc49fba43428ab51c",
+                                                       "status":  "done",
+                                                       "flagged":  0,
+                                                       "total":  62
+                                                   }
+                                        },
+                                        {
+                                            "os":  "linux",
+                                            "kind":  "deb",
+                                            "name":  "cortya-0.51.0-linux-x86_64.deb",
+                                            "size":  7482046,
+                                            "sha256":  "9a05d6db3d9da1822440a77ae711e0d6c351ce8cd69efe6b8d2d480b6e0f6b4e",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.51.0/cortya-0.51.0-linux-x86_64.deb"
+                                        },
+                                        {
+                                            "os":  "linux",
+                                            "kind":  "rpm",
+                                            "name":  "cortya-0.51.0-linux-x86_64.rpm",
+                                            "size":  7491122,
+                                            "sha256":  "e4faaafde65d1be633a65a836a98089f7055ad4321bf40d86de0f37bb230da3c",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.51.0/cortya-0.51.0-linux-x86_64.rpm"
+                                        },
+                                        {
+                                            "os":  "linux",
+                                            "kind":  "targz",
+                                            "name":  "cortya-0.51.0-linux-x86_64.tar.gz",
+                                            "size":  9990082,
+                                            "sha256":  "addfe5816484f004b42a3a4e3de0e962450fb0bc23e1888e5e55534d32b35325",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.51.0/cortya-0.51.0-linux-x86_64.tar.gz"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sums",
+                                            "name":  "cortya-0.51.0-SHA256SUMS.txt",
+                                            "size":  684,
+                                            "sha256":  "3cb5c836a2a9fd3b8c1a65bec2ed01d74cd159f3014e0bdc189fd1eb9ee68295",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.51.0/cortya-0.51.0-SHA256SUMS.txt"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sig",
+                                            "name":  "cortya-0.51.0-SHA256SUMS.txt.sig",
+                                            "size":  294,
+                                            "sha256":  "f6f839a36a43a88e8cff65cf2d9005136d9c572990acd730067d04008b5fbbfd",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.51.0/cortya-0.51.0-SHA256SUMS.txt.sig"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sbom",
+                                            "name":  "cortya-0.51.0-sbom.cdx.json",
+                                            "size":  68020,
+                                            "sha256":  "f4b5a7c40e2a8c49c161b0d83eff5e2705adf7348bbfaace3e9da87461e8b6b9",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.51.0/cortya-0.51.0-sbom.cdx.json"
+                                        }
+                                    ]
+                     },
+                     {
                          "version":  "0.50.0",
                          "date":  "2026-12-23",
                          "notes_url":  "https://cortya.com/changelog/",
@@ -888,105 +987,6 @@
                                             "size":  68020,
                                             "sha256":  "46fa8e21cb5b1b193c51103014dfb5ea9dc6a9614681465b9c8e67bee2d0a426",
                                             "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.42.1/cortya-0.42.1-sbom.cdx.json"
-                                        }
-                                    ]
-                     },
-                     {
-                         "version":  "0.42.0",
-                         "date":  "2026-12-21",
-                         "notes_url":  "https://cortya.com/changelog/",
-                         "withdrawn":  false,
-                         "notes_md":  "Cortya 0.42.0 (early alpha). Windows x64 is unsigned: SmartScreen will warn, choose More info, then Run anyway.\n\n**Added** (#63)\n- Updates no longer interrupt running programs. A downloaded update installs only when you close the last Cortya window with nothing running in it. If a program is running when you close, the update waits for the next quiet close, and the close question says so.\n- Settings: `updates.apply` is `when-idle` (the default), `when-asked` or `never`; `updates.skip_version` skips one version. Teams and administrators can lock both. `updates.mode`, `updates.check` and the palette command \"Install update when I close Cortya\" work as before, and an explicit \"install now\" is the only thing that updates over running work.\n- When you close the window with a program running and an update is waiting, the close question offers `U`: close and update to that version now (this ends what is running; Enter still closes without updating).\n- Other windows are respected: the installer starts only when no other Cortya window of yours is open, and if Cortya cannot tell, it waits.\n- `cortya update --rollback [VERSION] [--dry-run]` goes back to an older release: the newest older one, or the version you name. The installer comes from the release page, is checked against the SHA-256 published on cortya.com, and is refused while another Cortya window is open. `--dry-run` only downloads and checks. It makes no connection when `updates.check` is off.\n- After a restart, if a restored session had a Claude Code conversation running, Cortya offers to continue it: the exact `claude --resume ...` command is shown and nothing is typed unless you confirm.\n\n**Fixed**\n- The in-app Check for updates and Install update commands now respect `updates.check = false` too.\n\n**Changed**\n- The homepage button says Download, and the download page shows Windows, macOS and Linux buttons side by side with your system highlighted.\n- The download page says what to do if Windows Security removes the unsigned file by mistake (restore it from Protection history and report it to Microsoft).\n\nFiles: installer (`-setup.exe`), zip, the macOS zip, the Linux `.deb`, `.rpm` and `.tar.gz`, `SHA256SUMS` with its `.sig`, and the SBOM. SHA-256 for every file is on https://cortya.com/download/.",
-                         "assets":  [
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "zip",
-                                            "name":  "cortya-0.42.0-windows-x64.zip",
-                                            "size":  3969580,
-                                            "sha256":  "70cb5a90204edc071179fd13e081520d82cefcd61132fcb6951f9e4e4a2bf78c",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.42.0/cortya-0.42.0-windows-x64.zip",
-                                            "vt":  {
-                                                       "link":  "https://www.virustotal.com/gui/file/70cb5a90204edc071179fd13e081520d82cefcd61132fcb6951f9e4e4a2bf78c",
-                                                       "status":  "done",
-                                                       "flagged":  0,
-                                                       "total":  67
-                                                   }
-                                        },
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "installer",
-                                            "name":  "cortya-0.42.0-windows-x64-setup.exe",
-                                            "size":  4630364,
-                                            "sha256":  "3a63da54a4e54fb9a525d85baa8463118e0ce538d077ed79ab7b6f6d5a5e8ff4",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.42.0/cortya-0.42.0-windows-x64-setup.exe",
-                                            "vt":  {
-                                                       "link":  "https://www.virustotal.com/gui/file/3a63da54a4e54fb9a525d85baa8463118e0ce538d077ed79ab7b6f6d5a5e8ff4",
-                                                       "status":  "done",
-                                                       "flagged":  3,
-                                                       "total":  69
-                                                   }
-                                        },
-                                        {
-                                            "os":  "macos",
-                                            "kind":  "zip",
-                                            "name":  "cortya-0.42.0-macos-aarch64.zip",
-                                            "size":  4965694,
-                                            "sha256":  "8e69fddcd80e0a2b54a8035a96997de34fb9438dfe2ce05525f802e1ea8259f3",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.42.0/cortya-0.42.0-macos-aarch64.zip",
-                                            "vt":  {
-                                                       "link":  "https://www.virustotal.com/gui/file/8e69fddcd80e0a2b54a8035a96997de34fb9438dfe2ce05525f802e1ea8259f3",
-                                                       "status":  "done",
-                                                       "flagged":  0,
-                                                       "total":  67
-                                                   }
-                                        },
-                                        {
-                                            "os":  "linux",
-                                            "kind":  "deb",
-                                            "name":  "cortya-0.42.0-linux-x86_64.deb",
-                                            "size":  7310110,
-                                            "sha256":  "51689ea2a04ad702865223d23c781a542f37ca4832cca067434e87c717214d52",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.42.0/cortya-0.42.0-linux-x86_64.deb"
-                                        },
-                                        {
-                                            "os":  "linux",
-                                            "kind":  "rpm",
-                                            "name":  "cortya-0.42.0-linux-x86_64.rpm",
-                                            "size":  7320559,
-                                            "sha256":  "dea30af779c4f7ab9b8ab2fa8c7b66c154fe0c936b8cb1ef9c5de9c890de0450",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.42.0/cortya-0.42.0-linux-x86_64.rpm"
-                                        },
-                                        {
-                                            "os":  "linux",
-                                            "kind":  "targz",
-                                            "name":  "cortya-0.42.0-linux-x86_64.tar.gz",
-                                            "size":  9760601,
-                                            "sha256":  "4c23f15ebcf6a7fc451604331dbb3ef135996df1e85ed488d7467355d0199632",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.42.0/cortya-0.42.0-linux-x86_64.tar.gz"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sums",
-                                            "name":  "cortya-0.42.0-SHA256SUMS.txt",
-                                            "size":  684,
-                                            "sha256":  "f9196246645c70cf8ab81a949a021dd41efbdc08801f5d4f538aa949337a8d50",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.42.0/cortya-0.42.0-SHA256SUMS.txt"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sig",
-                                            "name":  "cortya-0.42.0-SHA256SUMS.txt.sig",
-                                            "size":  294,
-                                            "sha256":  "ecf613d9b970cca2a797b71d0c1175c7abcdbd6a9b5baecd6c0af0fda1354c61",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.42.0/cortya-0.42.0-SHA256SUMS.txt.sig"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sbom",
-                                            "name":  "cortya-0.42.0-sbom.cdx.json",
-                                            "size":  68020,
-                                            "sha256":  "3e5fed179fcc6efcb98fd378be74abc8fab0da46f62d4bd1ea2f67ae31ca054b",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.42.0/cortya-0.42.0-sbom.cdx.json"
                                         }
                                     ]
                      }
