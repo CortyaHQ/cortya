@@ -14,7 +14,10 @@ cortya ai list
 cortya ai test claude
 ```
 
-The key is read from the keyboard or a pipe and goes into the operating system's credential store, tied to the service's address. It is never written to a settings file, never exported by `cortya config --export`, and never sent anywhere but its own service. Settings hold connection names only.
+The key is read from the keyboard with echo off, from a pipe, or from an environment variable you name (`--key-env VAR`), and goes into the operating system's credential store (Windows Credential Manager, the macOS Keychain, or the Linux Secret Service: GNOME Keyring or KWallet), tied to the service's address. It is never written to a settings file, never exported by `cortya config --export`, and never sent anywhere but its own service. Settings hold connection names only. On Linux a keyring service must be running; if there is none, Cortya says so and stores nothing.
+
+- `cortya ai keys` lists every connection: whether a key is stored, the one address it may be sent to, when it was last used and this month's spend.
+- `cortya ai rotate NAME` replaces a key only if the new one works: it is tried with one small call first, and the old key is kept if the call fails. `cortya ai key NAME` replaces it without the test.
 
 ## Roles
 
