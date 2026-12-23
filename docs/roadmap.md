@@ -3,6 +3,7 @@
 Cortya is in early alpha (Windows, macOS and Linux; the Windows build is not code-signed yet) and is available at https://cortya.com/download/. This page tracks direction, not dates. What has to be true to move from early alpha to beta and to 1.0.0 is on the [release criteria](release-criteria.md) page. Priorities are set by Cortya's focus: running several AI agents at once.
 
 ## Built
+- tmux reconnect (0.62.0, [#26](https://github.com/CortyaHQ/cortya/issues/26)): a dropped connection is retried by itself (`tmux.reconnect`). Next for tmux: panes as real splits.
 - Font picker (0.61.0, [#80](https://github.com/CortyaHQ/cortya/issues/80)): every installed monospace font is offered, Windows included. Key remapping with a recorder was already there.
 - tmux windows as tabs (0.60.0, [#26](https://github.com/CortyaHQ/cortya/issues/26)): every tmux pane is a tab. Next: panes as real splits with tmux's layout, and reconnecting by itself.
 - Suggested role notes (0.59.0, [#79](https://github.com/CortyaHQ/cortya/issues/79)): after a Conduct the Chair can suggest one lesson per role; you approve each one before it is saved. Still to come: the unlock prompt for keys.
@@ -62,7 +63,7 @@ Cortya is in early alpha (Windows, macOS and Linux; the Windows build is not cod
 - Richer status (model, cost, context) for more agents beyond Claude Code, adapter by adapter from each tool's documented hooks or output. (Other agents already show as running in the sidebar.)
 - GPU rendering, with an automatic fallback. Measured first (see [#24](https://github.com/CortyaHQ/cortya/issues/24)): at normal window sizes the current renderer is fast enough, so this waits until a very large window feels slow or an effect needs it; row-level redraw is the cheaper step to try first.
 - Sessions that survive closing the window (restore of folders is in 0.11.0).
-- tmux, next ([#26](https://github.com/CortyaHQ/cortya/issues/26)): panes as splits with tmux's own layout, and an automatic reconnect after a dropped connection.
+- tmux, next ([#26](https://github.com/CortyaHQ/cortya/issues/26)): panes as splits with tmux's own layout.
 - More personas, next ([#71](https://github.com/CortyaHQ/cortya/issues/71)): roles beyond building software, a role picker in the window, and learning from your runs only with your approval.
 - Prompt Dictionary, next ([#72](https://github.com/CortyaHQ/cortya/issues/72)): a picker in the window, a link on the website that opens Cortya on a prompt, and your own entries.
 - Key vault, next steps ([#73](https://github.com/CortyaHQ/cortya/issues/73)): an unlock prompt before first use (Windows Hello, Touch ID), encrypted export and import, and later an optional end-to-end encrypted sync.
