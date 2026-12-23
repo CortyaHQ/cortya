@@ -84,6 +84,16 @@ cortya quorum claude,openai --persona claude=cto --persona openai=security-engin
 
 Everything above can be set once instead of typed each time, in Settings under AI, with `cortya config --set`, in the config file, in a team base file or in an administrator's managed file (which can lock any of them). Command-line flags override the settings for one run; a locked setting cannot be overridden, and a locked number is a ceiling. The full list, with defaults, is below and in the [configuration guide](https://cortya.com/docs/configuration/).
 
+## Starting prompts
+
+The Prompt Dictionary is a set of ready-made starting requests for building real things (a game, a website, a Discord bot, a command-line tool, a security review, tests, a README). Each one comes with the questions Cortya asks before anything is built. See them at cortya.com/prompts/, or in a terminal:
+
+- `cortya prompt list` shows them, `cortya prompt list review` only one category.
+- `cortya prompt show ID` shows the whole entry: the starting prompt, the questions and what "done" means.
+- `cortya prompt run ID` shows the entry, asks the questions one line at a time (press Enter to skip one; a skipped question is left to a sensible default), then shows the brief, saves it and copies it. It sends nothing.
+
+Then you send the brief yourself, to one AI, to `cortya ask`, or to a Quorum or Conduct, which show who receives it and the most it can cost before they send. Each entry names the Ensemble mode that suits it and the roles that fit (add one with `cortya persona add ROLE`). The prompts are compiled into Cortya and work offline. A link on the website only names a prompt; it never carries text or a command.
+
 | Setting | What it is | Default |
 |---|---|---|
 | `ai.limit_connection_cents` | The most one AI connection may cost in a calendar month, by this computer's own count. 1000 = $10.00 (whole number, 0 to 1000000) | `1000` |
