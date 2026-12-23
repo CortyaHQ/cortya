@@ -65,7 +65,7 @@ A Quorum takes 2 to 5 Voices. The Chair should be a different connection from th
 cortya conduct claude,openai --chair grok --turns 4 --role claude="the user's advocate" --role openai="the maintainer"
 ```
 
-Participants take turns in a fixed order, at most 8 turns and 4 participants. Each turn sees only the topic, its own role, a rolling summary and the latest messages, never the whole transcript, so the cost does not grow with the square of the turns. The Chair keeps the summary and writes the conclusion.
+The person cannot answer during a run, so participants are told not to ask questions but to state an assumption and carry on. A turn that stops at the output limit is marked CUT OFF, and the Chair is given a record of how many turns were held, which failed and which were cut off, so its conclusion (and its confidence) reflects what it actually saw. The run's header shows each participant's persona. Participants take turns in a fixed order, at most 8 turns and 4 participants. Each turn sees only the topic, its own role, a rolling summary and the latest messages, never the whole transcript, so the cost does not grow with the square of the turns. The Chair keeps the summary and writes the conclusion.
 
 ## Personas: give a Voice a role
 
