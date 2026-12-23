@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.60.0",
+  "cortya_version": "0.61.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -7,7 +7,7 @@
     {
       "category": "Font",
       "default": "Consolas",
-      "description": "Name of an installed monospace font (the default is Consolas on Windows, Menlo on macOS and DejaVu Sans Mono on Linux; if the font is not installed Cortya uses another common monospace font)",
+      "description": "Name of an installed monospace font; the settings page lists every one on this computer (the default is Consolas on Windows, Menlo on macOS and DejaVu Sans Mono on Linux; if the font is not installed Cortya uses another common monospace font)",
       "key": "font.family",
       "label": "Font family",
       "restart_required": false,
