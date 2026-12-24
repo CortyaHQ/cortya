@@ -38,6 +38,18 @@ The discussion appears turn by turn and follows the newest lines; scroll with Up
 
 With no connections yet, choosing Ask AI (or Connect your AI in the command palette, Ctrl+Shift+P) opens a quick start instead of asking you to type a command. It explains the two ways to give Cortya access (one OpenRouter key, or your own key per vendor), takes the OpenRouter key hidden, and sets up three connections with it: `or-claude` (Claude Haiku), `or-gemini` (Gemini) and `or-gpt-oss` (gpt-oss), all through OpenRouter. It sends one tiny test question first; if the key is refused nothing is kept. Esc leaves the screen at any point before the test starts. You can change or remove the connections afterwards in Settings > AI.
 
+## Amazon Bedrock (your own AWS account)
+
+If your organisation runs its models on Amazon Bedrock, add a Bedrock connection with an Amazon Bedrock API key. The model runs in your AWS account and region; Cortya sends the key and your question only to `bedrock-runtime.REGION.amazonaws.com` (a PrivateLink name for the same service is also accepted) and refuses any other address, even if the connection file is edited.
+
+```
+cortya ai add bed-sonnet --provider bedrock --region us-east-1 --model MODEL_ID
+```
+
+`MODEL_ID` is the model or inference profile id shown in the Bedrock console (for example one that starts with `us.anthropic.`). The key is entered hidden (or `--key-env`) and kept in the operating system's credential store, never in a file. Cortya uses the Bedrock Converse API; the answer, its token counts and its cost estimate appear like any other connection's, and the same review step and spend limits apply. Prices for Anthropic models on Bedrock are estimated from the vendor's list price plus a 10% margin, and any model not in the price table is estimated at a deliberately high default, so an estimate can only overstate.
+
+Amazon says long-term Bedrock API keys are meant for exploration and recommends short-term keys (at most 12 hours) for production; use a dedicated IAM user with a policy limited to the models you need, with an expiry, and rotate it (`cortya ai rotate`). Rotation and credentials from your AWS sign-in are not automated yet. Prompts and answers go to AWS under your account's terms, and your own CloudTrail logs the calls.
+
 ## One key for many models: OpenRouter
 
 If you do not want a separate key and sign-up for every vendor, add connections through OpenRouter, an aggregator: one key reaches many vendors' models, and each connection picks a different model by its `vendor/model` id.
