@@ -21,8 +21,18 @@ Cortya is a terminal first. For people who mostly want to ask the AI something, 
 - With a current project, its notes go with your Ensemble questions first (shown in the review step like all memory), then the global memory folder if you have one; Quorum and Conduct runs are journaled in the project's notes. `--no-memory`, `memory.use_in_runs` and `memory.journal` turn it off for projects as well; an empty `memory.folder` only turns off the global folder.
 - Names are turned into a plain folder name, so a name can never point outside the projects folder. Nothing is created until you ask.
 
+## Created items
+When you ask the AI to create something (a plan, a table, a script), the answer can come back as an item instead of text to copy. With `items.mode` on (it is on by default with the guided experience), a short instruction is added to your question and the review step says so. On the answers page press **I** to see the items: choose one, **P** to preview, **Enter** to save, **A** to save all, **O** to open the folder. Items are saved in the current project's `items/` folder, or `Cortya/Items` in your home folder when no project is open.
+
+- Nothing is written until you save it, and Cortya never runs anything it creates; a script is labelled so you read it first.
+- The AI only suggests a name: it is reduced to a plain file name (no folders, no `..`) with an allowed extension (`.md .txt .csv .json .py .sh .ps1`), so an item can never land outside the items folder.
+- Saving over an item that exists keeps the old one under `.versions`, so nothing is overwritten.
+- Text is cleaned of terminal control characters and look-alike characters, items are capped in size and number per answer.
+- **F** on the answers page asks a follow-up in the same conversation: the earlier question and answers go with it (the review says how much) so the AI can follow on.
+- Palette: Items: open the folder where created items are saved.
+
 ## Settings
-`ui.experience`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
+`ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 
 ## Not in this release
-The Created items panel (documents, tables and scripts the AI makes, shown beside the conversation to review and save), versions of an item, and a redesigned home. The terminal is unchanged.
+A side panel that stays open beside the conversation, and a redesigned home with cards by job. The terminal is unchanged.

@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.68.0",
+  "cortya_version": "0.69.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -618,6 +618,20 @@
       "description": "technical opens Cortya as the terminal it has always been. guided opens on a home screen where you type a question for the Ensemble or pick a starting prompt, with the terminal one keypress away (Esc). An administrator can set this for a team with a managed settings file",
       "key": "ui.experience",
       "label": "Experience",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "AI",
+      "choices": [
+        "auto",
+        "on",
+        "off"
+      ],
+      "default": "auto",
+      "description": "When on, a short instruction is added to your questions so documents, tables and scripts you ask the AI to create come back as items you can review and save (press I on the answers page). The review step says when it is added. auto turns it on with the guided experience and leaves it off otherwise. Nothing is saved until you save it, and Cortya never runs anything it creates",
+      "key": "items.mode",
+      "label": "Created items",
       "restart_required": false,
       "type": "choice"
     },
