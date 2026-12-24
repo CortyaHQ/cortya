@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.63.0",
+  "cortya_version": "0.64.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -369,6 +369,16 @@
       "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
       "key": "keybindings.palette",
       "label": "Key: command palette",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+k",
+      "description": "Open the quick switcher: one box to jump to a session, open a recent folder in a new session, or start a profile",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.switcher",
+      "label": "Key: quick switcher",
       "restart_required": false,
       "type": "key_binding"
     },
