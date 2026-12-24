@@ -48,6 +48,8 @@ cortya ai add bed-sonnet --provider bedrock --region us-east-1 --model MODEL_ID
 
 `MODEL_ID` is the model or inference profile id shown in the Bedrock console (for example one that starts with `us.anthropic.`). The key is entered hidden (or `--key-env`) and kept in the operating system's credential store, never in a file. Cortya uses the Bedrock Converse API; the answer, its token counts and its cost estimate appear like any other connection's, and the same review step and spend limits apply. Prices for Anthropic models on Bedrock are estimated from the vendor's list price plus a 10% margin, and any model not in the price table is estimated at a deliberately high default, so an estimate can only overstate.
 
+When AWS refuses a call, Cortya says in plain words what usually causes it and what to check: an expired key, a key without permission for the model, a model id or inference profile that does not exist in the region, a model not enabled for the account, throttling, or a problem on AWS's side, followed by AWS's own message. `cortya ai list` shows when each key was stored; `ai.key_warn_days` warns when a key is older than you want.
+
 Amazon says long-term Bedrock API keys are meant for exploration and recommends short-term keys (at most 12 hours) for production; use a dedicated IAM user with a policy limited to the models you need, with an expiry, and rotate it (`cortya ai rotate`). Rotation and credentials from your AWS sign-in are not automated yet. Prompts and answers go to AWS under your account's terms, and your own CloudTrail logs the calls.
 
 ## One key for many models: OpenRouter
@@ -144,6 +146,7 @@ Then you send the brief yourself, to one AI, to `cortya ask`, or to a Quorum or 
 
 | Setting | What it is | Default |
 |---|---|---|
+| `ai.key_warn_days` | cortya ai list shows when each key was stored and, with this above 0, warns once a key is older than this many days. Useful for long-term keys such as an Amazon Bedrock API key; it does not replace the expiry set where the key was made. 0 = no warning (whole number, 0 to 3650) | `0` |
 | `ai.limit_connection_cents` | The most one AI connection may cost in a calendar month, by this computer's own count. 1000 = $10.00 (whole number, 0 to 1000000) | `1000` |
 | `ai.limit_month_cents` | The most all AI connections together may cost in a calendar month, by this computer's own count (approximate). 2500 = $25.00 (whole number, 0 to 1000000) | `2500` |
 | `ai.limit_run_cents` | The most one AI run may cost, counting the worst case of each call before it is sent. 100 = $1.00. Local to this computer; also set limits at each provider (whole number, 0 to 100000) | `100` |

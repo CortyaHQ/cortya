@@ -1,12 +1,12 @@
 {
-    "version":  "0.73.0",
+    "version":  "0.74.0",
     "description":  "The orchestrator terminal: a cross-platform terminal built around agent sessions.",
     "homepage":  "https://cortya.com",
     "license":  "Proprietary",
     "architecture":  {
                          "64bit":  {
-                                       "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.73.0/cortya-0.73.0-windows-x64.zip",
-                                       "hash":  "0fd8a04d5bbd182d3dd3dfefbdc5ac0692bb85ad6e69cd6bf85a22ff564b8577"
+                                       "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.74.0/cortya-0.74.0-windows-x64.zip",
+                                       "hash":  "16c12f9690787a9e767c93279713e49dceecf854d6156c54431c92fbd211c29f"
                                    }
                      },
     "bin":  "cortya.exe",

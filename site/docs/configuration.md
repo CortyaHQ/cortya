@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.73.0)
+# Configure Cortya (version 0.74.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -108,6 +108,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 ### AI
 
 - `ai.max_engines`: How many AI connections one Ensemble run may use at once (1 to 6). More engines cost more and take longer. Values: whole number, 1 to 6; default 3.
+- `ai.key_warn_days`: cortya ai list shows when each key was stored and, with this above 0, warns once a key is older than this many days. Useful for long-term keys such as an Amazon Bedrock API key; it does not replace the expiry set where the key was made. 0 = no warning. Values: whole number, 0 to 3650; default 0.
 - `ai.limit_run_cents`: The most one AI run may cost, counting the worst case of each call before it is sent. 100 = $1.00. Local to this computer; also set limits at each provider. Values: whole number, 0 to 100000; default 100.
 - `ai.limit_connection_cents`: The most one AI connection may cost in a calendar month, by this computer's own count. 1000 = $10.00. Values: whole number, 0 to 1000000; default 1000.
 - `ai.limit_month_cents`: The most all AI connections together may cost in a calendar month, by this computer's own count (approximate). 2500 = $25.00. Values: whole number, 0 to 1000000; default 2500.
