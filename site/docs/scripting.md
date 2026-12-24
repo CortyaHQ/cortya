@@ -28,6 +28,7 @@ Each capability is its own switch because they are not equally risky: a screen c
 | `cortya-ctl focus <id>` | switch to a session (or pane) | `allow_navigate` |
 | `cortya-ctl split [right\|down]` | split the current pane; a new session opens beside or below it | `allow_navigate` |
 | `cortya-ctl prompt <prev\|next>` | scroll the active session to the previous or next command prompt (needs the PowerShell shell integration) | `allow_navigate` |
+| `cortya-ctl history <id>` | the commands that session has run, oldest first: `text`, `exit` (null until the shell reports it) and `at` (seconds since 1970); needs the shell integration | `allow_read_text` |
 | `cortya-ctl last-output <id>` | the output of that session's last finished command (`lines` is null when there is none) | `allow_read_text` |
 | `cortya-ctl new [--profile NAME]` | open a session with the default shell, or from a configured profile | `allow_navigate` |
 | `cortya-ctl text <id> [--scrollback N]` | the screen text (and N more rows above it) | `allow_read_text` |

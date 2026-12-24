@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.64.0",
+  "cortya_version": "0.65.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -379,6 +379,26 @@
       "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
       "key": "keybindings.switcher",
       "label": "Key: quick switcher",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+shift+h",
+      "description": "Search the commands run in every open session; Enter puts the one you pick on the prompt (nothing runs until you press Enter again)",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.history",
+      "label": "Key: command history",
+      "restart_required": false,
+      "type": "key_binding"
+    },
+    {
+      "category": "Keys",
+      "default": "ctrl+alt+c",
+      "description": "Copy the text of the last command that was run",
+      "format": "modifiers+key, for example ctrl+shift+a; must include ctrl, alt or super",
+      "key": "keybindings.copy_last_command",
+      "label": "Key: copy last command",
       "restart_required": false,
       "type": "key_binding"
     },

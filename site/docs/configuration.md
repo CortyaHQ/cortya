@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.64.0)
+# Configure Cortya (version 0.65.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -75,6 +75,8 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `keybindings.resize_down`: Move the divider downward. Values: key combination, for example ctrl+shift+a; default alt+shift+down.
 - `keybindings.palette`: Open the command palette. Values: key combination, for example ctrl+shift+a; default ctrl+shift+p.
 - `keybindings.switcher`: Open the quick switcher: one box to jump to a session, open a recent folder in a new session, or start a profile. Values: key combination, for example ctrl+shift+a; default ctrl+shift+k.
+- `keybindings.history`: Search the commands run in every open session; Enter puts the one you pick on the prompt (nothing runs until you press Enter again). Values: key combination, for example ctrl+shift+a; default ctrl+shift+h.
+- `keybindings.copy_last_command`: Copy the text of the last command that was run. Values: key combination, for example ctrl+shift+a; default ctrl+alt+c.
 - `keybindings.open_update`: Open the download page when an update is shown. Values: key combination, for example ctrl+shift+a; default ctrl+shift+u.
 - `keybindings.goto_session_modifier`: Modifier for jumping to session 1 to 9 (off sends the digits to the shell). Values: one of: alt, ctrl, super, off; default alt.
 - `keybindings.broadcast`: Turn typing into every pane on screen (and back); only for split panes. Values: key combination, for example ctrl+shift+a; default alt+shift+b.
