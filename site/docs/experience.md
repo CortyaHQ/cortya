@@ -1,0 +1,28 @@
+# Guided start and projects
+
+Cortya is a terminal first. For people who mostly want to ask the AI something, there is an optional guided start, and projects keep each piece of work together. Both are off to the side: nothing changes for anyone who uses Cortya as a terminal.
+
+## Choose how Cortya starts
+- `ui.experience` has two values: `technical` (the default: Cortya opens on your shell, as it always has) and `guided` (Cortya opens on a home screen).
+- A new install is asked once ("Ask first" or "Terminal first"). Existing installs are never changed. Change it any time in Settings (General, Experience) or with `cortya config --set ui.experience guided`.
+- An administrator can set `ui.experience` for a whole team in the managed settings file (see the configuration guide), so staff who are not programmers open straight onto the home screen. A managed value cannot be changed from the app.
+
+## The guided home
+- A box to type a question for the Ensemble, then Enter. Before anything is sent you see who receives it and the most it can cost, the same review step as everywhere in Cortya.
+- Under it, the first starting prompts from the Prompt Dictionary (Up and Down, Enter); each asks a few plain questions and builds a clear brief.
+- Esc leaves the home and shows the terminal; the command palette (Ctrl+Shift+P) is always there, and "Home: ask the Ensemble, or start from a prompt" brings the home back, in either experience.
+- Cortya chooses which AI connections answer from the ones you have set up; you do not pick a model for each question.
+
+## Projects
+- A project is a folder: `memory/` (plain notes, the same kind as in the memory guide), `items/` (what the AI creates for you, once you save it; coming in a later release) and `sessions/`.
+- They live in `Cortya/Projects` in your home folder, or in `projects.folder` (an absolute path).
+- Create and switch from the palette ("Project: open or create") or the command line: `cortya project new NAME`, `list`, `open NAME`, `path [NAME]`, `close`.
+- Opening a project from the palette starts a session in its folder and makes it the current project (`projects.current`).
+- With a current project, its notes go with your Ensemble questions first (shown in the review step like all memory), then the global memory folder if you have one; Quorum and Conduct runs are journaled in the project's notes. `--no-memory`, `memory.use_in_runs` and `memory.journal` turn it off for projects as well; an empty `memory.folder` only turns off the global folder.
+- Names are turned into a plain folder name, so a name can never point outside the projects folder. Nothing is created until you ask.
+
+## Settings
+`ui.experience`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
+
+## Not in this release
+The Created items panel (documents, tables and scripts the AI makes, shown beside the conversation to review and save), versions of an item, and a redesigned home. The terminal is unchanged.

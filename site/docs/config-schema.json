@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.66.0",
+  "cortya_version": "0.67.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -609,9 +609,40 @@
       "type": "string_list"
     },
     {
+      "category": "General",
+      "choices": [
+        "technical",
+        "guided"
+      ],
+      "default": "technical",
+      "description": "technical opens Cortya as the terminal it has always been. guided opens on a home screen where you type a question for the Ensemble or pick a starting prompt, with the terminal one keypress away (Esc). An administrator can set this for a team with a managed settings file",
+      "key": "ui.experience",
+      "label": "Experience",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "General",
+      "default": "",
+      "description": "Where projects live: one folder each, with its own memory notes, items and sessions. Empty means Cortya/Projects in your home folder. Must be an absolute path",
+      "key": "projects.folder",
+      "label": "Projects folder",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "General",
+      "default": "",
+      "description": "The project in use: its memory is used with Ensemble questions and runs are journaled there, and sessions you open from the project picker start in its folder. Set by cortya project open or the palette; empty means none",
+      "key": "projects.current",
+      "label": "Current project",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
       "category": "AI",
       "default": "",
-      "description": "The folder of plain markdown notes Ensemble keeps its memory in (a journal of runs, project notes, a short Hot note). Empty turns memory off. Set it up with: cortya memory init. Any editor can open it, Obsidian included",
+      "description": "The folder of plain markdown notes Ensemble keeps its memory in (a journal of runs, project notes, a short Hot note). Empty turns this global folder off (a project has its own notes; see projects.current). To switch ALL memory off, including projects, set memory.use_in_runs and memory.journal to false. Set it up with: cortya memory init. Any editor can open it, Obsidian included",
       "key": "memory.folder",
       "label": "Memory folder",
       "restart_required": false,
@@ -620,7 +651,7 @@
     {
       "category": "AI",
       "default": true,
-      "description": "Write one note per Ensemble run (question, answers, verdict, cost) into the memory folder. Runs whose text looks like it holds a secret are not saved",
+      "description": "Write one note per Ensemble run (question, answers, verdict, cost) into the current project's notes, or the memory folder when there is no current project. Runs whose text looks like it holds a secret are not saved. false turns journaling off everywhere",
       "key": "memory.journal",
       "label": "Save a journal note per run",
       "restart_required": false,
@@ -629,7 +660,7 @@
     {
       "category": "AI",
       "default": true,
-      "description": "Send the start of your Hot note and the notes that best match the question along with an Ensemble question. You are shown exactly what goes before anything is sent; --no-memory leaves it out of one run",
+      "description": "Send the start of your Hot note and the notes that best match the question (the current project's notes and the memory folder) along with an Ensemble question. false turns this off everywhere. You are shown exactly what goes before anything is sent; --no-memory leaves it out of one run",
       "key": "memory.use_in_runs",
       "label": "Send memory with questions",
       "restart_required": false,

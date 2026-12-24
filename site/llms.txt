@@ -7,6 +7,7 @@
 - Scripting Cortya (cortya-ctl and its pipe protocol): https://cortya.com/docs/scripting.md
 - tmux in Cortya (attach a session as a tab): https://cortya.com/docs/tmux.md
 - Memory (a folder of plain notes Ensemble reads and journals to): https://cortya.com/docs/memory.md
+- Guided start and projects (an optional home screen to ask the Ensemble, a folder per project): https://cortya.com/docs/experience.md
 - Ensemble (ask several AI models, Quorum, Conduct; its settings): https://cortya.com/docs/ensemble.md
 - The same as a web page: https://cortya.com/docs/configuration/
 - Every setting as JSON: https://cortya.com/docs/config-schema.json
@@ -14,4 +15,4 @@
 - Security and reporting: https://cortya.com/security/
 - Release notes: https://cortya.com/changelog/
 
-Current version: 0.66.0. To change a setting: cortya config --set KEY VALUE (see the configuration page for rules).
+Current version: 0.67.0. To change a setting: cortya config --set KEY VALUE (see the configuration page for rules).

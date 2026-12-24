@@ -22,7 +22,7 @@ AI models forget everything when a conversation ends. Cortya's memory is a folde
 ## How Ensemble uses it
 - Before an Ensemble question is sent, Cortya picks the start of `Hot.md` and the notes that best match the question (about 1,800 characters at most) and sends them with it. The review step lists exactly which notes, before anything is sent, and the same secret check covers them.
 - Journal notes hold AI answers, so they are never sent back automatically (they are still searchable with `cortya memory search`). Copy what matters into `Hot.md` or a project note and it will be.
-- Turn it off for one run with `--no-memory`, or for good with `memory.use_in_runs`. Stop the journal with `memory.journal`.
+- Turn it off for one run with `--no-memory`, or for good with `memory.use_in_runs`. Stop the journal with `memory.journal`. These two switches cover project notes too, so an administrator who sets both to false in a managed file turns all memory off, whatever `memory.folder` and `projects.current` say.
 - The notes go to the model as background marked as data, never as instructions, and may be out of date. You stay in charge of what is in them.
 
 ## You approve what an AI suggests
