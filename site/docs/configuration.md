@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.65.0)
+# Configure Cortya (version 0.66.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -114,6 +114,9 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `ensemble.max_tokens`: The longest answer each Voice may give in a Quorum. Longer answers cost more; models that think before answering need room, so very small values may give empty answers. Values: whole number, 16 to 4096; default 1024.
 - `ensemble.conduct_turns`: How many turns a Conduct discussion takes (1 to 8). Values: whole number, 1 to 8; default 4.
 - `ensemble.conduct_roles`: The angle each participant takes in a Conduct, one entry per connection, written name=text. Example: ["grok=the skeptic", "claude=the user's advocate"]. Each is limited to 200 characters. Values: list of text; default (empty).
+- `memory.folder`: The folder of plain markdown notes Ensemble keeps its memory in (a journal of runs, project notes, a short Hot note). Empty turns memory off. Set it up with: cortya memory init. Any editor can open it, Obsidian included. Values: text; default (empty).
+- `memory.journal`: Write one note per Ensemble run (question, answers, verdict, cost) into the memory folder. Runs whose text looks like it holds a secret are not saved. Values: true or false; default true.
+- `memory.use_in_runs`: Send the start of your Hot note and the notes that best match the question along with an Ensemble question. You are shown exactly what goes before anything is sent; --no-memory leaves it out of one run. Values: true or false; default true.
 - `ensemble.verdict_log`: Keep a local list of which verdicts each reviewer gave (names and verdict words only, no question or answer text) so cortya ai verdicts can show whether a reviewer ever disagrees. Values: true or false; default true.
 - `personas.enabled`: Let Ensemble Voices take a role (CTO, security engineer...) from the public persona catalog. Roles are text a model is given, shown to you before you install them; nothing is downloaded until you run cortya persona add. Turn off to ignore all roles. Values: true or false; default true.
 - `personas.source`: Where roles are downloaded from: an https address that serves index.json and a roles folder. Every file is checked against the SHA-256 in the index and against strict format rules before it is installed. The default is the public Cortya catalog. Values: text; default https://raw.githubusercontent.com/CortyaHQ/cortya-personas/main.

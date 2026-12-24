@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.65.0",
+  "cortya_version": "0.66.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -607,6 +607,33 @@
       "label": "Conduct roles",
       "restart_required": false,
       "type": "string_list"
+    },
+    {
+      "category": "AI",
+      "default": "",
+      "description": "The folder of plain markdown notes Ensemble keeps its memory in (a journal of runs, project notes, a short Hot note). Empty turns memory off. Set it up with: cortya memory init. Any editor can open it, Obsidian included",
+      "key": "memory.folder",
+      "label": "Memory folder",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "AI",
+      "default": true,
+      "description": "Write one note per Ensemble run (question, answers, verdict, cost) into the memory folder. Runs whose text looks like it holds a secret are not saved",
+      "key": "memory.journal",
+      "label": "Save a journal note per run",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "AI",
+      "default": true,
+      "description": "Send the start of your Hot note and the notes that best match the question along with an Ensemble question. You are shown exactly what goes before anything is sent; --no-memory leaves it out of one run",
+      "key": "memory.use_in_runs",
+      "label": "Send memory with questions",
+      "restart_required": false,
+      "type": "boolean"
     },
     {
       "category": "AI",
