@@ -23,7 +23,9 @@ Cortya is a terminal first. For people who mostly want to ask the AI something, 
 - Names are turned into a plain folder name, so a name can never point outside the projects folder. Nothing is created until you ask.
 
 ## Created items
-When you ask the AI to create something (a plan, a table, a script), the answer can come back as an item instead of text to copy. With `items.mode` on (it is on by default with the guided experience), a short instruction is added to your question and the review step says so. On the answers page press **I** to see the items: choose one, **P** to preview, **Enter** to save, **A** to save all, **O** to open the folder. Items are saved in the current project's `items/` folder, or `Cortya/Items` in your home folder when no project is open.
+When you ask the AI to create something (a plan, a table, a script), the answer can come back as an item instead of text to copy. With `items.mode` on (it is on by default with the guided experience), a short instruction is added to your question and the review step says so. On the answers page press **I** to see the items: choose one, **P** to preview, **Enter** to save, **A** to save all, **O** to open the folder. In a Quorum the Chair's text and each Voice's text are read separately (the source shown is the connection, never words in the answer); a Conduct discussion does not offer items yet. Answers in a Quorum use the `ensemble.max_tokens` limit, so a long document may be cut: raise it in Settings if you ask for one.
+
+Items are saved in the current project's `items/` folder, or `Cortya/Items` in your home folder when no project is open.
 
 - Nothing is written until you save it, and Cortya never runs anything it creates; a script is labelled so you read it first.
 - The AI only suggests a name: it is reduced to a plain file name (no folders, no `..`) with an allowed extension (`.md .txt .csv .json .py .sh .ps1`), so an item can never land outside the items folder.
