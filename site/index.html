@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cortya: the orchestrator terminal</title>
-<meta name="description" content="Cortya is a terminal built around agent sessions, for people who build platforms. Currently in early alpha for Windows, macOS and Linux.">
+<title>Cortya: ask several AIs, keep what they make</title>
+<meta name="description" content="Cortya is a terminal with an Ensemble of AI models built in: ask several AIs at once, compare their answers and keep the documents they create. Currently in early alpha for Windows, macOS and Linux.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#141009">
 <meta name="color-scheme" content="dark light">
-<meta property="og:title" content="Cortya: the orchestrator terminal">
-<meta property="og:description" content="Cortya is a terminal built around agent sessions, for people who build platforms. Currently in early alpha for Windows, macOS and Linux.">
+<meta property="og:title" content="Cortya: ask several AIs, keep what they make">
+<meta property="og:description" content="Cortya is a terminal with an Ensemble of AI models built in: ask several AIs at once, compare their answers and keep the documents they create. Currently in early alpha for Windows, macOS and Linux.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cortya">
 <meta property="og:image" content="https://cortya.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cortya, the orchestrator terminal">
+<meta property="og:image:alt" content="Cortya: ask several AIs, keep what they make">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cortya: the orchestrator terminal">
-<meta name="twitter:description" content="Cortya is a terminal built around agent sessions, for people who build platforms. Currently in early alpha for Windows, macOS and Linux.">
+<meta name="twitter:title" content="Cortya: ask several AIs, keep what they make">
+<meta name="twitter:description" content="Cortya is a terminal with an Ensemble of AI models built in: ask several AIs at once, compare their answers and keep the documents they create. Currently in early alpha for Windows, macOS and Linux.">
 <meta name="twitter:image" content="https://cortya.com/assets/og-image.png">
 <script>(function(){var d=document.documentElement,S=["ember","graphite","obsidian","signal","slate","observatory"];
 try{var pin=localStorage.getItem("cortya-scheme-pin"),last=localStorage.getItem("cortya-scheme-last"),s=pin&&S.indexOf(pin)>-1?pin:S.filter(function(x){return x!==last})[Math.floor(Math.random()*5)];
@@ -197,7 +197,18 @@ footer.site{align-items:center}
 @media (prefers-reduced-motion:reduce){html.js .bd,html.js .tick,html.js .tick::after{animation:none}}
 @media (max-width:560px){header.site .modeset{order:0;margin-left:auto}header.site nav.site{order:3;width:100%;margin-left:0}}
 
-.vt{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:.86rem}.vt .lab{color:var(--muted)}.vt a{color:var(--accent)}</style>
+.vt{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:.86rem}.vt .lab{color:var(--muted)}.vt a{color:var(--accent)}
+/* the drawn picture of the guided home on the homepage (decorative; the text around it says the same) */
+.mock{max-width:780px;margin:22px auto 10px;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:36px 26px 28px;text-align:center}
+.mock-hi{font-size:clamp(22px,3.4vw,30px);margin:0 0 20px;color:var(--ink,inherit)}
+.mock-box{border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-align:left;color:var(--muted);background:rgba(127,127,127,.08)}
+.mock-chips{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mock-chips span{border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);background:rgba(127,127,127,.14)}
+.mock-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:22px;text-align:left}
+.mock-tiles div{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:rgba(127,127,127,.06)}
+.mock-tiles div:first-child{border-color:var(--signal)}
+.mock-tiles b{display:block;font-size:15px}.mock-tiles small{display:block;color:var(--muted);font-size:12px;margin:2px 0 6px}.mock-tiles em{display:block;font-style:normal;color:var(--muted);font-size:13px}
+.block>h2{margin:0 0 14px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -224,9 +235,13 @@ footer.site{align-items:center}
             </div>
   </header>
   <main id="main">
-<section class="hero"><span class="pill"><span class="dot"></span><b>Early alpha</b> &middot; version 0.75.0 for Windows, macOS and Linux</span><h1>The <em>orchestrator</em> terminal.</h1><p class="lead">A cross-platform terminal built around agent sessions, for people who build platforms. See every session, what it is doing and what it costs, in one place.</p>
+<section class="hero"><span class="pill"><span class="dot"></span><b>Early alpha</b> &middot; version 0.76.0 for Windows, macOS and Linux</span><h1>Ask several AIs. <em>Keep what they make.</em></h1><p class="lead">Cortya puts an Ensemble of AI models in one place: ask Claude, GPT, Grok and others at once, compare their answers, and save the documents, tables and scripts they create into projects. It is a friendly home for questions, and a full terminal when you want one.</p>
 <div class="cta"><a class="btn primary lg" href="/download/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download</a><a class="btn lg" href="/security/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Is it safe?</a></div><p class="meta">Windows, macOS and Linux &middot; checksummed and signed list &middot; <a href="/download/#all-files">all files and install steps</a></p></section>
-<section class="block" aria-label="What Cortya is"><div class="cards"><div class="card"><h3>Sessions first</h3><p>The agent session, not the tab, is the unit. Each session has its own shell, and a sidebar shows live agent status, cost and limits.</p></div><div class="card"><h3>Same everywhere</h3><p>Windows, macOS (Apple silicon) and Linux (x86-64), the newer two still early. One portable, shareable configuration so a team gets the same terminal.</p></div><div class="card"><h3>Built for AI work</h3><p>Claude Code first, other agents later. Safe by default, with no telemetry unless you opt in.</p></div></div></section>
+<section class="block" aria-label="The guided home"><h2>A home that asks what you want to do</h2><div class="mock" aria-hidden="true"><p class="mock-hi">What should we work on?</p><div class="mock-box">Ask anything, or describe what you need</div><p class="mock-chips"><span>Project: Q1 plan</span><span>Ensemble: Cortya chooses</span><span>Items: 3 recent</span></p><div class="mock-tiles"><div><b>Write a policy</b><small>documents</small><em>A clear first draft you can edit</em></div><div><b>Turn a spreadsheet into a dashboard</b><small>data</small><em>An easy-to-read summary</em></div><div><b>Plan a project</b><small>planning</small><em>Steps, owners and dates</em></div><div><b>Review a draft</b><small>writing</small><em>What to fix, and why</em></div></div></div><p class="meta">The guided home, drawn in your theme's colours. Before anything is sent you see who receives your question and the most it can cost. <a href="/docs/experience/">How the guided start works</a></p></section>
+<section class="block" aria-label="What you can do"><h2>What you can do</h2><div class="cards"><div class="card"><h3>Ask many at once</h3><p>The same question goes to several AI models side by side. You see each answer, what it cost and how long it took.</p></div><div class="card"><h3>Compare and decide</h3><p>In a Quorum the models review each other's answers without names and a Chair writes the verdict, with the counting done by Cortya, not by a model. A Conduct is a guided discussion.</p></div><div class="card"><h3>Create and keep</h3><p>Documents, tables and scripts come back as items you review and save into a project, with earlier versions kept. Cortya never runs anything it creates.</p></div><div class="card"><h3>Remember, on your terms</h3><p>A folder of plain notes that opens in any editor. The AI can suggest notes, but nothing becomes memory until you accept it. You can pin a note, or never send it.</p></div><div class="card"><h3>Projects</h3><p>A folder per project with its own notes, created items and sessions, so work stays together.</p></div><div class="card"><h3>A real terminal too</h3><p>Sessions with their own shells, a sidebar showing agent status and cost, splits, themes, and the same settings on Windows, macOS and Linux.</p></div></div></section>
+<section class="block" aria-label="Two ways to use it"><h2>Two ways to use it</h2><div class="cards"><div class="card"><h3>Guided</h3><p>Open on the home screen: type a question or start from a prompt. Cortya chooses which AIs answer, so nobody has to pick a model. Good for people who mostly ask and write.</p></div><div class="card"><h3>Terminal</h3><p>Open on your shell and use Ensemble from the command palette, a side panel or the <code>cortya</code> commands. Good for people who build and script.</p></div></div><p class="meta">Switch any time in Settings, or let an administrator set it for a team.</p></section>
+<section class="block" aria-label="For teams"><h2>For teams</h2><div class="cards"><div class="card"><h3>Your own AI account</h3><p>Bring your own keys for the services you already use, including Amazon Bedrock with your own AWS account. Each key stays in the operating system's credential store and goes only to the service it was made for.</p></div><div class="card"><h3>One setup for everyone</h3><p>An administrator can set the guided experience, spending limits and a shared projects folder for the whole team in a managed settings file. <a href="/docs/managed-settings/">Read the rollout guide</a>.</p></div></div></section>
+<section class="block" aria-label="Safe by default"><h2>Safe by default</h2><div class="cards"><div class="card"><h3>You see it first</h3><p>Before any question is sent you see who receives it, the most it can cost, and any secret-looking text found in it.</p></div><div class="card"><h3>Untrusted by design</h3><p>Everything an AI writes is treated as untrusted text: cleaned before it is shown, never typed into your terminal, never run.</p></div><div class="card"><h3>Signed downloads</h3><p>Every file is listed with its SHA-256 and a signed checksum list. No telemetry unless you opt in. <a href="/security/">How Cortya stays safe</a>.</p></div></div></section>
   </main>
   <footer class="site">
     <span>&copy; Cortya &middot; Early alpha</span>
