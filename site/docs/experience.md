@@ -9,8 +9,8 @@ Cortya is a terminal first. For people who mostly want to ask the AI something, 
 
 ## The guided home
 - A box to type a question for the Ensemble, then Enter. Before anything is sent you see who receives it and the most it can cost, the same review step as everywhere in Cortya.
-- It opens with "What should we work on?", names the current project, and lists the first starting prompts from the Prompt Dictionary with their category (Up and Down, Enter); each asks a few plain questions and builds a clear brief.
-- Your three newest created items are listed at the bottom, with how many earlier versions are kept.
+- It is a drawn screen in the colours of your theme: "What should we work on?", a large rounded box to type in, small chips (your project, that Cortya chooses the AIs, how many created items you have), and the first starting prompts from the Prompt Dictionary as cards with their category (Up and Down, or Left and Right, then Enter); each asks a few plain questions and builds a clear brief. In a narrow window the cards stack in one column, and in a very short one fewer are shown.
+- Your three newest created items are shown as small cards at the bottom, with how many earlier versions are kept.
 - Esc leaves the home and shows the terminal; the command palette (Ctrl+Shift+P) is always there, and "Home: ask the Ensemble, or start from a prompt" brings the home back, in either experience.
 - Cortya chooses which AI connections answer from the ones you have set up; you do not pick a model for each question.
 
