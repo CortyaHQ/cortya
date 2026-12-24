@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.62.0",
+  "cortya_version": "0.63.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -922,6 +922,15 @@
       "label": "Skip this version",
       "restart_required": false,
       "type": "string"
+    },
+    {
+      "category": "General",
+      "default": true,
+      "description": "Show the short welcome tour the first time Cortya starts and a What's new page the first time it starts after an update. Both stay in the command palette either way",
+      "key": "welcome.show",
+      "label": "Welcome tour and What's new",
+      "restart_required": false,
+      "type": "boolean"
     },
     {
       "category": "Updates",

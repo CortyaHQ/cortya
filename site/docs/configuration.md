@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.62.0)
+# Configure Cortya (version 0.63.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -47,6 +47,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `sidebar.visible`: The list of sessions and agents at the left. Values: true or false; default true.
 - `sidebar.width`: Width in character cells. Values: whole number, 12 to 60; default 28.
 - `sidebar.scope`: This window's sessions, other terminals' agents, or both. Values: one of: window, machine, both; default window.
+- `welcome.show`: Show the short welcome tour the first time Cortya starts and a What's new page the first time it starts after an update. Both stay in the command palette either way. Values: true or false; default true.
 
 ### Keys
 
