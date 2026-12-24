@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.74.0)
+# Configure Cortya (version 0.75.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -120,6 +120,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `ensemble.conduct_roles`: The angle each participant takes in a Conduct, one entry per connection, written name=text. Example: ["grok=the skeptic", "claude=the user's advocate"]. Each is limited to 200 characters. Values: list of text; default (empty).
 - `items.mode`: When on, a short instruction is added to your questions so documents, tables and scripts you ask the AI to create come back as items you can review and save (press I on the answers page). The review step says when it is added. auto turns it on with the guided experience and leaves it off otherwise. Nothing is saved until you save it, and Cortya never runs anything it creates. Values: one of: auto, on, off; default auto.
 - `memory.folder`: The folder of plain markdown notes Ensemble keeps its memory in (a journal of runs, project notes, a short Hot note). Empty turns this global folder off (a project has its own notes; see projects.current). To switch ALL memory off, including projects, set memory.use_in_runs and memory.journal to false. Set it up with: cortya memory init. Any editor can open it, Obsidian included. Values: text; default (empty).
+- `memory.propose`: When on, a short instruction is added to your questions so an engine may suggest up to 2 notes worth remembering; the review step says so. Suggestions wait in the memory inbox (palette: Memory: review suggestions) and are never memory, never sent with a question, until you accept them. Text that looks like a secret is dropped. Values: true or false; default false.
 - `memory.journal`: Write one note per Ensemble run (question, answers, verdict, cost) into the current project's notes, or the memory folder when there is no current project. Runs whose text looks like it holds a secret are not saved. false turns journaling off everywhere. Values: true or false; default true.
 - `memory.use_in_runs`: Send the start of your Hot note and the notes that best match the question (the current project's notes and the memory folder) along with an Ensemble question. false turns this off everywhere. You are shown exactly what goes before anything is sent; --no-memory leaves it out of one run. Values: true or false; default true.
 - `ensemble.verdict_log`: Keep a local list of which verdicts each reviewer gave (names and verdict words only, no question or answer text) so cortya ai verdicts can show whether a reviewer ever disagrees. Values: true or false; default true.

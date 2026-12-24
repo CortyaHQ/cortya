@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.74.0",
+  "cortya_version": "0.75.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -672,6 +672,15 @@
       "label": "Memory folder",
       "restart_required": false,
       "type": "string"
+    },
+    {
+      "category": "AI",
+      "default": false,
+      "description": "When on, a short instruction is added to your questions so an engine may suggest up to 2 notes worth remembering; the review step says so. Suggestions wait in the memory inbox (palette: Memory: review suggestions) and are never memory, never sent with a question, until you accept them. Text that looks like a secret is dropped",
+      "key": "memory.propose",
+      "label": "Let the AI suggest notes",
+      "restart_required": false,
+      "type": "boolean"
     },
     {
       "category": "AI",

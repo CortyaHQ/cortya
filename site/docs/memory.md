@@ -29,12 +29,24 @@ AI models forget everything when a conversation ends. Cortya's memory is a folde
 - AI-written suggestions go to `Inbox/`, never straight into your notes. `cortya memory inbox` lists them; `cortya memory accept ID` moves one into a project; `cortya memory reject ID` deletes it.
 - Your own notes and the run journal are written directly.
 
+## Suggestions from the AI
+Turn on **Let the AI suggest notes** (`memory.propose`, off by default) and a short instruction is added to your questions (the review step says so) so an engine may suggest up to 2 short notes worth remembering. Each engine's answer is read on its own; text that looks like a secret is dropped; nothing is more than 600 characters. Suggestions go to the inbox, not to memory: palette > **Memory: review suggestions** lists them, Enter or A accepts one into your project notes, D deletes it. A suggestion is never sent with a question until you accept it.
+
+## Pin a note, or never send it
+`cortya memory mark NOTE pin` makes a note go with every Ensemble question (within the size limit, after Hot and the continuity note); `never` keeps it out even when it matches; `clear` removes the mark. Only the `memory:` line of the note's front matter changes. Any value other than `pin` is treated as `never`, so a typo errs on the side of leaving the note out.
+
+## Where you left off
+On an answers page press **L** (or run `cortya memory continue QUESTION | OUTCOME`) to save where the conversation stopped: your question and the start of the answer, in one note, `Continuity.md`, replaced each time. The next questions start from it. It is plain text you can edit, mark `never`, or delete. Text that looks like a secret is not saved.
+
+## What was sent
+Palette > **Memory: what went with the last runs** (or `cortya memory audit`) lists, for the last runs, which notes went with the question and how many characters of each. It keeps names and sizes only, never the text of your questions or notes.
+
 ## Keep something out
 - Put `private: true` in a note's front matter, or a file named `.private` in a folder: Cortya never reads it. Any value other than an explicit `false` or `no` counts as private, and a note whose front matter is broken is skipped.
 - Hidden folders (starting with a dot, such as Obsidian's settings folder) and links are never read. Files over 256 KB are skipped.
 
 ## Commands
-`cortya memory init | status | add | search | show | inbox | accept | reject | propose | forget`. `cortya memory` prints the details. `forget NOTE --yes` deletes one note. Everything Cortya reads back is cleaned of control characters before it is shown or sent.
+`cortya memory init | status | add | search | show | inbox | accept | reject | propose | forget | mark | continue | audit`. `cortya memory` prints the details. `forget NOTE --yes` deletes one note. Everything Cortya reads back is cleaned of control characters before it is shown or sent.
 
 ## Not in this release
-Searching with an index, merging and tidying notes, resuming a long piece of work from a summary, and using memory from a terminal session's own agent come later. Until then the journal and your notes do the remembering.
+Searching with an index, merging and tidying notes, summarising a long piece of work for you, and using memory from a terminal session's own agent come later. Until then the journal and your notes do the remembering.
