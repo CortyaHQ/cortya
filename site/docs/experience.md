@@ -23,7 +23,7 @@ Cortya is a terminal first. For people who mostly want to ask the AI something, 
 - Names are turned into a plain folder name, so a name can never point outside the projects folder. Nothing is created until you ask.
 
 ## Created items
-When you ask the AI to create something (a plan, a table, a script), the answer can come back as an item instead of text to copy. With `items.mode` on (it is on by default with the guided experience), a short instruction is added to your question and the review step says so. On the answers page press **I** to see the items: choose one, **P** to preview, **Enter** to save, **A** to save all, **O** to open the folder. In a Quorum the Chair's text and each Voice's text are read separately (the source shown is the connection, never words in the answer); a Conduct discussion does not offer items yet. Answers in a Quorum use the `ensemble.max_tokens` limit, so a long document may be cut: raise it in Settings if you ask for one.
+When you ask the AI to create something (a plan, a table, a script), the answer can come back as an item instead of text to copy. With `items.mode` on (it is on by default with the guided experience), a short instruction is added to your question and the review step says so. On the answers page press **I** to see the items: choose one, **P** to preview, **Enter** to save, **A** to save all, **O** to open the folder. In a Quorum the Chair's text and each Voice's text are read separately (the source shown is the connection, never words in the answer); a Conduct discussion does not offer items yet.
 
 Items are saved in the current project's `items/` folder, or `Cortya/Items` in your home folder when no project is open.
 
@@ -32,6 +32,8 @@ Items are saved in the current project's `items/` folder, or `Cortya/Items` in y
 - Saving over an item that exists keeps the old one under `.versions`, so nothing is overwritten.
 - Text is cleaned of terminal control characters and look-alike characters, items are capped in size and number per answer.
 - **F** on the answers page asks a follow-up in the same conversation: the earlier question and answers go with it (the review says how much) so the AI can follow on.
+- Palette: Items: show or hide the side panel, a strip on the right that narrows the terminal and lists the items the last answers proposed (a tick when saved) and the items already saved with their size and kept versions. It needs a window wide enough to keep 48 columns of terminal, otherwise it is not shown.
+- With created items on, answers may be longer (up to 4096 tokens each), in a Quorum too; the review step shows the higher possible cost.
 - Palette: Items: open the folder where created items are saved.
 
 ## Settings
