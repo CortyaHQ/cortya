@@ -16,6 +16,7 @@ Cortya is a terminal first. For people who mostly want to ask the AI something, 
 - In the guided experience the review step (who receives your question, the most it can cost, anything worth knowing, with Send, Edit and Cancel buttons) and the answers page (a card per AI, side by side or stacked, with Follow up, Items and Close) are screens you can click and scroll with the mouse wheel; warnings such as a secret in your question are shown first and in full. The keys work exactly as before.
 - In the guided experience the created-items page (a card per item with Save, Preview, Save all, Open folder and Back) and the project picker (a card per project and a New project card) are screens you can click; the keys work as before.
 - The first-run tour, What's new and the one-time start choice (Ask the AIs, or A terminal) are drawn screens with buttons and cards in every experience. The older starting prompts ask 4 questions, not up to 8.
+- Input methods (IME): text composed with an input method goes to whichever page is open (the guided home box, a question, a project name, notes), never to the shell behind it. In the guided home box the composition is shown underlined and the candidate window opens beside the caret.
 - Esc leaves the home and shows the terminal; the command palette (Ctrl+Shift+P) is always there, and "Home: ask the Ensemble, or start from a prompt" brings the home back, in either experience.
 - Cortya chooses which AI connections answer from the ones you have set up; you do not pick a model for each question.
 
