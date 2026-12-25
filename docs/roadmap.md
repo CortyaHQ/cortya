@@ -38,6 +38,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- No session list in guided (0.84.3, [#108](https://github.com/CortyaHQ/cortya/issues/108)): the terminal session list is no longer drawn under the guided rail; sessions keep running and Open terminal leads to them.
 - Open terminal (0.84.2, [#107](https://github.com/CortyaHQ/cortya/issues/107)): the guided rail has a quiet Open terminal item instead of a Guided / Terminal toggle; the technical sidebar keeps the switch as the way into guided.
 - One switch (0.84.1, [#106](https://github.com/CortyaHQ/cortya/issues/106)): the guided home no longer draws a second Guided / Terminal switch in its corner; the sidebar's stays on every screen and in the technical experience.
 - Input methods (0.84.0, [#105](https://github.com/CortyaHQ/cortya/issues/105), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): composed text no longer lands in the shell behind a guided page; the guided home box shows the composition and places the candidate window at the caret. Not yet: screen-reader support for the drawn screens, which needs a hands-on pass with Narrator or NVDA.
