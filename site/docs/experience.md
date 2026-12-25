@@ -4,13 +4,14 @@ Cortya is a terminal first. For people who mostly want to ask the AI something, 
 
 ## Choose how Cortya starts
 - `ui.experience` has two values: `technical` (the default: Cortya opens on your shell, as it always has) and `guided` (Cortya opens on a home screen).
-- A new install is asked once ("Ask first" or "Terminal first"). Existing installs are never changed. Change it any time in Settings (General, Experience) or with `cortya config --set ui.experience guided`. Switching to guided opens the home straight away in the window you are using (no restart), and Ctrl+Shift+A (the Ask AI key) brings the home back when it is on. The home's starting prompts are everyday work: documents, plans, reviews and data.
+- A new install is asked once ("Ask first" or "Terminal first"). Existing installs are never changed. Change it any time with the Guided / Terminal switch (top right of the home and at the bottom of the sidebar), in Settings (General, Experience) or with `cortya config --set ui.experience guided`. Switching to guided opens the home straight away in the window you are using (no restart), and Ctrl+Shift+A (the Ask AI key) brings the home back when it is on. The home's starting prompts are everyday work: documents, plans, reviews and data.
 - An administrator can set `ui.experience` for a whole team in the managed settings file (see the configuration guide), so staff who are not programmers open straight onto the home screen. A managed value cannot be changed from the app.
 
 ## The guided home
 - A box to type a question for the Ensemble, then Enter. Before anything is sent you see who receives it and the most it can cost, the same review step as everywhere in Cortya.
 - It is a drawn screen in the colours of your theme: "What should we work on?", a large rounded box to type in, small chips (your project, that Cortya chooses the AIs, how many created items you have), and the first starting prompts from the Prompt Dictionary as cards with their category (Up and Down, or Left and Right, then Enter); each asks a few plain questions and builds a clear brief. In a narrow window the cards stack in one column, and in a very short one fewer are shown.
 - Your three newest created items are shown as small cards at the bottom, with how many earlier versions are kept.
+- The mouse works on the home: click a starting prompt to start it, the box to type, the arrow to send, a chip to find that setting in the command palette, and a recent item to find it in Items. The pointer becomes a hand over anything you can click. The keyboard keeps working exactly as before.
 - Esc leaves the home and shows the terminal; the command palette (Ctrl+Shift+P) is always there, and "Home: ask the Ensemble, or start from a prompt" brings the home back, in either experience.
 - Cortya chooses which AI connections answer from the ones you have set up; you do not pick a model for each question.
 
