@@ -4,7 +4,7 @@ Cortya is a terminal first. For people who mostly want to ask the AI something, 
 
 ## Choose how Cortya starts
 - `ui.experience` has two values: `technical` (the default: Cortya opens on your shell, as it always has) and `guided` (Cortya opens on a home screen).
-- A new install is asked once ("Ask first" or "Terminal first"). Existing installs are never changed. Change it any time with the Guided / Terminal switch (top right of the home and at the bottom of the sidebar), in Settings (General, Experience) or with `cortya config --set ui.experience guided`. Switching to guided opens the home straight away in the window you are using (no restart), and Ctrl+Shift+A (the Ask AI key) brings the home back when it is on. The home's starting prompts are everyday work: documents, plans, reviews and data.
+- A new install is asked once ("Ask first" or "Terminal first"). Existing installs are never changed. Change it any time with the Guided / Terminal switch (at the bottom of the sidebar, on every screen), in Settings (General, Experience) or with `cortya config --set ui.experience guided`. Switching to guided opens the home straight away in the window you are using (no restart), and Ctrl+Shift+A (the Ask AI key) brings the home back when it is on. The home's starting prompts are everyday work: documents, plans, reviews and data.
 - An administrator can set `ui.experience` for a whole team in the managed settings file (see the configuration guide), so staff who are not programmers open straight onto the home screen. A managed value cannot be changed from the app.
 
 ## The guided home
