@@ -38,6 +38,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- A new look for the guided home (0.78.0, [#99](https://github.com/CortyaHQ/cortya/issues/99), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the home is drawn with a readable proportional font, rounded shapes, soft shadows and icons instead of the terminal's character grid. Still keyboard-driven; the mouse and a visible Guided/Terminal switch are the next step.
 - Logo and icon colors (0.77.1, [#98](https://github.com/CortyaHQ/cortya/issues/98), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the logo, app icon and favicon move from violet to the website's ember palette; the shape of the mark is unchanged.
 - App colors match the website (0.77.0, [#97](https://github.com/CortyaHQ/cortya/issues/97), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the automatic theme (cortya-dark and cortya-light) uses the website's ember palette, including a matching 16-color terminal palette that passes the same readability checks as any theme. Your own themes and the high-contrast theme are unchanged.
 - Guided home fixes (0.76.1, [#95](https://github.com/CortyaHQ/cortya/issues/95)): the home opens as soon as the experience is switched to guided, Ctrl+Shift+A brings it back, a starting prompt's questions are shown on the home itself, and the home's starting prompts are everyday work (documents, plans, reviews, data).
