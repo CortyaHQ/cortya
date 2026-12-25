@@ -38,6 +38,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- Logo and icon colors (0.77.1, [#98](https://github.com/CortyaHQ/cortya/issues/98), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the logo, app icon and favicon move from violet to the website's ember palette; the shape of the mark is unchanged.
 - App colors match the website (0.77.0, [#97](https://github.com/CortyaHQ/cortya/issues/97), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the automatic theme (cortya-dark and cortya-light) uses the website's ember palette, including a matching 16-color terminal palette that passes the same readability checks as any theme. Your own themes and the high-contrast theme are unchanged.
 - Guided home fixes (0.76.1, [#95](https://github.com/CortyaHQ/cortya/issues/95)): the home opens as soon as the experience is switched to guided, Ctrl+Shift+A brings it back, a starting prompt's questions are shown on the home itself, and the home's starting prompts are everyday work (documents, plans, reviews, data).
 - A new cortya.com (0.76.0, [#94](https://github.com/CortyaHQ/cortya/issues/94), part of [#88](https://github.com/CortyaHQ/cortya/issues/88)): the home page leads with what Cortya is for (ask several AIs, compare, keep what they make), shows a drawn picture of the guided home, and has sections for what you can do, the two ways to use it, teams and safety. Wording only; the app is unchanged.
