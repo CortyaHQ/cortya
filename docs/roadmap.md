@@ -38,6 +38,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- A left rail (0.80.0, [#101](https://github.com/CortyaHQ/cortya/issues/101), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): in the guided experience the sidebar starts with Home, Projects, Items, Recent and Settings, each with an icon, the current place highlighted and the current project named; the session list stays below it, and the technical experience is unchanged.
 - Mouse and a visible switch (0.79.0, [#100](https://github.com/CortyaHQ/cortya/issues/100), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the guided home works with the mouse, and a Guided / Terminal switch (top right of the home and bottom of the sidebar) changes the experience in one click; the keyboard works as before.
 - A new look for the guided home (0.78.0, [#99](https://github.com/CortyaHQ/cortya/issues/99), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the home is drawn with a readable proportional font, rounded shapes, soft shadows and icons instead of the terminal's character grid. Still keyboard-driven; the mouse and a visible Guided/Terminal switch are the next step.
 - Logo and icon colors (0.77.1, [#98](https://github.com/CortyaHQ/cortya/issues/98), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the logo, app icon and favicon move from violet to the website's ember palette; the shape of the mark is unchanged.
