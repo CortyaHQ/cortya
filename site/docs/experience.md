@@ -13,6 +13,7 @@ Cortya is a terminal first. For people who mostly want to ask the AI something, 
 - Your three newest created items are shown as small cards at the bottom, with how many earlier versions are kept.
 - The mouse works on the home: click a starting prompt to start it, the box to type, the arrow to send, a chip to find that setting in the command palette, and a recent item to find it in Items. The pointer becomes a hand over anything you can click. The keyboard keeps working exactly as before.
 - In the guided experience the top of the sidebar is a rail: Home, Projects, Items, Recent (the quick switcher) and Settings, one click each, with the current project named above them. Your sessions are listed below it. The technical experience keeps the plain session list.
+- In the guided experience the review step (who receives your question, the most it can cost, anything worth knowing, with Send, Edit and Cancel buttons) and the answers page (a card per AI, side by side or stacked, with Follow up, Items and Close) are screens you can click and scroll with the mouse wheel; warnings such as a secret in your question are shown first and in full. The keys work exactly as before.
 - Esc leaves the home and shows the terminal; the command palette (Ctrl+Shift+P) is always there, and "Home: ask the Ensemble, or start from a prompt" brings the home back, in either experience.
 - Cortya chooses which AI connections answer from the ones you have set up; you do not pick a model for each question.
 
