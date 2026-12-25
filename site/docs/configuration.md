@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.84.2)
+# Configure Cortya (version 0.84.3)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 

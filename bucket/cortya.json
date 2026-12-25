@@ -1,12 +1,12 @@
 {
-    "version":  "0.84.2",
+    "version":  "0.84.3",
     "description":  "Ask several AIs at once, compare their answers and keep what they create: a terminal with an Ensemble of AI models built in.",
     "homepage":  "https://cortya.com",
     "license":  "Proprietary",
     "architecture":  {
                          "64bit":  {
-                                       "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.84.2/cortya-0.84.2-windows-x64.zip",
-                                       "hash":  "dfd1a95f43328070ad3321719dafa0b4d46bb0e88046ffe2a04d79de4de2fcd5"
+                                       "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.84.3/cortya-0.84.3-windows-x64.zip",
+                                       "hash":  "bf1b41c6ae9e079bd14a17406b035b8ecf5720ae89ce32baeb40cd2ebc2daf5c"
                                    }
                      },
     "bin":  "cortya.exe",
