@@ -38,6 +38,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- One switch (0.84.1, [#106](https://github.com/CortyaHQ/cortya/issues/106)): the guided home no longer draws a second Guided / Terminal switch in its corner; the sidebar's stays on every screen and in the technical experience.
 - Input methods (0.84.0, [#105](https://github.com/CortyaHQ/cortya/issues/105), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): composed text no longer lands in the shell behind a guided page; the guided home box shows the composition and places the candidate window at the caret. Not yet: screen-reader support for the drawn screens, which needs a hands-on pass with Narrator or NVDA.
 - Friendlier first run (0.83.0, [#104](https://github.com/CortyaHQ/cortya/issues/104), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the welcome tour, What's new and the one-time start choice are drawn as screens with cards and buttons, and the 14 older starting prompts ask 4 questions instead of up to 8. The tour text is unchanged.
 - Items and projects, point and click (0.82.0, [#103](https://github.com/CortyaHQ/cortya/issues/103), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the created-items page and the project picker in the guided experience are drawn as cards with buttons that do what the keys do; a script is marked as never run by Cortya. The technical experience is unchanged.
