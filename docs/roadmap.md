@@ -10,7 +10,6 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Next
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first):
   - Later: command blocks, the rest: fold, re-run and jump between commands, built on the shell marks Cortya already reads (copying a command's output shipped in 0.91.0).
-  - 0.94.0 Saved workspaces and tab groups: reopen a set of sessions, folders and layout in one step.
   - 0.95.0 Workflows: named commands with a small form for their parameters, shared as files.
   - 0.96.0 Changes view: a read-only look at what an agent changed in a folder.
   - 0.97.0 Memory audit and large folders: merge and retire notes, flag contradictions, an index for big folders.
@@ -44,6 +43,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- Saved workspaces (0.94.0, [#122](https://github.com/CortyaHQ/cortya/issues/122)): the command palette can save the open sessions (their folders, names and split layout) as a named workspace, reopen it later (adding its sessions, closing nothing) and delete it. Nothing a program printed is saved. No picker page yet.
 - Attention and timeline (0.93.0, [#121](https://github.com/CortyaHQ/cortya/issues/121)): the command palette has Sessions: what needs you (what asked for you while you were elsewhere, and where every session stands) and Session timeline (the commands a session ran, newest first, ok or failed). Plain pages you reopen to refresh; which agent waits for approval is only known through the phrases you watch for.
 - Ask AI about output (0.92.0, [#120](https://github.com/CortyaHQ/cortya/issues/120)): the hover chip also has an Ask AI button, and the palette has Ask AI: about the last command's output. The output is attached as labelled data, the question is pre-filled, and the review step shows who receives it, how much, any secrets found and the most it can cost before anything is sent. It asks in Chorus; other modes are chosen on the question page.
 - Command output (0.91.0): hovering the output of a command shows a Copy output chip; one click copies just that output. Folding, re-running and jumping between commands are still planned.
