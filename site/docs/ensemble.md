@@ -186,6 +186,8 @@ Then you send the brief yourself, to one AI, to `cortya ask`, or to a Quorum or 
 ## Files with a question (0.99.0)
 `--attach FILE` (repeat it for more) sends files along with a question in `cortya ask`, `cortya quorum` and `cortya deliberate`, in any Rivalry setting. Pictures (PNG, JPEG, GIF, WebP), PDFs, and text or code files are recognised by their content. Text files become part of the question, marked as data. Pictures go to Anthropic, OpenAI, xAI, Gemini, Mistral, OpenRouter and Bedrock connections; PDFs to Anthropic and OpenAI. A connection that cannot read a file is named before anything is sent and does not receive it. Limits: 6 files, 5 MB a picture, 10 MB a PDF, 64 KB a text file, 20 MB together. Location, camera and comment details are removed from JPEG and PNG pictures first. Text files are checked for secrets; pictures and PDFs cannot be, and the review says so. Pictures and pages are counted in the most it can cost. A Conduct takes text files only for now.
 
+In the window (0.99.1), drop a file on the window or press Ctrl+V with a picture on the clipboard (a screenshot, a copied image) and no text: it is kept for your next question and shown as an Attached chip on the Home and Deliberate pages (click the chip to remove it). The review step lists each file and who receives it; nothing is sent until you confirm. Pasted pictures are made small enough to send first.
+
 | Setting | What it is | Default |
 |---|---|---|
 | `ai.key_warn_days` | cortya ai list shows when each key was stored and, with this above 0, warns once a key is older than this many days. Useful for long-term keys such as an Amazon Bedrock API key; it does not replace the expiry set where the key was made. 0 = no warning (whole number, 0 to 3650) | `0` |
