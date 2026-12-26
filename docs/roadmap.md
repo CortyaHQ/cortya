@@ -10,7 +10,6 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Next
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first). Two lanes: the Cortya app, and the Cortya console, a web service for accounts, company key management and reports. Every change is labeled App, Console or Both.
   - **App**
-  - 0.103.0 Recent, done properly: opening an earlier run shows the full report page ([#143](https://github.com/CortyaHQ/cortya/issues/143)), and archive and trash for runs, prompts and chains ([#145](https://github.com/CortyaHQ/cortya/issues/145)).
   - 0.104.0 One front page ([#149](https://github.com/CortyaHQ/cortya/issues/149)): Home and the Ensemble page become one, with the prompt box and chips beneath it for mode, project, depth, Rivalry, banter, attach and lineup.
   - 0.105.0 The Ensemble live view, with impact ([#144](https://github.com/CortyaHQ/cortya/issues/144)): messages visibly passing between the AIs, votes landing on the board, antagonism and agreement shown on the links, banter in speech bubbles, all driven by what really happened and all also in words.
   - 0.106.0 The Ensemble report: Summary, Detail and Full views, with banter in its own section and kept in saved runs ([#146](https://github.com/CortyaHQ/cortya/issues/146)).
@@ -66,6 +65,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 
 ## Already built (newest first)
 - Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
+- Recent, done properly (0.103.0, [#143](https://github.com/CortyaHQ/cortya/issues/143), [#145](https://github.com/CortyaHQ/cortya/issues/145)): an earlier Deliberate opens as its real report page, and runs can be archived or sent to the Trash (30 days), with undo and several at once.
 - The arrow on the prompt box sends (0.102.1, [#148](https://github.com/CortyaHQ/cortya/issues/148)): clicking it did nothing before; Enter always worked.
 - The whole experience is the Ensemble (0.102.0, [#147](https://github.com/CortyaHQ/cortya/issues/147)): the sidebar says Ensemble, a finished run is an Ensemble report, and Chorus, Quorum, Conduct and Deliberate are its modes; `cortya ensemble` is the general command.
 - A live view of Deliberate (0.100.0, [#130](https://github.com/CortyaHQ/cortya/issues/130)): the AIs answering, the claims and every vote as it arrives, changed votes marked, Rivalry and banter shown, all also in words; Settings: Reduce motion.
