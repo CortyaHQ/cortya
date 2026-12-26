@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.88.0)
+# Configure Cortya (version 0.89.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -39,7 +39,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 ### General
 
 - `terminal.scrollback_lines`: How many lines of history each session keeps. Values: whole number, 0 to 1000000; default 10000.
-- `terminal.copy_on_select`: Copy text to the clipboard as soon as you select it. Values: true or false; default false.
+- `terminal.copy_on_select`: Copy text to the clipboard as soon as you select it with the mouse, and show a short Copied note. On by default. Turn it off if you would rather copy with Ctrl+Shift+C. Values: true or false; default true.
 - `shell.command`: Program (and arguments) to start in new sessions; empty picks your usual shell (PowerShell or cmd on Windows, $SHELL on macOS and Linux). Values: list of text; default (empty).
 - `quick.hotkey`: A system-wide hotkey such as ctrl+alt+space or win+` that brings Cortya to the front from any program and, pressed again, minimises it. Empty turns it off. Takes effect at the next start. Windows only for now: on macOS and Linux the setting is accepted but does nothing yet (Wayland has no standard for a global hotkey at all). Values: text; default (empty).
 - `notifications.toast`: Also show a desktop notification (not only a taskbar or dock flash) when a long command finishes or a watched phrase appears while you are in another window. On macOS the system shows it; on Linux it needs notify-send (package libnotify-bin or libnotify) and is skipped silently without it. Values: true or false; default true.
