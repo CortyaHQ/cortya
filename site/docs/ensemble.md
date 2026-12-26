@@ -123,6 +123,22 @@ Agreement is not proof. Three models can share one blind spot, so when every AI 
 
 Depth is the `ensemble.deliberate_depth` setting (quick, standard or thorough; `--depth` overrides it for one run, and cannot raise a depth an administrator locked). Before anything is sent you see who receives the question and the most the run could cost, with every round taken; the run stops before passing your ensemble budget and before any step that would. In the window, choose Ask AI: Deliberate in the command palette (Ctrl+Shift+P). Everything the AIs write is cleaned, shown as text and never run. The result is saved to your memory folder like other Ensemble runs when memory is on.
 
+## Rivalry: Deliberate with the gloves off
+
+Rivalry changes how the AIs treat each other in a Deliberate. It is one setting, `ensemble.rivalry`, with three values, and it is always shown: a chip on the Deliberate page, a banner in the review step before you send, and a banner at the top of the verdict.
+
+| Rivalry | What the AIs are told | What you get |
+| --- | --- | --- |
+| standard (default) | Be an honest panel. | The Deliberate described above. |
+| competitive | Other AIs are answering too and you want to have the best answer. Find the weakest claim in each other answer; stay honest when a claim holds. | Sharper answers and sharper disagreement. |
+| adversarial | Assume the other answers are flawed and find the flaw. Every disagreement must name a specific flaw, and an AI that finds none must say it looked and found none. | The most pressure on every claim. The Chair marks the verdict as contested by design and says which disagreements look real and which look like the role talking. |
+
+Adversarial does not mean the AIs may disagree about nothing: a vote against has to name the flaw, and the Chair separates real disagreement from the role. It also does not lower the safety rules: everything the AIs write is cleaned, shown as text and never run.
+
+**Banter** (`ensemble.banter`, off by default) adds one short playful aside from each AI each round, in the spirit of colleagues teasing each other: AI humour about tokens, context windows, temperature and benchmarks, aimed at the answers and never at anyone. Asides are told to be safe for work and non-political, and Cortya also checks every aside in code before showing it: short, plain text, no links, and none of a list of rude, violent, political or religious words. An aside that fails is dropped and counted. Asides appear in their own "Corridor chatter" section, are never passed to another AI and never affect a vote or the verdict. The check is a safety net, not a promise; switch banter off whenever you like.
+
+Switching is one step each way: click the Rivalry chip on the Deliberate page, or use the command palette (Rivalry: standard, competitive or adversarial; Setting: Banter), or pass `--rivalry` and `--banter` or `--no-banter` to `cortya deliberate` for one run. A rivalry an administrator locked cannot be raised from the command line. Rivalry costs a little more than standard because the voting prompts are longer; the review step shows the worst case with it included.
+
 ## Personas: give a Voice a role
 
 A model answers better when it is told what hat to wear. The public persona catalog has 22 roles for building things: CTO, software architect, senior software engineer, frontend, backend, full stack and mobile developer, QA engineer, security engineer, DevOps engineer, site reliability engineer, data engineer, machine learning engineer, cloud architect, database administrator, product manager, UX and UI designer, engineering manager, project manager, technical writer and copywriter.
@@ -152,7 +168,7 @@ cortya quorum claude,openai --persona claude=cto --persona openai=security-engin
 
 ## Settings
 
-`ensemble.deliberate_depth` sets how many rounds a Deliberate takes.
+`ensemble.deliberate_depth` sets how many rounds a Deliberate takes. `ensemble.rivalry` (standard, competitive, adversarial) and `ensemble.banter` set how the AIs treat each other in it.
 
 Everything above can be set once instead of typed each time, in Settings under AI, with `cortya config --set`, in the config file, in a team base file or in an administrator's managed file (which can lock any of them). Command-line flags override the settings for one run; a locked setting cannot be overridden, and a locked number is a ceiling. The full list, with defaults, is below and in the [configuration guide](https://cortya.com/docs/configuration/).
 
@@ -173,6 +189,7 @@ Then you send the brief yourself, to one AI, to `cortya ask`, or to a Quorum or 
 | `ai.limit_month_cents` | The most all AI connections together may cost in a calendar month, by this computer's own count (approximate). 2500 = $25.00 (whole number, 0 to 1000000) | `2500` |
 | `ai.limit_run_cents` | The most one AI run may cost, counting the worst case of each call before it is sent. 100 = $1.00. Local to this computer; also set limits at each provider (whole number, 0 to 100000) | `100` |
 | `ai.max_engines` | How many AI connections one Ensemble run may use at once (1 to 6). More engines cost more and take longer (whole number, 1 to 6) | `3` |
+| `ensemble.banter` | Let the AIs add one short playful aside each round (AI humour about tokens, context windows and benchmarks). Asides are filtered for work-safe, non-political, non-insulting language before they are shown, appear in their own Corridor chatter section, and are never passed to another AI or used in the verdict. Off by default (true or false) | `false` |
 | `ensemble.budget_cents` | The most one Quorum or Conduct may cost, checked before each step against the worst case. 50 = $0.50. A command-line --max-dollars can lower it; if your team or administrator locks it, it cannot be raised. The AI limits above still apply too (whole number, 1 to 5000) | `50` |
 | `ensemble.chair` | The connection (its name from cortya ai list) that writes the report for Quorum and Conduct. Empty uses the one connection set to the chair role. A different connection from the Voices is better, because a model should not judge its own answer. Only the name is stored here, never a key (text) | `(empty)` |
 | `ensemble.chair_persona` | A role id the Chair takes when it writes the report, for example product-manager. Empty means a neutral Chair, which is the default (text) | `(empty)` |
@@ -182,5 +199,6 @@ Then you send the brief yourself, to one AI, to `cortya ask`, or to a Quorum or 
 | `ensemble.max_tokens` | The longest answer each Voice may give in a Quorum. Longer answers cost more; models that think before answering need room, so very small values may give empty answers (whole number, 16 to 4096) | `1024` |
 | `ensemble.personas` | The role each Voice takes in Quorum and Conduct, one entry per connection, written connection=role. Example: ["claude=cto", "openai=security-engineer"]. The role must be installed (cortya persona add ID). The Chair and the reviewers stay neutral unless you set a role for them below. A --persona flag overrides this for one run (list of text) | `(empty)` |
 | `ensemble.reviewer_persona` | A role id (from cortya persona list, installed with cortya persona add) that every reviewer in a Quorum looks through, for example security-engineer for a security-minded cross-review. Empty means neutral reviewers, which is the default and the fairer choice (text) | `(empty)` |
+| `ensemble.rivalry` | How the AIs treat each other in a Deliberate. standard: an honest panel. competitive: each AI wants to have the best answer and looks for the weakest claim in the others. adversarial: each AI assumes the others are flawed and must name the specific flaw behind every disagreement; the verdict then says which disagreements look real and which look like the role talking. the verdict page carries a Rivalry banner so you always know what you asked for (one of: standard, competitive, adversarial) | `standard` |
 | `ensemble.verdict_log` | Keep a local list of which verdicts each reviewer gave (names and verdict words only, no question or answer text) so cortya ai verdicts can show whether a reviewer ever disagrees (true or false) | `true` |
 | `ensemble.voices` | Connections (names from cortya ai list) used for Quorum and Conduct when you do not name any on the command line; 2 to 5 for Quorum, 2 to 4 for Conduct. Example: ["claude", "openai"] (list of text) | `(empty)` |

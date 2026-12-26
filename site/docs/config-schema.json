@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.89.0",
+  "cortya_version": "0.90.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -609,6 +609,29 @@
       "min": 1,
       "restart_required": false,
       "type": "integer"
+    },
+    {
+      "category": "AI",
+      "choices": [
+        "standard",
+        "competitive",
+        "adversarial"
+      ],
+      "default": "standard",
+      "description": "How the AIs treat each other in a Deliberate. standard: an honest panel. competitive: each AI wants to have the best answer and looks for the weakest claim in the others. adversarial: each AI assumes the others are flawed and must name the specific flaw behind every disagreement; the verdict then says which disagreements look real and which look like the role talking. the verdict page carries a Rivalry banner so you always know what you asked for",
+      "key": "ensemble.rivalry",
+      "label": "Rivalry",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "AI",
+      "default": false,
+      "description": "Let the AIs add one short playful aside each round (AI humour about tokens, context windows and benchmarks). Asides are filtered for work-safe, non-political, non-insulting language before they are shown, appear in their own Corridor chatter section, and are never passed to another AI or used in the verdict. Off by default",
+      "key": "ensemble.banter",
+      "label": "Banter",
+      "restart_required": false,
+      "type": "boolean"
     },
     {
       "category": "AI",
