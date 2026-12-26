@@ -10,7 +10,6 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Next
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first):
   - Later: command blocks, the rest: fold, re-run and jump between commands, built on the shell marks Cortya already reads (copying a command's output shipped in 0.91.0).
-  - 0.92.0 Ask about this: send a selection or a block to the models after a review of exactly what leaves your machine.
   - 0.93.0 Agent attention and a per-session timeline: which agent needs you, and what each session did and when.
   - 0.94.0 Saved workspaces and tab groups: reopen a set of sessions, folders and layout in one step.
   - 0.95.0 Workflows: named commands with a small form for their parameters, shared as files.
@@ -46,6 +45,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- Ask AI about output (0.92.0, [#120](https://github.com/CortyaHQ/cortya/issues/120)): the hover chip also has an Ask AI button, and the palette has Ask AI: about the last command's output. The output is attached as labelled data, the question is pre-filled, and the review step shows who receives it, how much, any secrets found and the most it can cost before anything is sent. It asks in Chorus; other modes are chosen on the question page.
 - Command output (0.91.0): hovering the output of a command shows a Copy output chip; one click copies just that output. Folding, re-running and jumping between commands are still planned.
 - Rivalry (0.90.0, [#116](https://github.com/CortyaHQ/cortya/issues/116)): a Deliberate setting where the AIs compete or look for flaws in each other's answers; every disagreement must name a flaw and the verdict says which look real and which look like the role talking. Always shown (a chip, a review-step banner, a verdict banner) and one step to switch back. Optional banter (off by default): short work-safe, non-political AI-humour asides in their own section, filtered in code and never part of the verdict. The filter is a safety net, not a guarantee.
 - Terminal selection and links (0.89.0, [#118](https://github.com/CortyaHQ/cortya/issues/118)): selecting text with the mouse copies it (on by default, with a short Copied note; `terminal.copy_on_select` turns it off), and Ctrl+click opens folders and file paths that exist as well as web addresses. Documents, pictures and source files open in their usual program; programs, scripts and shortcuts are only shown in their folder, so a click never starts anything. A line number in a path opens the file, not that line, and hovering does not describe the click yet. Also fixed ([#119](https://github.com/CortyaHQ/cortya/issues/119)): Close on the answers page returns to the guided home instead of the terminal, and Remember this offers to set up a memory folder instead of stopping at an error.
