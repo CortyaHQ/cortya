@@ -5,12 +5,11 @@ Cortya is in early alpha (Windows, macOS and Linux; the Windows build is not cod
 Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#already-built-newest-first)
 
 ## Now
-- The guided experience is now drawn end to end (0.77 to 0.84). The next builds finish what is left of it and then work through the terminal features in [#83](https://github.com/CortyaHQ/cortya/issues/83), in the order below. Settings is complete apart from a theme preview and a check with real screen readers ([#20](https://github.com/CortyaHQ/cortya/issues/20)).
+- The guided experience is now drawn end to end (0.77 to 0.84). The next builds finish what is left of it and then work through the terminal features in [#83](https://github.com/CortyaHQ/cortya/issues/83), in the order below. Settings is complete apart from a theme preview and a hands-on check with real screen readers ([#20](https://github.com/CortyaHQ/cortya/issues/20), [#109](https://github.com/CortyaHQ/cortya/issues/109)).
 
 ## Next
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first):
-  - 0.85.0 Screen readers for the drawn screens: the home, review, answers, items and projects announce themselves to Narrator and NVDA, with a hands-on pass before the issue closes; plus a theme preview in Settings ([#20](https://github.com/CortyaHQ/cortya/issues/20)).
-  - 0.86.0 Guided experience, finished: the memory inbox and the Conduct discussion as drawn screens, and the composition of an input method shown in every drawn text box.
+  - 0.86.0 Guided experience, finished: a Recent page of your latest questions and items instead of the terminal switcher ([#111](https://github.com/CortyaHQ/cortya/issues/111)), the memory inbox and the Conduct discussion as drawn screens, and the composition of an input method shown in every drawn text box.
   - 0.87.0 Command blocks: fold, copy, re-run and jump between commands, built on the shell marks Cortya already reads.
   - 0.88.0 Ask about this: send a selection or a block to the models after a review of exactly what leaves your machine.
   - 0.89.0 Agent attention and a per-session timeline: which agent needs you, and what each session did and when.
@@ -48,6 +47,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- Screen readers (0.85.0, [#109](https://github.com/CortyaHQ/cortya/issues/109), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the guided home, the review step, the answers page, Items, Projects, the welcome tour and the left rail are described to the system's accessibility service (Windows UI Automation; macOS and Linux through the same library) as named buttons, a text box and text in reading order, and pressing a button from a screen reader does what a click does; the terminal is exposed with its text and the palette, Settings and other bars are read line by line. Checked on Windows through automation; Narrator, NVDA, VoiceOver and Orca have not been tried by a person yet. The text box does not report the caret or a selection yet. Also fixed ([#110](https://github.com/CortyaHQ/cortya/issues/110)): the home page's "Read the rollout guide" link led to a 404; the managed settings guide is published at /docs/managed-settings/ and releases now check every on-site link.
 - No session list in guided (0.84.3, [#108](https://github.com/CortyaHQ/cortya/issues/108)): the terminal session list is no longer drawn under the guided rail; sessions keep running and Open terminal leads to them.
 - Open terminal (0.84.2, [#107](https://github.com/CortyaHQ/cortya/issues/107)): the guided rail has a quiet Open terminal item instead of a Guided / Terminal toggle; the technical sidebar keeps the switch as the way into guided.
 - One switch (0.84.1, [#106](https://github.com/CortyaHQ/cortya/issues/106)): the guided home no longer draws a second Guided / Terminal switch in its corner; the sidebar's stays on every screen and in the technical experience.
