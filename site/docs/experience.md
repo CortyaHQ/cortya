@@ -76,6 +76,10 @@ The Ensemble report has a fourth view, **Conversation** (press 4). It tells the 
 
 **Banter** is on by default, and **Banter exchange** (Settings) lets the AIs answer each other's asides for up to two short rounds after the vote. Only the asides are shared between the AIs, never the votes or the verdict; each line is filtered for work-safe language, and none of it is used in the verdict. The cost shown before a run includes the exchange.
 
+## Cortya in your terminal (0.109.0)
+
+Type `cortya chat` in PowerShell, Terminal or any shell. You get a prompt; type a question and the Ensemble runs on it, drawn live in colour: each AI as it answers and what it cost, the Chair's key claims, a board of the votes (how many claims are settled), who changed their mind, who argued the other side, and the banter. The cost is shown and you confirm before anything is sent. `/help` lists the slash commands (`/mode`, `/ais`, `/chair`, `/depth`, `/rivalry`, `/banter`, `/budget`, `/role`, `/team`, `/status`). `cortya deliberate` draws the same view in a terminal; `--plain` or `NO_COLOR` turns the colour off. This is the first step towards a terminal agent that can also change files and run commands.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 
