@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.99.1",
+  "cortya_version": "0.100.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -655,6 +655,15 @@
       "label": "Conduct roles",
       "restart_required": false,
       "type": "string_list"
+    },
+    {
+      "category": "General",
+      "default": false,
+      "description": "When on, the live page shown while the AIs deliberate changes state without any movement: no pulsing rings, sliding dots or fades. Every state is also written in words. Turn this on if motion bothers you or to save battery",
+      "key": "ui.reduce_motion",
+      "label": "Reduce motion",
+      "restart_required": false,
+      "type": "boolean"
     },
     {
       "category": "General",

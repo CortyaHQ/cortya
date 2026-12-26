@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.99.1)
+# Configure Cortya (version 0.100.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -43,6 +43,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `shell.command`: Program (and arguments) to start in new sessions; empty picks your usual shell (PowerShell or cmd on Windows, $SHELL on macOS and Linux). Values: list of text; default (empty).
 - `quick.hotkey`: A system-wide hotkey such as ctrl+alt+space or win+` that brings Cortya to the front from any program and, pressed again, minimises it. Empty turns it off. Takes effect at the next start. Windows only for now: on macOS and Linux the setting is accepted but does nothing yet (Wayland has no standard for a global hotkey at all). Values: text; default (empty).
 - `notifications.toast`: Also show a desktop notification (not only a taskbar or dock flash) when a long command finishes or a watched phrase appears while you are in another window. On macOS the system shows it; on Linux it needs notify-send (package libnotify-bin or libnotify) and is skipped silently without it. Values: true or false; default true.
+- `ui.reduce_motion`: When on, the live page shown while the AIs deliberate changes state without any movement: no pulsing rings, sliding dots or fades. Every state is also written in words. Turn this on if motion bothers you or to save battery. Values: true or false; default false.
 - `ui.experience`: technical opens Cortya as the terminal it has always been. guided opens on a home screen where you type a question for the Ensemble or pick a starting prompt, with the terminal one keypress away (Esc). An administrator can set this for a team with a managed settings file. Values: one of: technical, guided; default technical.
 - `projects.folder`: Where projects live: one folder each, with its own memory notes, items and sessions. Empty means Cortya/Projects in your home folder. Must be an absolute path. Values: text; default (empty).
 - `projects.current`: The project in use: its memory is used with Ensemble questions and runs are journaled there, and sessions you open from the project picker start in its folder. Set by cortya project open or the palette; empty means none. Values: text; default (empty).
