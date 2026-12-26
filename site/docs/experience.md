@@ -42,6 +42,9 @@ Items are saved in the current project's `items/` folder, or `Cortya/Items` in y
 - With created items on, answers may be longer (up to 4096 tokens each), in a Quorum too; the review step shows the higher possible cost.
 - Palette: Items: open the folder where created items are saved.
 
+## Recent
+In the guided experience, Recent in the left rail lists the latest questions you asked the AIs in the current project, newest first, with the date, the mode (Chorus, Quorum or Conduct) and who answered. Ask again puts a question back in the home box; Open answers shows what they said. It reads the project's own journal notes (the ones Ensemble writes after each run), so nothing is kept anywhere new. The terminal sessions are behind Open terminal; the technical experience keeps the quick switcher.
+
 ## Screen readers
 The guided screens (the home, the review step, the answers page, Items, Projects, the welcome tour) and the left rail are drawn by Cortya, so they are described to the system's accessibility service: buttons are named by their label, the home box is a text box named Ask the AIs with what you typed, and everything else is plain text in reading order. The terminal is exposed as a Terminal with the text on screen, and the palette, Settings and other bars are read line by line. Nothing is done unless a screen reader or another accessibility tool is running. Windows is checked with automation; Narrator and NVDA, macOS VoiceOver and Linux Orca have not been checked by a person yet, and each is listed on the release's checklist.
 
