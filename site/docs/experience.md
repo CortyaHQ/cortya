@@ -49,6 +49,11 @@ In the guided experience, Recent in the left rail lists the latest questions you
 ## Screen readers
 The guided screens (the home, the review step, the answers page, Items, Projects, the welcome tour) and the left rail are drawn by Cortya, so they are described to the system's accessibility service: buttons are named by their label, the home box is a text box named Ask the AIs with what you typed, and everything else is plain text in reading order. The terminal is exposed as a Terminal with the text on screen, and the palette, Settings and other bars are read line by line. Nothing is done unless a screen reader or another accessibility tool is running. Windows is checked with automation; Narrator and NVDA, macOS VoiceOver and Linux Orca have not been checked by a person yet, and each is listed on the release's checklist.
 
+## Deliberate (0.88.0)
+The left rail has a Deliberate tab next to Home. Home asks the AIs separately and shows their answers side by side. Deliberate asks them to discuss the question and gives you a verdict, so you can use either whenever you like. The Deliberate page says which mode you are in and the depth (set in Settings under AI), and the review step shows who receives your question and the most the run can cost before anything is sent.
+
+The Verdict page reads in this order: each AI's own answer (side by side as excerpts, or in full with Left and Right), the verdict with a confidence bar, what is for and against it, the strongest case against it, who agreed or disagreed on each claim, who changed their mind, what everyone took for granted without checking, what would change the answer, the next step, and the cost. Agreement is not proof, and the page says so when every AI agrees. The technical experience shows the same content as text.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 
