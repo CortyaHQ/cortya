@@ -11,7 +11,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first):
   - Later: command blocks, the rest: fold, re-run and jump between commands, built on the shell marks Cortya already reads (copying a command's output shipped in 0.91.0).
   - Settings, the rest ([#125](https://github.com/CortyaHQ/cortya/issues/125)): a live preview for themes and fonts and a folder picker, after the review of every page.
-  - 0.97.0 Persona work-style profiles: several personas per role with different working styles, entered from your own assessment results, so two of the same role can sit at one table ([#117](https://github.com/CortyaHQ/cortya/issues/117)).
+  - Personas, the rest ([#117](https://github.com/CortyaHQ/cortya/issues/117)): set a work style from the role picker in the window, and several named copies of one role at a table.
   - 0.98.0 Workflows: named commands with a small form for their parameters, shared as files.
   - 0.99.0 Changes view: a read-only look at what an agent changed in a folder.
   - Later: memory audit and large folders (merge and retire notes, flag contradictions, an index for big folders); then tmux panes as real splits with tmux's own layout ([#26](https://github.com/CortyaHQ/cortya/issues/26)) and the key-vault unlock prompt ([#73](https://github.com/CortyaHQ/cortya/issues/73)).
@@ -44,6 +44,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- Work styles for personas (0.97.0, [#117](https://github.com/CortyaHQ/cortya/issues/117)): four plain dials (pace, people, steadiness, precision) nudge a role's 30 traits. `cortya persona style` shows the change first, saves only when you say so and undoes with `--reset`. The numbers are your own; there is no questionnaire and no assessment content or vendor names. Still to come: setting a style from the role picker in the window, and several named copies of one role at a table.
 - Point-and-click Settings (0.96.0, [#125](https://github.com/CortyaHQ/cortya/issues/125)): in the guided view the Settings page is a page of cards with sections down the left, a switch, drop-down, Change button or Open button on each, a dot and a Reset on anything you changed, who locked a setting, and one search across every section. The keyboard and the terminal-style list still work. Still to come: a live preview for themes and fonts, and a folder picker.
 - Fix (0.95.1, [#124](https://github.com/CortyaHQ/cortya/issues/124)): reopening Cortya in the guided experience lands on the home, not the terminal, including after the questions about reopening sessions.
 - No-setup first run (0.95.0, [#123](https://github.com/CortyaHQ/cortya/issues/123)): a new install makes the Projects and Items folders and turns memory on in a default folder in your home folder (unless your team locked it), the welcome tour says where they are, and the palette can save your settings to a file and use that copy later, showing what would change first. A team's locked settings always win. Existing installs are not changed.
