@@ -44,6 +44,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- Fix (0.95.1, [#124](https://github.com/CortyaHQ/cortya/issues/124)): reopening Cortya in the guided experience lands on the home, not the terminal, including after the questions about reopening sessions.
 - No-setup first run (0.95.0, [#123](https://github.com/CortyaHQ/cortya/issues/123)): a new install makes the Projects and Items folders and turns memory on in a default folder in your home folder (unless your team locked it), the welcome tour says where they are, and the palette can save your settings to a file and use that copy later, showing what would change first. A team's locked settings always win. Existing installs are not changed.
 - Saved workspaces (0.94.0, [#122](https://github.com/CortyaHQ/cortya/issues/122)): the command palette can save the open sessions (their folders, names and split layout) as a named workspace, reopen it later (adding its sessions, closing nothing) and delete it. Nothing a program printed is saved. No picker page yet.
 - Attention and timeline (0.93.0, [#121](https://github.com/CortyaHQ/cortya/issues/121)): the command palette has Sessions: what needs you (what asked for you while you were elsewhere, and where every session stands) and Session timeline (the commands a session ran, newest first, ok or failed). Plain pages you reopen to refresh; which agent waits for approval is only known through the phrases you watch for.
