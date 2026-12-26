@@ -13,8 +13,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
   - Settings, the rest ([#125](https://github.com/CortyaHQ/cortya/issues/125)): a live preview for themes and fonts and a folder picker, after the review of every page.
   - Personas, the rest ([#117](https://github.com/CortyaHQ/cortya/issues/117)): set a work style from the role picker in the window, and several named copies of one role at a table.
   - 0.99.2 Attach anything, the rest ([#133](https://github.com/CortyaHQ/cortya/issues/133)): an Attach button with a file picker, thumbnails in the review step, and pictures for a Conduct.
-  - 0.100.0 A live view of Deliberate ([#130](https://github.com/CortyaHQ/cortya/issues/130)): see the AIs reading each other, voting and changing their minds as it happens, then fold into the verdict.
-  - 0.101.0 The live view, the rest: the revision round and Rivalry staging with the banter.
+  - 0.101.0 The live view, the rest: the page folding into the verdict, and smoother movement between rounds.
   - Later: Workflows (named commands with a small form for their parameters, shared as files) and a Changes view (a read-only look at what an agent changed in a folder).
   - Later: memory audit and large folders (merge and retire notes, flag contradictions, an index for big folders); then tmux panes as real splits with tmux's own layout ([#26](https://github.com/CortyaHQ/cortya/issues/26)) and the key-vault unlock prompt ([#73](https://github.com/CortyaHQ/cortya/issues/73)).
 - **Managed plans** (planned, no dates, no prices yet): pay Cortya and use models without bringing your own keys. Accounts, a monthly allowance with top-ups, a hard cap shown before every Ensemble run, per-person and per-team budgets and a usage record. Bringing your own keys stays free. Later, for teams: shared credits, a model allow-list and an audit log.
@@ -46,6 +45,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- A live view of Deliberate (0.100.0, [#130](https://github.com/CortyaHQ/cortya/issues/130)): the AIs answering, the claims and every vote as it arrives, changed votes marked, Rivalry and banter shown, all also in words; Settings: Reduce motion.
 - Attach files in the window (0.99.1, [#133](https://github.com/CortyaHQ/cortya/issues/133)): drop a file on the window or press Ctrl+V with a picture on the clipboard; an Attached chip shows what waits for the next question, in every mode, and the review step lists each file and who receives it.
 - Attach files (0.99.0, [#133](https://github.com/CortyaHQ/cortya/issues/133)): `--attach FILE` on `cortya ask`, `quorum` and `deliberate` sends pictures, PDFs and text or code files with a question. The review lists each file and which AIs receive it, the cost includes pictures and pages, pictures lose their location and camera details, and an AI that cannot read a file is named and does not get it.
 - Launch fixes, part two (0.98.1, [#131](https://github.com/CortyaHQ/cortya/issues/131)): the welcome tour starts with what Cortya is in plain words, explains what an OpenRouter key is and shows folders with one slash style.
