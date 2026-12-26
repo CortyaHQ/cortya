@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.97.2",
+  "cortya_version": "0.98.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -590,7 +590,7 @@
     },
     {
       "category": "AI",
-      "default": 1024,
+      "default": 2048,
       "description": "The longest answer each Voice may give in a Quorum. Longer answers cost more; models that think before answering need room, so very small values may give empty answers",
       "key": "ensemble.max_tokens",
       "label": "Ensemble answer length (tokens)",
@@ -627,7 +627,7 @@
     {
       "category": "AI",
       "default": false,
-      "description": "Let the AIs add one short playful aside each round (AI humour about tokens, context windows and benchmarks). Asides are filtered for work-safe, non-political, non-insulting language before they are shown, appear in their own Corridor chatter section, and are never passed to another AI or used in the verdict. Off by default",
+      "description": "Let the AIs add one short playful aside each round (AI humour about tokens, context windows and benchmarks). Asides are filtered for work-safe, non-political, non-insulting language before they are shown, appear in their own AI banter section, and are never passed to another AI or used in the verdict. Off by default",
       "key": "ensemble.banter",
       "label": "Banter",
       "restart_required": false,
