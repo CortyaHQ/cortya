@@ -10,7 +10,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Next
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first):
   - Later: command blocks, the rest: fold, re-run and jump between commands, built on the shell marks Cortya already reads (copying a command's output shipped in 0.91.0).
-  - 0.96.0 Settings page redesign: sections down the left, plain controls (switches, drop-downs, pickers, folder rows with Change), search that jumps to the right page, a reset button and a mark on anything you changed, locks shown, and a live preview for themes and fonts ([#125](https://github.com/CortyaHQ/cortya/issues/125)).
+  - Settings, the rest ([#125](https://github.com/CortyaHQ/cortya/issues/125)): a live preview for themes and fonts and a folder picker, after the review of every page.
   - 0.97.0 Persona work-style profiles: several personas per role with different working styles, entered from your own assessment results, so two of the same role can sit at one table ([#117](https://github.com/CortyaHQ/cortya/issues/117)).
   - 0.98.0 Workflows: named commands with a small form for their parameters, shared as files.
   - 0.99.0 Changes view: a read-only look at what an agent changed in a folder.
@@ -44,6 +44,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- Point-and-click Settings (0.96.0, [#125](https://github.com/CortyaHQ/cortya/issues/125)): in the guided view the Settings page is a page of cards with sections down the left, a switch, drop-down, Change button or Open button on each, a dot and a Reset on anything you changed, who locked a setting, and one search across every section. The keyboard and the terminal-style list still work. Still to come: a live preview for themes and fonts, and a folder picker.
 - Fix (0.95.1, [#124](https://github.com/CortyaHQ/cortya/issues/124)): reopening Cortya in the guided experience lands on the home, not the terminal, including after the questions about reopening sessions.
 - No-setup first run (0.95.0, [#123](https://github.com/CortyaHQ/cortya/issues/123)): a new install makes the Projects and Items folders and turns memory on in a default folder in your home folder (unless your team locked it), the welcome tour says where they are, and the palette can save your settings to a file and use that copy later, showing what would change first. A team's locked settings always win. Existing installs are not changed.
 - Saved workspaces (0.94.0, [#122](https://github.com/CortyaHQ/cortya/issues/122)): the command palette can save the open sessions (their folders, names and split layout) as a named workspace, reopen it later (adding its sessions, closing nothing) and delete it. Nothing a program printed is saved. No picker page yet.
