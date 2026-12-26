@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.86.1)
+# Configure Cortya (version 0.87.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -117,6 +117,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `ensemble.budget_cents`: The most one Quorum or Conduct may cost, checked before each step against the worst case. 50 = $0.50. A command-line --max-dollars can lower it; if your team or administrator locks it, it cannot be raised. The AI limits above still apply too. Values: whole number, 1 to 5000; default 50.
 - `ensemble.max_tokens`: The longest answer each Voice may give in a Quorum. Longer answers cost more; models that think before answering need room, so very small values may give empty answers. Values: whole number, 16 to 4096; default 1024.
 - `ensemble.conduct_turns`: How many turns a Conduct discussion takes (1 to 8). Values: whole number, 1 to 8; default 4.
+- `ensemble.deliberate_depth`: How hard the AIs work in a Deliberate. quick: they answer, vote on the key claims once, and the Chair writes the verdict. standard adds one round in which they read each other's reasons and may change a vote. thorough adds up to two such rounds. More rounds cost more; it stops early when nobody changes a vote, and the budget limit above always applies. Values: one of: quick, standard, thorough; default standard.
 - `ensemble.conduct_roles`: The angle each participant takes in a Conduct, one entry per connection, written name=text. Example: ["grok=the skeptic", "claude=the user's advocate"]. Each is limited to 200 characters. Values: list of text; default (empty).
 - `items.mode`: When on, a short instruction is added to your questions so documents, tables and scripts you ask the AI to create come back as items you can review and save (press I on the answers page). The review step says when it is added. auto turns it on with the guided experience and leaves it off otherwise. Nothing is saved until you save it, and Cortya never runs anything it creates. Values: one of: auto, on, off; default auto.
 - `memory.folder`: The folder of plain markdown notes Ensemble keeps its memory in (a journal of runs, project notes, a short Hot note). Empty turns this global folder off (a project has its own notes; see projects.current). To switch ALL memory off, including projects, set memory.use_in_runs and memory.journal to false. Set it up with: cortya memory init. Any editor can open it, Obsidian included. Values: text; default (empty).

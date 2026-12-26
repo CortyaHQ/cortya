@@ -103,6 +103,26 @@ cortya conduct claude,openai --chair grok --turns 4 --role claude="the user's ad
 
 The person cannot answer during a run, so participants are told not to ask questions but to state an assumption and carry on. A turn that stops at the output limit is marked CUT OFF, and the Chair is given a record of how many turns were held, which failed and which were cut off, so its conclusion (and its confidence) reflects what it actually saw. The run's header shows each participant's persona. Participants take turns in a fixed order, at most 8 turns and 4 participants. Each turn sees only the topic, its own role, a rolling summary and the latest messages, never the whole transcript, so the cost does not grow with the square of the turns. The Chair keeps the summary and writes the conclusion.
 
+## Deliberate: the AIs discuss, and you get the case against too
+
+Chorus shows you several answers side by side. Quorum has them check each other. Deliberate goes one step further: the AIs talk it through, and you get a verdict that keeps the disagreement instead of hiding it, so you can decide with the whole picture.
+
+```
+cortya deliberate claude,openai --chair grok --depth standard
+```
+
+What happens, in order:
+
+1. **Each AI answers on its own.** Nobody sees anyone else's answer yet. You see every one of these answers first on the result.
+2. **The Chair lists the key claims** the answers make (up to six statements that could be true or false).
+3. **Each AI votes on every claim**, AGREE, DISAGREE or UNSURE, with a one-line reason, after reading the other answers without names and in a shuffled order. One AI, chosen by the run, is also the Counterpoint: it writes the strongest case against where the group seems to be heading, whether or not it agrees.
+4. **Revision rounds** (depth standard: one, thorough: up to two): they read each other's reasons and may change a vote. A vote that changed is recorded. It stops early when nobody changes a vote, and when everyone agrees at once there is nothing to revise.
+5. **The Chair writes the verdict** from the answers, the claims, the votes (counted by Cortya, not by a model), the reasons and the Counterpoint's case: the accepted answer, how confident that is and why, what is for it and against it, the strongest case against it, what everyone took for granted without checking, what would change the answer, and a next step. If the Chair's reply is not in that form, Cortya shows it as it was received.
+
+Agreement is not proof. Three models can share one blind spot, so when every AI agrees with every claim the result says so and points you at the case against and the assumptions. Cortya never claims anything is verified.
+
+Depth is the `ensemble.deliberate_depth` setting (quick, standard or thorough; `--depth` overrides it for one run, and cannot raise a depth an administrator locked). Before anything is sent you see who receives the question and the most the run could cost, with every round taken; the run stops before passing your ensemble budget and before any step that would. In the window, choose Ask AI: Deliberate in the command palette (Ctrl+Shift+P). Everything the AIs write is cleaned, shown as text and never run. The result is saved to your memory folder like other Ensemble runs when memory is on.
+
 ## Personas: give a Voice a role
 
 A model answers better when it is told what hat to wear. The public persona catalog has 22 roles for building things: CTO, software architect, senior software engineer, frontend, backend, full stack and mobile developer, QA engineer, security engineer, DevOps engineer, site reliability engineer, data engineer, machine learning engineer, cloud architect, database administrator, product manager, UX and UI designer, engineering manager, project manager, technical writer and copywriter.
@@ -132,6 +152,8 @@ cortya quorum claude,openai --persona claude=cto --persona openai=security-engin
 
 ## Settings
 
+`ensemble.deliberate_depth` sets how many rounds a Deliberate takes.
+
 Everything above can be set once instead of typed each time, in Settings under AI, with `cortya config --set`, in the config file, in a team base file or in an administrator's managed file (which can lock any of them). Command-line flags override the settings for one run; a locked setting cannot be overridden, and a locked number is a ceiling. The full list, with defaults, is below and in the [configuration guide](https://cortya.com/docs/configuration/).
 
 ## Starting prompts
@@ -156,6 +178,7 @@ Then you send the brief yourself, to one AI, to `cortya ask`, or to a Quorum or 
 | `ensemble.chair_persona` | A role id the Chair takes when it writes the report, for example product-manager. Empty means a neutral Chair, which is the default (text) | `(empty)` |
 | `ensemble.conduct_roles` | The angle each participant takes in a Conduct, one entry per connection, written name=text. Example: ["grok=the skeptic", "claude=the user's advocate"]. Each is limited to 200 characters (list of text) | `(empty)` |
 | `ensemble.conduct_turns` | How many turns a Conduct discussion takes (1 to 8) (whole number, 1 to 8) | `4` |
+| `ensemble.deliberate_depth` | How hard the AIs work in a Deliberate. quick: they answer, vote on the key claims once, and the Chair writes the verdict. standard adds one round in which they read each other's reasons and may change a vote. thorough adds up to two such rounds. More rounds cost more; it stops early when nobody changes a vote, and the budget limit above always applies (one of: quick, standard, thorough) | `standard` |
 | `ensemble.max_tokens` | The longest answer each Voice may give in a Quorum. Longer answers cost more; models that think before answering need room, so very small values may give empty answers (whole number, 16 to 4096) | `1024` |
 | `ensemble.personas` | The role each Voice takes in Quorum and Conduct, one entry per connection, written connection=role. Example: ["claude=cto", "openai=security-engineer"]. The role must be installed (cortya persona add ID). The Chair and the reviewers stay neutral unless you set a role for them below. A --persona flag overrides this for one run (list of text) | `(empty)` |
 | `ensemble.reviewer_persona` | A role id (from cortya persona list, installed with cortya persona add) that every reviewer in a Quorum looks through, for example security-engineer for a security-minded cross-review. Empty means neutral reviewers, which is the default and the fairer choice (text) | `(empty)` |

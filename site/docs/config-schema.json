@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.86.1",
+  "cortya_version": "0.87.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -609,6 +609,20 @@
       "min": 1,
       "restart_required": false,
       "type": "integer"
+    },
+    {
+      "category": "AI",
+      "choices": [
+        "quick",
+        "standard",
+        "thorough"
+      ],
+      "default": "standard",
+      "description": "How hard the AIs work in a Deliberate. quick: they answer, vote on the key claims once, and the Chair writes the verdict. standard adds one round in which they read each other's reasons and may change a vote. thorough adds up to two such rounds. More rounds cost more; it stops early when nobody changes a vote, and the budget limit above always applies",
+      "key": "ensemble.deliberate_depth",
+      "label": "Deliberate depth",
+      "restart_required": false,
+      "type": "choice"
     },
     {
       "category": "AI",
