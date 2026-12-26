@@ -183,6 +183,9 @@ The Prompt Dictionary is a set of ready-made starting requests for building real
 
 Then you send the brief yourself, to one AI, to `cortya ask`, or to a Quorum or Conduct, which show who receives it and the most it can cost before they send. Each entry names the Ensemble mode that suits it and the roles that fit (add one with `cortya persona add ROLE`). The prompts are compiled into Cortya and work offline. A link on the website only names a prompt; it never carries text or a command.
 
+## Files with a question (0.99.0)
+`--attach FILE` (repeat it for more) sends files along with a question in `cortya ask`, `cortya quorum` and `cortya deliberate`, in any Rivalry setting. Pictures (PNG, JPEG, GIF, WebP), PDFs, and text or code files are recognised by their content. Text files become part of the question, marked as data. Pictures go to Anthropic, OpenAI, xAI, Gemini, Mistral, OpenRouter and Bedrock connections; PDFs to Anthropic and OpenAI. A connection that cannot read a file is named before anything is sent and does not receive it. Limits: 6 files, 5 MB a picture, 10 MB a PDF, 64 KB a text file, 20 MB together. Location, camera and comment details are removed from JPEG and PNG pictures first. Text files are checked for secrets; pictures and PDFs cannot be, and the review says so. Pictures and pages are counted in the most it can cost. A Conduct takes text files only for now.
+
 | Setting | What it is | Default |
 |---|---|---|
 | `ai.key_warn_days` | cortya ai list shows when each key was stored and, with this above 0, warns once a key is older than this many days. Useful for long-term keys such as an Amazon Bedrock API key; it does not replace the expiry set where the key was made. 0 = no warning (whole number, 0 to 3650) | `0` |
