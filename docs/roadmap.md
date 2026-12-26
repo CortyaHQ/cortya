@@ -9,15 +9,19 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 
 ## Next
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first):
-  - 0.86.0 Guided experience, finished: a Recent page of your latest questions and items instead of the terminal switcher ([#111](https://github.com/CortyaHQ/cortya/issues/111)), the memory inbox and the Conduct discussion as drawn screens, and the composition of an input method shown in every drawn text box.
-  - 0.87.0 Command blocks: fold, copy, re-run and jump between commands, built on the shell marks Cortya already reads.
-  - 0.88.0 Ask about this: send a selection or a block to the models after a review of exactly what leaves your machine.
-  - 0.89.0 Agent attention and a per-session timeline: which agent needs you, and what each session did and when.
-  - 0.90.0 Saved workspaces and tab groups: reopen a set of sessions, folders and layout in one step.
-  - 0.91.0 Workflows: named commands with a small form for their parameters, shared as files.
-  - 0.92.0 Changes view: a read-only look at what an agent changed in a folder.
-  - 0.93.0 Memory audit and large folders: merge and retire notes, flag contradictions, an index for big folders.
-  - 0.94.0 tmux panes as real splits with tmux's own layout ([#26](https://github.com/CortyaHQ/cortya/issues/26)), then the key-vault unlock prompt ([#73](https://github.com/CortyaHQ/cortya/issues/73)) after that.
+  - 0.86.1 Items as its own page: the Items tab in the left rail opens a page of everything saved in the project (documents, tables, scripts, data files), newest first, with a preview and Open folder ([#113](https://github.com/CortyaHQ/cortya/issues/113)).
+  - 0.87.0 Deliberate, the engine: the AIs answer on their own, then read each other's answers, vote on the key claims with reasons and may change their minds, one argues the other side, and a Chair writes a verdict that keeps the dissent ([#114](https://github.com/CortyaHQ/cortya/issues/114)).
+  - 0.88.0 Deliberate as its own tab in the left rail, next to the multi-answer view you have now, so you can use either whenever you like: each AI's own answer first, then the verdict with confidence, the strongest case against it, pros and cons, who agreed with what, and what nobody checked ([#115](https://github.com/CortyaHQ/cortya/issues/115)).
+  - 0.89.0 Terminal selection and links: select text to copy it, and Ctrl+click opens file paths (and more) as well as web addresses, never starting anything that could run ([#118](https://github.com/CortyaHQ/cortya/issues/118)).
+  - 0.90.0 Rivalry mode for Deliberate: fully adversarial AIs with an optional, work-safe sense of humour, and a clear switch between Deliberate and Rivalry ([#116](https://github.com/CortyaHQ/cortya/issues/116)).
+  - 0.91.0 Command blocks: fold, copy, re-run and jump between commands, built on the shell marks Cortya already reads.
+  - 0.92.0 Ask about this: send a selection or a block to the models after a review of exactly what leaves your machine.
+  - 0.93.0 Agent attention and a per-session timeline: which agent needs you, and what each session did and when.
+  - 0.94.0 Saved workspaces and tab groups: reopen a set of sessions, folders and layout in one step.
+  - 0.95.0 Workflows: named commands with a small form for their parameters, shared as files.
+  - 0.96.0 Changes view: a read-only look at what an agent changed in a folder.
+  - 0.97.0 Memory audit and large folders: merge and retire notes, flag contradictions, an index for big folders.
+  - 0.98.0 tmux panes as real splits with tmux's own layout ([#26](https://github.com/CortyaHQ/cortya/issues/26)), then the key-vault unlock prompt ([#73](https://github.com/CortyaHQ/cortya/issues/73)) after that.
 - **Managed plans** (planned, no dates, no prices yet): pay Cortya and use models without bringing your own keys. Accounts, a monthly allowance with top-ups, a hard cap shown before every Ensemble run, per-person and per-team budgets and a usage record. Bringing your own keys stays free. Later, for teams: shared credits, a model allow-list and an audit log.
 - **Durable memory, what is left** ([#87](https://github.com/CortyaHQ/cortya/issues/87), planned, no dates): a memory audit that merges notes, flags contradictions and retires stale entries, right/wrong marks that become proposed lessons, and an index for very large folders. (Approved suggestions, pinned and never notes, the audit of what was sent and the continuity note shipped in 0.75.0.)
 - **A full working environment, not only a terminal** ([#83](https://github.com/CortyaHQ/cortya/issues/83), in progress, no dates): the welcome tour, quick switcher and command history search shipped in 0.63.0 to 0.65.0. Still to come: command blocks (fold, copy, re-run, jump), "ask about this" on a selection or block with a review of exactly what is sent, agent attention and a per-session timeline, saved workspaces and tab groups, workflows (named commands with a form for parameters) and a read-only view of what an agent changed.
@@ -47,6 +51,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- Recent, inbox and Conduct (0.86.0, [#111](https://github.com/CortyaHQ/cortya/issues/111) and [#112](https://github.com/CortyaHQ/cortya/issues/112), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): in the guided experience Recent lists the latest questions asked of the AIs in the project (date, mode, who answered; ask again or open the answers) instead of the terminal switcher; the memory inbox is drawn as cards with Accept and Delete; the Conduct discussion is drawn with its turns, an answer box and buttons; and input-method text shows in the new-project and Conduct answer boxes. The technical experience is unchanged.
 - Screen readers (0.85.0, [#109](https://github.com/CortyaHQ/cortya/issues/109), part of [#96](https://github.com/CortyaHQ/cortya/issues/96)): the guided home, the review step, the answers page, Items, Projects, the welcome tour and the left rail are described to the system's accessibility service (Windows UI Automation; macOS and Linux through the same library) as named buttons, a text box and text in reading order, and pressing a button from a screen reader does what a click does; the terminal is exposed with its text and the palette, Settings and other bars are read line by line. Checked on Windows through automation; Narrator, NVDA, VoiceOver and Orca have not been tried by a person yet. The text box does not report the caret or a selection yet. Also fixed ([#110](https://github.com/CortyaHQ/cortya/issues/110)): the home page's "Read the rollout guide" link led to a 404; the managed settings guide is published at /docs/managed-settings/ and releases now check every on-site link.
 - No session list in guided (0.84.3, [#108](https://github.com/CortyaHQ/cortya/issues/108)): the terminal session list is no longer drawn under the guided rail; sessions keep running and Open terminal leads to them.
 - Open terminal (0.84.2, [#107](https://github.com/CortyaHQ/cortya/issues/107)): the guided rail has a quiet Open terminal item instead of a Guided / Terminal toggle; the technical sidebar keeps the switch as the way into guided.
