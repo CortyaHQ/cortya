@@ -63,6 +63,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 
 ## Already built (newest first)
 - Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
+- cortya chat drops text pasted after the first line, so pasted text can never answer a send-it question (0.109.1, [#153](https://github.com/CortyaHQ/cortya/issues/153)).
 - Cortya in your terminal (0.109.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): `cortya chat`, an interactive session in PowerShell, Terminal or any shell, with the Ensemble drawn live in colour; the installer offers the PATH option ticked.
 - Conversation view and banter exchange (0.108.0, [#152](https://github.com/CortyaHQ/cortya/issues/152), [#144](https://github.com/CortyaHQ/cortya/issues/144)): the whole run as a thread, and the AIs can reply to each other's asides, work-safe and never part of the verdict.
 - Sharing keeps the question out of the file name and the PDF title when it is left off the card (0.107.1, [#146](https://github.com/CortyaHQ/cortya/issues/146)).
