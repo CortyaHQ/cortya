@@ -70,6 +70,12 @@ While a Deliberate runs, the window shows a live page instead of waiting in sile
 ## The Ensemble report: Summary, Detail, Full (0.106.0)
 When a Deliberate finishes, the Ensemble report opens with three tabs at the top right (or keys 1, 2 and 3, and Left/Right). **Summary** is the default: a headline count of the claims every AI marked the same way (counted by Cortya, not by any model), the verdict with its confidence, the strongest case against it, and the vote board. **Detail** adds For and Against, what was taken for granted, what would change the answer, each AI's own answer as an excerpt, the notes and the banter as speech bubbles from each AI ("Corridor chatter", work-safe and never part of the verdict). **Full** shows every answer in full. Saved reports (Recent) open in the same views with the banter kept.
 
+## The Conversation view and banter exchange (0.108.0)
+
+The Ensemble report has a fourth view, **Conversation** (press 4). It tells the run as a thread in the order it happened: the question, each AI's answer, the key claims, every vote with the reason it gave, who changed their mind, the AI that argued the other side, the banter, and the verdict. It is built only from the run's record and costs nothing extra.
+
+**Banter** is on by default, and **Banter exchange** (Settings) lets the AIs answer each other's asides for up to two short rounds after the vote. Only the asides are shared between the AIs, never the votes or the verdict; each line is filtered for work-safe language, and none of it is used in the verdict. The cost shown before a run includes the exchange.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 

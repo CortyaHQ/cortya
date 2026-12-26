@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.107.1",
+  "cortya_version": "0.108.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -626,10 +626,19 @@
     },
     {
       "category": "AI",
-      "default": false,
-      "description": "Let the AIs add one short playful aside each round (AI humour about tokens, context windows and benchmarks). Asides are filtered for work-safe, non-political, non-insulting language before they are shown, appear in their own AI banter section, and are never passed to another AI or used in the verdict. Off by default",
+      "default": true,
+      "description": "Let the AIs add one short playful aside each round (AI humour about tokens, context windows and benchmarks). Asides are filtered for work-safe, non-political, non-insulting language before they are shown, appear in their own AI banter section, and are never passed to another AI or used in the verdict. On by default",
       "key": "ensemble.banter",
       "label": "Banter",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "AI",
+      "default": true,
+      "description": "With banter on, let the AIs also answer each other's asides for up to two short rounds after the vote, so they can needle each other a little (about answers, tokens, context windows and benchmarks, never about people). Every line goes through the same work-safe filter, only the asides are shared between the AIs (never the votes or the verdict), and none of it is used in the verdict. It adds a few very short replies to a run and the extra worst-case cost is included in the cost shown before anything is sent. Turn it off to keep one aside each",
+      "key": "ensemble.banter_exchange",
+      "label": "Banter exchange",
       "restart_required": false,
       "type": "boolean"
     },
