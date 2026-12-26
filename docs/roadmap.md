@@ -8,14 +8,29 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - The guided experience is now drawn end to end (0.77 to 0.84). The terminal features in [#83](https://github.com/CortyaHQ/cortya/issues/83) are built (command output, ask about this, attention, workspaces). What comes next is launch readiness: a full review of every page, then the Settings redesign, in the order below. Settings is complete apart from a theme preview and a hands-on check with real screen readers ([#20](https://github.com/CortyaHQ/cortya/issues/20), [#109](https://github.com/CortyaHQ/cortya/issues/109)).
 
 ## Next
-- **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first):
-  - Later: command blocks, the rest: fold, re-run and jump between commands, built on the shell marks Cortya already reads (copying a command's output shipped in 0.91.0).
-  - Settings, the rest ([#125](https://github.com/CortyaHQ/cortya/issues/125)): a live preview for themes and fonts and a folder picker, after the review of every page.
-  - Personas, the rest ([#117](https://github.com/CortyaHQ/cortya/issues/117)): set a work style from the role picker in the window, and several named copies of one role at a table.
-  - 0.99.2 Attach anything, the rest ([#133](https://github.com/CortyaHQ/cortya/issues/133)): an Attach button with a file picker, thumbnails in the review step, and pictures for a Conduct.
-  - 0.101.0 The live view, the rest: the page folding into the verdict, and smoother movement between rounds.
-  - Later: Workflows (named commands with a small form for their parameters, shared as files) and a Changes view (a read-only look at what an agent changed in a folder).
-  - Later: memory audit and large folders (merge and retire notes, flag contradictions, an index for big folders); then tmux panes as real splits with tmux's own layout ([#26](https://github.com/CortyaHQ/cortya/issues/26)) and the key-vault unlock prompt ([#73](https://github.com/CortyaHQ/cortya/issues/73)).
+- **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first). Two lanes: the Cortya app, and the Cortya console, a web service for accounts, company key management and reports. Every change is labeled App, Console or Both.
+  - **App**
+  - 0.102.0 Attach anything, the rest ([#133](https://github.com/CortyaHQ/cortya/issues/133)): an Attach button with a file picker, thumbnails in the review step, and pictures for a Conduct.
+  - 0.103.0 Libraries: categories across the top and search on every library, in the window and on this site ([#142](https://github.com/CortyaHQ/cortya/issues/142)), and a larger prompt library with more categories (entertainment, marketing, business, design and more).
+  - 0.104.0 Personas, distinct roles ([#117](https://github.com/CortyaHQ/cortya/issues/117)) ([#134](https://github.com/CortyaHQ/cortya/issues/134)): every role gets its own trait profile and built-in work style.
+  - 0.105.0 Personas, the rest: several named copies of one role at a table, more business and creative roles, ready-made teams, a style picker in the window, and the full persona guide.
+  - 0.106.0 Settings, the rest ([#125](https://github.com/CortyaHQ/cortya/issues/125)): a live preview for themes and fonts and a folder picker.
+  - 0.107.0 The first fixes from a full product review of the guided and terminal experiences ([#137](https://github.com/CortyaHQ/cortya/issues/137)), including switching between them.
+  - 0.108.0 Key vault ([#73](https://github.com/CortyaHQ/cortya/issues/73)): unlock with your system sign-in, encrypted backup and restore.
+  - 0.109.0 Integration library and project setup guide ([#141](https://github.com/CortyaHQ/cortya/issues/141)) ([#138](https://github.com/CortyaHQ/cortya/issues/138)): what each outside service is, how to get a key, and a check of what a project needs.
+  - 0.110.0 Connect to the Cortya console ([#139](https://github.com/CortyaHQ/cortya/issues/139)): sign in, use connections your company provides, and share usage numbers you choose to share.
+  - Later: command blocks (fold, re-run, jump), Workflows and a Changes view, memory audit and large folders, tmux panes as real splits ([#26](https://github.com/CortyaHQ/cortya/issues/26)).
+  - **Console** (planned; invite-only beta first; admins see numbers and records, never questions or answers)
+  - console 0.1.0 Foundation: secure hosting, sign in with Google, accounts.
+  - console 0.2.0 Organizations: invitations, roles (owner, admin, member, guest), seats.
+  - console 0.3.0 Managed AI connections: Cortya provides, limits, rotates and revokes AI access for a company's members.
+  - console 0.4.0 Reports: usage, tokens, context and cost by person, team, model and connection, with a multi-AI versus single-AI comparison.
+  - console 0.5.0 Company keys for other services: stored, assigned, rotation reminders, audit record.
+  - console 0.6.0 Domains and self-enroll with an admin requests inbox, and notification email.
+  - console 0.7.0 Billing.
+  - console 0.8.0 Encrypted key sync between your computers.
+  - console 0.9.0 Exports, scheduled reports, budgets and alerts.
+  - Later: company single sign-on.
 - **Managed plans** (planned, no dates, no prices yet): pay Cortya and use models without bringing your own keys. Accounts, a monthly allowance with top-ups, a hard cap shown before every Ensemble run, per-person and per-team budgets and a usage record. Bringing your own keys stays free. Later, for teams: shared credits, a model allow-list and an audit log.
 - **Durable memory, what is left** ([#87](https://github.com/CortyaHQ/cortya/issues/87), planned, no dates): a memory audit that merges notes, flags contradictions and retires stale entries, right/wrong marks that become proposed lessons, and an index for very large folders. (Approved suggestions, pinned and never notes, the audit of what was sent and the continuity note shipped in 0.75.0.)
 - **A full working environment, not only a terminal** ([#83](https://github.com/CortyaHQ/cortya/issues/83), in progress, no dates): the welcome tour, quick switcher and command history search shipped in 0.63.0 to 0.65.0. Still to come: command blocks (fold, copy, re-run, jump), "ask about this" on a selection or block with a review of exactly what is sent, agent attention and a per-session timeline, saved workspaces and tab groups, workflows (named commands with a form for parameters) and a read-only view of what an agent changed.
