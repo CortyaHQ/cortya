@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.91.0",
+  "cortya_version": "0.92.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
