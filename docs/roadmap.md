@@ -45,6 +45,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
 - A live view of Deliberate (0.100.0, [#130](https://github.com/CortyaHQ/cortya/issues/130)): the AIs answering, the claims and every vote as it arrives, changed votes marked, Rivalry and banter shown, all also in words; Settings: Reduce motion.
 - Attach files in the window (0.99.1, [#133](https://github.com/CortyaHQ/cortya/issues/133)): drop a file on the window or press Ctrl+V with a picture on the clipboard; an Attached chip shows what waits for the next question, in every mode, and the review step lists each file and who receives it.
 - Attach files (0.99.0, [#133](https://github.com/CortyaHQ/cortya/issues/133)): `--attach FILE` on `cortya ask`, `quorum` and `deliberate` sends pictures, PDFs and text or code files with a question. The review lists each file and which AIs receive it, the cost includes pictures and pages, pictures lose their location and camera details, and an AI that cannot read a file is named and does not get it.
