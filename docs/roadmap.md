@@ -12,7 +12,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
   - Later: command blocks, the rest: fold, re-run and jump between commands, built on the shell marks Cortya already reads (copying a command's output shipped in 0.91.0).
   - Settings, the rest ([#125](https://github.com/CortyaHQ/cortya/issues/125)): a live preview for themes and fonts and a folder picker, after the review of every page.
   - Personas, the rest ([#117](https://github.com/CortyaHQ/cortya/issues/117)): set a work style from the role picker in the window, and several named copies of one role at a table.
-  - 0.99.0 Attach anything ([#133](https://github.com/CortyaHQ/cortya/issues/133)): drop, paste or attach images, documents and files to any question, in every mode, with the review step showing exactly what goes to which AI.
+  - 0.99.1 Attach anything, in the window ([#133](https://github.com/CortyaHQ/cortya/issues/133)): drag, paste or attach pictures, documents and files in the Home box, Ask AI and every mode, with thumbnails, and pictures for a Conduct.
   - 0.100.0 A live view of Deliberate ([#130](https://github.com/CortyaHQ/cortya/issues/130)): see the AIs reading each other, voting and changing their minds as it happens, then fold into the verdict.
   - 0.101.0 The live view, the rest: the revision round and Rivalry staging with the banter.
   - Later: Workflows (named commands with a small form for their parameters, shared as files) and a Changes view (a read-only look at what an agent changed in a folder).
@@ -46,6 +46,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - Accessibility (screen readers) review.
 
 ## Already built (newest first)
+- Attach files (0.99.0, [#133](https://github.com/CortyaHQ/cortya/issues/133)): `--attach FILE` on `cortya ask`, `quorum` and `deliberate` sends pictures, PDFs and text or code files with a question. The review lists each file and which AIs receive it, the cost includes pictures and pages, pictures lose their location and camera details, and an AI that cannot read a file is named and does not get it.
 - Launch fixes, part two (0.98.1, [#131](https://github.com/CortyaHQ/cortya/issues/131)): the welcome tour starts with what Cortya is in plain words, explains what an OpenRouter key is and shows folders with one slash style.
 - Launch fixes, part one (0.98.0, [#131](https://github.com/CortyaHQ/cortya/issues/131), [#132](https://github.com/CortyaHQ/cortya/issues/132)): the Claude connection now answers long questions instead of coming back empty, answers keep twice as much of what each AI wrote when others read it, the default answer length doubled, a command-line length that is out of range now says so, plain wording replaces jargon (AI banter, the memory note), the Deliberate page explains Depth and Rivalry, and the Home page has everyday starting prompts (deciding between options, planning a trip, a week, explaining something simply).
 - Fix (0.97.2, [#129](https://github.com/CortyaHQ/cortya/issues/129)): relaunching in the guided experience opens on the home and reopens earlier sessions in the background, instead of showing a reopen question over a blank page.
