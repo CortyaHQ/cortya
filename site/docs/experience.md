@@ -127,3 +127,7 @@ A side panel that stays open beside the conversation, and a redesigned home with
 ## Moving your AI connections to a new computer (0.119.0)
 
 `cortya ai export FILE` saves your connections and their keys in one file locked with a passphrase you choose (10 characters or more, typed twice, hidden). `cortya ai import FILE` on the other computer shows each connection and the single address its key will be sent to, asks once, and stores each key in that computer's credential store. A wrong passphrase and a damaged file look the same on purpose. The file is never overwritten if it exists, and on macOS and Linux only you can read it. Imports are re-checked like hand-typed connections: the file cannot widen where a key is allowed to go.
+
+## Tool servers for the terminal agent (0.120.0)
+
+`cortya mcp add files -- npx -y @modelcontextprotocol/server-filesystem .` sets up a tool server. When a task needs it, `cortya build` asks before starting it (showing the exact command), then lists its tools to the agent. Read-only tools run after that one question; other tools ask once per run, and destructive ones ask every time. Servers get no API keys from your environment unless you name them with `--pass-env`.

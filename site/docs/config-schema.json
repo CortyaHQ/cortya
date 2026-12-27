@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.119.0",
+  "cortya_version": "0.120.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -674,6 +674,15 @@
       "description": "On (the default): when a task needs it, the terminal agent can open and use other programs on this computer (Windows in this release; macOS and Linux are planned), through the same accessibility interface a screen reader uses: it reads each window as a numbered list of buttons and fields and works from names, never from pictures of your screen. It asks about each program once per run. It never drives terminals, password managers, system tools or Cortya itself, never types into password fields, and asks before buttons that pay, send, delete or sign in. Off: it never touches other programs",
       "key": "agent.apps",
       "label": "Agent: use other programs",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "AI",
+      "default": true,
+      "description": "On (the default): the terminal agent may use tool servers you set up yourself with cortya mcp add (programs that give it extra tools, such as a database or a ticket system, using the standard Model Context Protocol). With none set up this changes nothing. The agent never adds or starts one on its own: the first use of each server in a run asks, showing the exact program that will run; a tool that is not marked read-only asks too, and one marked destructive asks every time. A server starts in the project folder with an almost empty environment (no API keys); what it returns is treated as untrusted text and secrets in what the agent sends it are blocked. Off: tool servers are never started",
+      "key": "agent.mcp",
+      "label": "Agent: use tool servers",
       "restart_required": false,
       "type": "boolean"
     },
