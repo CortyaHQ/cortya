@@ -80,6 +80,12 @@ The Ensemble report has a fourth view, **Conversation** (press 4). It tells the 
 
 Type `cortya chat` in PowerShell, Terminal or any shell. You get a prompt; type a question and the Ensemble runs on it, drawn live in colour: each AI as it answers and what it cost, the Chair's key claims, a board of the votes (how many claims are settled), who changed their mind, who argued the other side, and the banter. The cost is shown and you confirm before anything is sent. `/help` lists the slash commands (`/mode`, `/ais`, `/chair`, `/depth`, `/rivalry`, `/banter`, `/budget`, `/role`, `/team`, `/status`). `cortya deliberate` draws the same view in a terminal; `--plain` or `NO_COLOR` turns the colour off. This is the first step towards a terminal agent that can also change files and run commands.
 
+## The terminal agent (0.110.0)
+
+`cortya build "create a small web app with a /health route and a test"` (or `/build ...` in `cortya chat`) hands a task to one AI, the Builder. It works inside the current folder, one step at a time: it lists and reads files, searches, writes and edits files and runs commands, and you watch each step and its cost. It stops when it says it is done, at the step limit, or before the next step could pass the budget (Settings: Agent).
+
+**Autonomous mode** is on by default: inside the folder the agent acts without asking. Turn it off (Settings, or `--ask` for one run) and it asks before every change and command. Either way a safety policy written in code decides what is allowed: some things are never done (broad deletes, secrets and credential files, cloud deletes, force-pushes, piping a download into a shell, system changes) and anything outside the folder, on the network, billable or published asks first. The policy reads commands as text, so it is one layer among several, not a guarantee. Every file it changes is copied first (`cortya undo`), and every action is logged in `.cortya/agent-log.jsonl`. Text from files and command output reaches the AI as data, never as instructions.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 
