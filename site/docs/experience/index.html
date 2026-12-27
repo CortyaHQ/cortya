@@ -292,6 +292,8 @@ footer.site{align-items:center}
 <p><code>ui.experience</code>, <code>items.mode</code>, <code>projects.folder</code>, <code>projects.current</code>. The full list with defaults is in the configuration guide.</p>
 <h2 id="not-in-this-release">Not in this release</h2>
 <p>A side panel that stays open beside the conversation, and a redesigned home with cards by job. The terminal is unchanged.</p>
+<h2 id="moving-your-ai-connections-to-a-new-computer-0-119-0">Moving your AI connections to a new computer (0.119.0)</h2>
+<p><code>cortya ai export FILE</code> saves your connections and their keys in one file locked with a passphrase you choose (10 characters or more, typed twice, hidden). <code>cortya ai import FILE</code> on the other computer shows each connection and the single address its key will be sent to, asks once, and stores each key in that computer&#39;s credential store. A wrong passphrase and a damaged file look the same on purpose. The file is never overwritten if it exists, and on macOS and Linux only you can read it. Imports are re-checked like hand-typed connections: the file cannot widen where a key is allowed to go.</p>
 </section>
   </main>
   <footer class="site">
