@@ -179,3 +179,7 @@ A new terminal opens Cortya chat by default. If you want your computer's own she
 ## Depth as an easy mode (0.132.0)
 
 If you have not named the AIs yourself, Depth (Settings > Depth: quick, standard or thorough) also picks the model each AI uses: the fastest and cheapest, a balanced one, or the most capable, with the strongest as Chair. The review step shows the picks and the most it can cost. Voices you name yourself, and the setting "Depth picks the models" turned off, keep your own models.
+
+## Managed plan at the point of use (0.133.0)
+
+When an ask, quorum, deliberate or conduct uses a managed connection, the screen that shows the most the run can cost also shows what is left of the plan, as of the last check, and says when the run may stop partway. It never blocks a run: the saved figure can be out of date, and the limit is enforced on the key itself. A key at its limit now reports the limit instead of a rejected key.
