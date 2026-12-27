@@ -131,3 +131,7 @@ A side panel that stays open beside the conversation, and a redesigned home with
 ## Tool servers for the terminal agent (0.120.0)
 
 `cortya mcp add files -- npx -y @modelcontextprotocol/server-filesystem .` sets up a tool server. When a task needs it, `cortya build` asks before starting it (showing the exact command), then lists its tools to the agent. Read-only tools run after that one question; other tools ask once per run, and destructive ones ask every time. Servers get no API keys from your environment unless you name them with `--pass-env`.
+
+## The Integration Library (0.121.0)
+
+`cortya integration list` shows outside services by category; `cortya integration search payments` finds one; `cortya integration show stripe` prints what it is, the cost, where the maker's own page for getting a key is, and the steps. The same entries are on cortya.com/integrations/. Nothing connects by itself: the entries only explain.

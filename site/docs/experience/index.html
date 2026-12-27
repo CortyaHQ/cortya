@@ -221,7 +221,7 @@ footer.site{align-items:center}
 <div class="wrap frame">
   <header class="site">
     <a class="brand" href="/"><span class="tick" aria-hidden="true"></span>cortya</a>
-    <nav class="site" aria-label="Main"><a href="/download/">Download</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="/docs/" aria-current="page">Docs</a><a href="/prompts/">Prompts</a><a href="/feedback/">Feedback</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a></nav>
+    <nav class="site" aria-label="Main"><a href="/download/">Download</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="/docs/" aria-current="page">Docs</a><a href="/prompts/">Prompts</a><a href="/integrations/">Integrations</a><a href="/feedback/">Feedback</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a></nav>
             <div class="modeset" role="group" aria-label="Color theme">
               <button type="button" class="modeset__b" data-mode="light" aria-pressed="false" aria-label="Light theme">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.6" y="5.6" width="4.8" height="4.8" transform="rotate(45 8 8)"/><g stroke-linecap="round"><line x1="8" y1="0.5" x2="8" y2="2.5"/><line x1="8" y1="13.5" x2="8" y2="15.5"/><line x1="0.5" y1="8" x2="2.5" y2="8"/><line x1="13.5" y1="8" x2="15.5" y2="8"/></g></svg>
@@ -296,11 +296,13 @@ footer.site{align-items:center}
 <p><code>cortya ai export FILE</code> saves your connections and their keys in one file locked with a passphrase you choose (10 characters or more, typed twice, hidden). <code>cortya ai import FILE</code> on the other computer shows each connection and the single address its key will be sent to, asks once, and stores each key in that computer&#39;s credential store. A wrong passphrase and a damaged file look the same on purpose. The file is never overwritten if it exists, and on macOS and Linux only you can read it. Imports are re-checked like hand-typed connections: the file cannot widen where a key is allowed to go.</p>
 <h2 id="tool-servers-for-the-terminal-agent-0-120-0">Tool servers for the terminal agent (0.120.0)</h2>
 <p><code>cortya mcp add files -- npx -y @modelcontextprotocol/server-filesystem .</code> sets up a tool server. When a task needs it, <code>cortya build</code> asks before starting it (showing the exact command), then lists its tools to the agent. Read-only tools run after that one question; other tools ask once per run, and destructive ones ask every time. Servers get no API keys from your environment unless you name them with <code>--pass-env</code>.</p>
+<h2 id="the-integration-library-0-121-0">The Integration Library (0.121.0)</h2>
+<p><code>cortya integration list</code> shows outside services by category; <code>cortya integration search payments</code> finds one; <code>cortya integration show stripe</code> prints what it is, the cost, where the maker&#39;s own page for getting a key is, and the steps. The same entries are on cortya.com/integrations/. Nothing connects by itself: the entries only explain.</p>
 </section>
   </main>
   <footer class="site">
     <span>&copy; Cortya &middot; Early alpha</span>
-    <nav aria-label="Footer"><a href="/download/">Download</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="/docs/">Docs</a><a href="/prompts/">Prompts</a><a href="/feedback/">Feedback</a><a href="https://github.com/CortyaHQ/cortya/security/policy" target="_blank" rel="noopener noreferrer">Report a vulnerability</a></nav>
+    <nav aria-label="Footer"><a href="/download/">Download</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="/docs/">Docs</a><a href="/prompts/">Prompts</a><a href="/integrations/">Integrations</a><a href="/feedback/">Feedback</a><a href="https://github.com/CortyaHQ/cortya/security/policy" target="_blank" rel="noopener noreferrer">Report a vulnerability</a></nav>
     <span class="footer__controls"><button class="field-mode" id="field-mode" type="button" aria-label="Shuffle background field"></button><span aria-hidden="true">&middot;</span><button class="scheme-mode" id="scheme-mode" type="button" aria-label="Cycle color scheme"></button></span>
   </footer>
 </div>

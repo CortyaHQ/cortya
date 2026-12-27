@@ -1,6 +1,105 @@
 {
     "releases":  [
                      {
+                         "version":  "0.121.0",
+                         "date":  "2026-12-27",
+                         "notes_url":  "https://cortya.com/changelog/",
+                         "withdrawn":  false,
+                         "notes_md":  "Cortya 0.121.0 (early alpha). Windows x64 is unsigned: SmartScreen will warn, choose More info, then Run anyway.\n\n**New** ([#141](https://github.com/CortyaHQ/cortya/issues/141), [#142](https://github.com/CortyaHQ/cortya/issues/142))\n- **The Integration Library.** 38 outside services in ten categories (productivity, developer tools, data and analytics, financial services, sales and marketing, communication, legal and compliance, creative and design, commerce, specialized). Each entry says what the service is in plain words, whether it costs money, links to the maker\u0027s own page for getting a key, lists the steps and says what it is used for. `cortya integration list [CATEGORY]`, `search WORDS` and `show ID` work offline.\n- **On cortya.com too.** The new Integration Library page is built from the same files as the program: categories with counts across the top (plain links that work without scripts), a search box on top of them, and every outside link opens in a new tab.\n- **Safe by design.** Entries are curated files that ship with Cortya; text from an AI, a web page or a file never decides what is listed. Links are references to each maker\u0027s page, not endorsements or paid placement, and each entry carries a \"last checked\" date. The library never connects to anything and never asks for a key.",
+                         "assets":  [
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.121.0-windows-x64.zip",
+                                            "size":  5624400,
+                                            "sha256":  "0a5d79b65cd366a673a53527a05f33a481043d279b34db571c0a8c73f7b55c61",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.121.0/cortya-0.121.0-windows-x64.zip",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/0a5d79b65cd366a673a53527a05f33a481043d279b34db571c0a8c73f7b55c61",
+                                                       "status":  "done",
+                                                       "flagged":  0,
+                                                       "total":  67
+                                                   }
+                                        },
+                                        {
+                                            "os":  "windows",
+                                            "kind":  "installer",
+                                            "name":  "cortya-0.121.0-windows-x64-setup.exe",
+                                            "size":  5716730,
+                                            "sha256":  "8830e136e944d107eaa7f193d7f564dbf053cd66e7d6756cf6cc6d4da2efcc83",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.121.0/cortya-0.121.0-windows-x64-setup.exe",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/8830e136e944d107eaa7f193d7f564dbf053cd66e7d6756cf6cc6d4da2efcc83",
+                                                       "status":  "done",
+                                                       "flagged":  4,
+                                                       "total":  70
+                                                   }
+                                        },
+                                        {
+                                            "os":  "macos",
+                                            "kind":  "zip",
+                                            "name":  "cortya-0.121.0-macos-aarch64.zip",
+                                            "size":  6805408,
+                                            "sha256":  "c542172059e667fcf03e18a31a8bee0ca355a383dca21f6d1a2f559867e49262",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.121.0/cortya-0.121.0-macos-aarch64.zip",
+                                            "vt":  {
+                                                       "link":  "https://www.virustotal.com/gui/file/c542172059e667fcf03e18a31a8bee0ca355a383dca21f6d1a2f559867e49262",
+                                                       "status":  "done",
+                                                       "flagged":  0,
+                                                       "total":  66
+                                                   }
+                                        },
+                                        {
+                                            "os":  "linux",
+                                            "kind":  "deb",
+                                            "name":  "cortya-0.121.0-linux-x86_64.deb",
+                                            "size":  9733192,
+                                            "sha256":  "c19bfaaefabed987843a34132e150ba24970feeaaec328e66b0c9c25c723600f",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.121.0/cortya-0.121.0-linux-x86_64.deb"
+                                        },
+                                        {
+                                            "os":  "linux",
+                                            "kind":  "rpm",
+                                            "name":  "cortya-0.121.0-linux-x86_64.rpm",
+                                            "size":  9742572,
+                                            "sha256":  "073177b8ab5590b63cc7b9aa97f8626892afdf245f79050a09d059b98c595c6f",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.121.0/cortya-0.121.0-linux-x86_64.rpm"
+                                        },
+                                        {
+                                            "os":  "linux",
+                                            "kind":  "targz",
+                                            "name":  "cortya-0.121.0-linux-x86_64.tar.gz",
+                                            "size":  13049515,
+                                            "sha256":  "f0f7b6efc7a151337083372bc69541280478e2c19f5875101f5e3072f1d5976a",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.121.0/cortya-0.121.0-linux-x86_64.tar.gz"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sums",
+                                            "name":  "cortya-0.121.0-SHA256SUMS.txt",
+                                            "size":  691,
+                                            "sha256":  "1dd7dd6fc7e6bfaea1ea92fc1d6e29a1c674b7ca95f351aa7b7fa3fc1a57efac",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.121.0/cortya-0.121.0-SHA256SUMS.txt"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sig",
+                                            "name":  "cortya-0.121.0-SHA256SUMS.txt.sig",
+                                            "size":  294,
+                                            "sha256":  "d695d7d18d510d90a63430edc4281c98e86aeebf4327590bcf89cbe810882683",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.121.0/cortya-0.121.0-SHA256SUMS.txt.sig"
+                                        },
+                                        {
+                                            "os":  "all",
+                                            "kind":  "sbom",
+                                            "name":  "cortya-0.121.0-sbom.cdx.json",
+                                            "size":  101536,
+                                            "sha256":  "ae89902b2c716dd419cb9f31eb53919dcba11e39e3723896b3755536de4eab4c",
+                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.121.0/cortya-0.121.0-sbom.cdx.json"
+                                        }
+                                    ]
+                     },
+                     {
                          "version":  "0.120.0",
                          "date":  "2026-12-27",
                          "notes_url":  "https://cortya.com/changelog/",
@@ -888,105 +987,6 @@
                                             "size":  85716,
                                             "sha256":  "706ecd8a4b419eac64d1d514649a5cda4ecbc88acbf2d891df65260c37bf3bcf",
                                             "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.114.1/cortya-0.114.1-sbom.cdx.json"
-                                        }
-                                    ]
-                     },
-                     {
-                         "version":  "0.114.0",
-                         "date":  "2026-12-27",
-                         "notes_url":  "https://cortya.com/changelog/",
-                         "withdrawn":  false,
-                         "notes_md":  "Cortya 0.114.0 (early alpha). Windows x64 is unsigned: SmartScreen will warn, choose More info, then Run anyway.\n\n**New** ([#142](https://github.com/CortyaHQ/cortya/issues/142))\n- **A bigger Prompt Dictionary: 48 starting prompts (was 21) in 13 categories.** New categories: Video, music and media; Learning; Business; Creative writing. New prompts include a video script, a video channel plan, a podcast episode, song lyrics, music practice, a movie night, a short film, a board game, a tabletop campaign, a puzzle game prototype, a study plan, language practice, a quiz, interview practice, a business one-pager, a pitch outline, a marketing email, a launch checklist, customer feedback themes, a week of meals, a home project, a personal budget, a fitness plan, a short story, a fictional world, a toast and a series of social posts. Each one asks its questions first and says what done means, like the others.\n- **On the website** the Prompt Dictionary page now has its categories across the top with how many each holds, and a search box (the category links work without scripts; the search is an improvement on top).\n- Still to come for the libraries: category tabs and search inside the window\u0027s pickers, and the same for roles and integrations.",
-                         "assets":  [
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "zip",
-                                            "name":  "cortya-0.114.0-windows-x64.zip",
-                                            "size":  5458424,
-                                            "sha256":  "3fa23f13f6526fd3520a40e3dc0df04b18b0dda63c9d6a27ec06f4fdeea9c71c",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.114.0/cortya-0.114.0-windows-x64.zip",
-                                            "vt":  {
-                                                       "link":  "https://www.virustotal.com/gui/file/3fa23f13f6526fd3520a40e3dc0df04b18b0dda63c9d6a27ec06f4fdeea9c71c",
-                                                       "status":  "done",
-                                                       "flagged":  0,
-                                                       "total":  68
-                                                   }
-                                        },
-                                        {
-                                            "os":  "windows",
-                                            "kind":  "installer",
-                                            "name":  "cortya-0.114.0-windows-x64-setup.exe",
-                                            "size":  5610764,
-                                            "sha256":  "3614365bfc6eb13956440904832b3c1457681094da3afa2e761c9e89533c1931",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.114.0/cortya-0.114.0-windows-x64-setup.exe",
-                                            "vt":  {
-                                                       "link":  "https://www.virustotal.com/gui/file/3614365bfc6eb13956440904832b3c1457681094da3afa2e761c9e89533c1931",
-                                                       "status":  "done",
-                                                       "flagged":  4,
-                                                       "total":  70
-                                                   }
-                                        },
-                                        {
-                                            "os":  "macos",
-                                            "kind":  "zip",
-                                            "name":  "cortya-0.114.0-macos-aarch64.zip",
-                                            "size":  6667246,
-                                            "sha256":  "b515985439a782f33e25a019013868365ea6a11db0f73775ca6e3937e6aee991",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.114.0/cortya-0.114.0-macos-aarch64.zip",
-                                            "vt":  {
-                                                       "link":  "https://www.virustotal.com/gui/file/b515985439a782f33e25a019013868365ea6a11db0f73775ca6e3937e6aee991",
-                                                       "status":  "done",
-                                                       "flagged":  0,
-                                                       "total":  67
-                                                   }
-                                        },
-                                        {
-                                            "os":  "linux",
-                                            "kind":  "deb",
-                                            "name":  "cortya-0.114.0-linux-x86_64.deb",
-                                            "size":  9602226,
-                                            "sha256":  "41c1f0611b2fc9f8229e7963afd1222a096bb0c88a9360a0b8796631d434ee2c",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.114.0/cortya-0.114.0-linux-x86_64.deb"
-                                        },
-                                        {
-                                            "os":  "linux",
-                                            "kind":  "rpm",
-                                            "name":  "cortya-0.114.0-linux-x86_64.rpm",
-                                            "size":  9610749,
-                                            "sha256":  "847d51f6c12f5e23b097aeb30f3b3c62a05006a7d304c23a730adbf430681d8a",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.114.0/cortya-0.114.0-linux-x86_64.rpm"
-                                        },
-                                        {
-                                            "os":  "linux",
-                                            "kind":  "targz",
-                                            "name":  "cortya-0.114.0-linux-x86_64.tar.gz",
-                                            "size":  12880613,
-                                            "sha256":  "20abd9b403f0783c32f9c3853394a783d28b1b8c73654064c643f2e469dbf193",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.114.0/cortya-0.114.0-linux-x86_64.tar.gz"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sums",
-                                            "name":  "cortya-0.114.0-SHA256SUMS.txt",
-                                            "size":  691,
-                                            "sha256":  "9f8d258a99ada5e9edc5f5f356465f59857fb7e99fe1fea08d4368b0574d895a",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.114.0/cortya-0.114.0-SHA256SUMS.txt"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sig",
-                                            "name":  "cortya-0.114.0-SHA256SUMS.txt.sig",
-                                            "size":  294,
-                                            "sha256":  "a795407a41e7f8a2c22f366df58f656240a23f547c386c424ada247b0e59c5b8",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.114.0/cortya-0.114.0-SHA256SUMS.txt.sig"
-                                        },
-                                        {
-                                            "os":  "all",
-                                            "kind":  "sbom",
-                                            "name":  "cortya-0.114.0-sbom.cdx.json",
-                                            "size":  85716,
-                                            "sha256":  "e6d79ea478a3858d5dd14bb767f14691d3c207fa6b4623a16219996579f66871",
-                                            "url":  "https://github.com/CortyaHQ/cortya/releases/download/v0.114.0/cortya-0.114.0-sbom.cdx.json"
                                         }
                                     ]
                      }
