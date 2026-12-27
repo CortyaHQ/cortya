@@ -106,6 +106,10 @@ When a task needs the web, the terminal agent opens a browser: `cortya build "op
 
 On Windows the terminal agent can use other programs when a task needs it (`agent.apps`, on by default). It lists the open windows, launches an installed program by its Start menu name, reads a window as numbered controls (what a screen reader sees), clicks and types. It asks the first time it uses each program in a run, never drives terminals, password managers, system tools or Cortya, never types into password fields, and asks before anything that pays, sends, deletes or signs in. macOS and Linux are planned.
 
+## Sharing as a written report (0.116.0)
+
+Share (S on a finished Ensemble report) can save a picture, a PDF of the picture, or a **written report**: one web page with the question, how it was run (each AI and its model, the mode, the cost), what each AI said on its own, every claim with how each AI voted and why, who changed their mind, the argument for the other side, the banter as a coloured thread, and the Chair's verdict. Choose what goes in with the switches (Q question, V verdict, T votes, D case against, B banter, A what each AI said, H how it was run, P the Made with Cortya line) or the preset 4. The file is a single `.html` with no scripts and no outside requests; open it in any browser or print it to PDF.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 
