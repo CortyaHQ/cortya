@@ -64,6 +64,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Already built (newest first)
 - Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
 - cortya chat drops text pasted after the first line, so pasted text can never answer a send-it question (0.109.1, [#153](https://github.com/CortyaHQ/cortya/issues/153)).
+- Terminals that open into Cortya chat (0.131.0): new terminals open in the AI by default, with a setting for your computer's own shell.
 - Pictures and PDFs in a Conduct (0.130.0, [#133](https://github.com/CortyaHQ/cortya/issues/133)): the last mode that refused them now takes them.
 - Work styles from the window (0.129.0, [#117](https://github.com/CortyaHQ/cortya/issues/117)): the role picker offers five example styles and an undo.
 - Project setup guide (0.128.0, [#138](https://github.com/CortyaHQ/cortya/issues/138)): cortya kit says what a kind of project needs and what this computer has or lacks. Ask-first installs are next.
