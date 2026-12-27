@@ -10,18 +10,18 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Next
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first). Two lanes: the Cortya app, and the Cortya console, a web service for accounts, company key management and reports. Every change is labeled App, Console or Both.
   - **App**
-  - 0.112.0 Terminal agent, part 3 ([#153](https://github.com/CortyaHQ/cortya/issues/153)): sessions you can resume, cortya exec for scripts, and tool servers (MCP).
-  - 0.113.0 Browser control ([#153](https://github.com/CortyaHQ/cortya/issues/153)): the agent drives a browser for you, with no plugin or extension to install (Chrome by default, your choice of browser), in its own separate profile, asking before anything that signs in, pays or posts.
-  - 0.114.0 Control of other apps ([#153](https://github.com/CortyaHQ/cortya/issues/153)): the agent can use other programs on your computer one app at a time, asking before it touches each one.
-  - 0.115.0 Attach anything, the rest ([#133](https://github.com/CortyaHQ/cortya/issues/133)): an Attach button with a file picker, thumbnails in the review step, and pictures for a Conduct.
-  - 0.116.0 Libraries: categories across the top and search on every library, in the window and on this site ([#142](https://github.com/CortyaHQ/cortya/issues/142)), and a larger prompt library with more categories (entertainment, games, video, music and media included).
-  - 0.117.0 Personas, distinct roles ([#117](https://github.com/CortyaHQ/cortya/issues/117)) ([#134](https://github.com/CortyaHQ/cortya/issues/134)): every role gets its own trait profile and built-in work style.
-  - 0.118.0 Personas, the rest: several named copies of one role at a table, more business and creative roles, ready-made teams, a style picker in the window, and the full persona guide.
-  - 0.119.0 Settings, the rest ([#125](https://github.com/CortyaHQ/cortya/issues/125)): a live preview for themes and fonts and a folder picker.
-  - 0.120.0 The first fixes from a full product review of the guided and terminal experiences ([#137](https://github.com/CortyaHQ/cortya/issues/137)), including switching between them.
-  - 0.121.0 Key vault ([#73](https://github.com/CortyaHQ/cortya/issues/73)): unlock with your system sign-in, encrypted backup and restore.
-  - 0.122.0 Integration library and project setup guide ([#141](https://github.com/CortyaHQ/cortya/issues/141)) ([#138](https://github.com/CortyaHQ/cortya/issues/138)): what each outside service is, how to get a key, and a check of what a project needs.
-  - 0.123.0 Connect to the Cortya console ([#139](https://github.com/CortyaHQ/cortya/issues/139)): sign in, use connections your company provides, and share usage numbers you choose to share.
+  - 0.113.0 Tool servers (MCP) ([#153](https://github.com/CortyaHQ/cortya/issues/153)): connect the agent to tool servers you choose, each one asked about before it is used.
+  - 0.114.0 Browser control ([#153](https://github.com/CortyaHQ/cortya/issues/153)): the agent drives a browser for you, with no plugin or extension to install (Chrome by default, your choice of browser), in its own separate profile, asking before anything that signs in, pays or posts.
+  - 0.115.0 Control of other apps ([#153](https://github.com/CortyaHQ/cortya/issues/153)): the agent can use other programs on your computer one app at a time, asking before it touches each one.
+  - 0.116.0 Attach anything, the rest ([#133](https://github.com/CortyaHQ/cortya/issues/133)): an Attach button with a file picker, thumbnails in the review step, and pictures for a Conduct.
+  - 0.117.0 Libraries: categories across the top and search on every library, in the window and on this site ([#142](https://github.com/CortyaHQ/cortya/issues/142)), and a larger prompt library with more categories (entertainment, games, video, music and media included).
+  - 0.118.0 Personas, distinct roles ([#117](https://github.com/CortyaHQ/cortya/issues/117)) ([#134](https://github.com/CortyaHQ/cortya/issues/134)): every role gets its own trait profile and built-in work style.
+  - 0.119.0 Personas, the rest: several named copies of one role at a table, more business and creative roles, ready-made teams, a style picker in the window, and the full persona guide.
+  - 0.120.0 Settings, the rest ([#125](https://github.com/CortyaHQ/cortya/issues/125)): a live preview for themes and fonts and a folder picker.
+  - 0.121.0 The first fixes from a full product review of the guided and terminal experiences ([#137](https://github.com/CortyaHQ/cortya/issues/137)), including switching between them.
+  - 0.122.0 Key vault ([#73](https://github.com/CortyaHQ/cortya/issues/73)): unlock with your system sign-in, encrypted backup and restore.
+  - 0.123.0 Integration library and project setup guide ([#141](https://github.com/CortyaHQ/cortya/issues/141)) ([#138](https://github.com/CortyaHQ/cortya/issues/138)): what each outside service is, how to get a key, and a check of what a project needs.
+  - 0.124.0 Connect to the Cortya console ([#139](https://github.com/CortyaHQ/cortya/issues/139)): sign in, use connections your company provides, and share usage numbers you choose to share.
   - Later: command blocks (fold, re-run, jump), Workflows and a Changes view, memory audit and large folders, tmux panes as real splits ([#26](https://github.com/CortyaHQ/cortya/issues/26)).
   - **Console** (planned; invite-only beta first; admins see numbers and records, never questions or answers)
   - console 0.1.0 Foundation: secure hosting, sign in with Google, accounts.
@@ -65,6 +65,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Already built (newest first)
 - Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
 - cortya chat drops text pasted after the first line, so pasted text can never answer a send-it question (0.109.1, [#153](https://github.com/CortyaHQ/cortya/issues/153)).
+- Scripts and sessions (0.112.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): `cortya exec` for scripts and CI (no questions, one JSON line per step, the exit code says how it ended), `cortya sessions`, and `cortya build --continue`.
 - The team Build flow (0.111.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): `cortya build --team`, the team plans together (a Deliberate), one Builder builds the plan, and the same team reviews the diff and the test result; a failing test beats any approval.
 - Terminal agent, first release (0.110.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): `cortya build`, one AI builds inside your folder with tools (read, search, edit, run), a safety policy written in code, autonomous mode on by default inside the folder, a copy of every changed file for `cortya undo`, and a log of every action.
 - Cortya in your terminal (0.109.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): `cortya chat`, an interactive session in PowerShell, Terminal or any shell, with the Ensemble drawn live in colour; the installer offers the PATH option ticked.
