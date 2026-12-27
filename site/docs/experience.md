@@ -135,3 +135,7 @@ A side panel that stays open beside the conversation, and a redesigned home with
 ## The Integration Library (0.121.0)
 
 `cortya integration list` shows outside services by category; `cortya integration search payments` finds one; `cortya integration show stripe` prints what it is, the cost, where the maker's own page for getting a key is, and the steps. The same entries are on cortya.com/integrations/. Nothing connects by itself: the entries only explain.
+
+## Choosers for files and folders (0.122.0)
+
+On the guided home the last chip says "Attach a file": it opens the system's file window and the choice is attached like a dropped file. In Settings, the Projects folder and Memory folder rows open the system folder window from Change. Cancel changes nothing; where no chooser exists, Cortya says so.
