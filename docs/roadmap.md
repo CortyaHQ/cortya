@@ -10,8 +10,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Next
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first). Two lanes: the Cortya app, and the Cortya console, a web service for accounts, company key management and reports. Every change is labeled App, Console or Both.
   - **App**
-  - 0.113.0 Tool servers (MCP) ([#153](https://github.com/CortyaHQ/cortya/issues/153)): connect the agent to tool servers you choose, each one asked about before it is used.
-  - 0.114.0 Browser control ([#153](https://github.com/CortyaHQ/cortya/issues/153)): the agent drives a browser for you, with no plugin or extension to install (Chrome by default, your choice of browser), in its own separate profile, asking before anything that signs in, pays or posts.
+  - 0.114.0 Tool servers (MCP) ([#153](https://github.com/CortyaHQ/cortya/issues/153)): connect the agent to tool servers you choose, each one asked about before it is used.
   - 0.115.0 Control of other apps ([#153](https://github.com/CortyaHQ/cortya/issues/153)): the agent can use other programs on your computer one app at a time, asking before it touches each one.
   - 0.116.0 Attach anything, the rest ([#133](https://github.com/CortyaHQ/cortya/issues/133)): an Attach button with a file picker, thumbnails in the review step, and pictures for a Conduct.
   - 0.117.0 Libraries: categories across the top and search on every library, in the window and on this site ([#142](https://github.com/CortyaHQ/cortya/issues/142)), and a larger prompt library with more categories (entertainment, games, video, music and media included).
@@ -65,6 +64,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Already built (newest first)
 - Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
 - cortya chat drops text pasted after the first line, so pasted text can never answer a send-it question (0.109.1, [#153](https://github.com/CortyaHQ/cortya/issues/153)).
+- Browser control for the terminal agent (0.113.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): Chrome, Edge, Chromium or Brave with a profile of its own and nothing to install in your browser; pages read as text; first visits ask, passwords and codes are never typed, paying, posting and signing in ask.
 - Scripts and sessions (0.112.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): `cortya exec` for scripts and CI (no questions, one JSON line per step, the exit code says how it ended), `cortya sessions`, and `cortya build --continue`.
 - The team Build flow (0.111.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): `cortya build --team`, the team plans together (a Deliberate), one Builder builds the plan, and the same team reviews the diff and the test result; a failing test beats any approval.
 - Terminal agent, first release (0.110.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): `cortya build`, one AI builds inside your folder with tools (read, search, edit, run), a safety policy written in code, autonomous mode on by default inside the folder, a copy of every changed file for `cortya undo`, and a log of every action.
