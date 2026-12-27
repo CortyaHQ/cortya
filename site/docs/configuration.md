@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.130.0)
+# Configure Cortya (version 0.131.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -48,6 +48,7 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `projects.folder`: Where projects live: one folder each, with its own memory notes, items and sessions. Empty means Cortya/Projects in your home folder. Must be an absolute path. Values: text; default (empty).
 - `projects.current`: The project in use: its memory is used with Ensemble questions and runs are journaled there, and sessions you open from the project picker start in its folder. Set by cortya project open or the palette; empty means none. Values: text; default (empty).
 - `shell.integration`: Let the automatically chosen PowerShell tell Cortya its folder (needed to restore folders); your prompt and profile are left alone. Values: one of: auto, off; default auto.
+- `terminal.start`: What a new terminal session opens: Cortya chat (the default), the AI inside the terminal where you type a question and the Ensemble answers live (the same as running cortya chat), or your computer's own shell (PowerShell or cmd on Windows, your login shell on macOS and Linux). Choose shell to get the plain command line, as before. Ignored when Shell command is set, or when Keep sessions running is on (those sessions are shells). Applies to sessions opened after the change. Values: one of: chat, shell; default chat.
 - `sidebar.visible`: The list of sessions and agents at the left. Values: true or false; default true.
 - `sidebar.width`: Width in character cells. Values: whole number, 12 to 60; default 28.
 - `sidebar.scope`: This window's sessions, other terminals' agents, or both. Values: one of: window, machine, both; default window.

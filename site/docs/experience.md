@@ -171,3 +171,7 @@ In the role picker (the review step, then R), press S on a row that has a role. 
 ## Pictures and PDFs in a Conduct (0.130.0)
 
 A Conduct takes attached pictures and PDFs as well as text files. Each participant sees them on its first turn and the Chair for the conclusion, where that AI can read them; the review step lists who can, and the cost shown includes them.
+
+## Opening straight into the AI (0.131.0)
+
+A new terminal opens Cortya chat by default. If you want your computer's own shell, set **New terminals start in** (Settings > General) to `shell`. `cortya build TASK` still lets one AI work in a folder. A Shell command setting always takes priority.

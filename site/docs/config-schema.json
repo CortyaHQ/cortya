@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.130.0",
+  "cortya_version": "0.131.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -1031,6 +1031,19 @@
       "description": "Let the automatically chosen PowerShell tell Cortya its folder (needed to restore folders); your prompt and profile are left alone",
       "key": "shell.integration",
       "label": "Shell integration",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "General",
+      "choices": [
+        "chat",
+        "shell"
+      ],
+      "default": "chat",
+      "description": "What a new terminal session opens: Cortya chat (the default), the AI inside the terminal where you type a question and the Ensemble answers live (the same as running cortya chat), or your computer's own shell (PowerShell or cmd on Windows, your login shell on macOS and Linux). Choose shell to get the plain command line, as before. Ignored when Shell command is set, or when Keep sessions running is on (those sessions are shells). Applies to sessions opened after the change",
+      "key": "terminal.start",
+      "label": "New terminals start in",
       "restart_required": false,
       "type": "choice"
     },
