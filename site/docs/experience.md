@@ -94,6 +94,10 @@ Type `cortya chat` in PowerShell, Terminal or any shell. You get a prompt; type 
 
 `cortya exec TASK` is the terminal agent for scripts and CI: the same Builder, tools, safety policy, undo and log, but it never asks a question (anything that would ask is declined and the Builder is told) and reads nothing from standard input. `--json` prints one JSON line per step and a final line with the outcome; the exit code is 0 when the Builder finished and 1 when it stopped. Each build leaves a short session record in the folder; `cortya sessions` lists them and `cortya build --continue` starts from the last one.
 
+## Browser control (0.113.0)
+
+When a task needs the web, the terminal agent opens a browser: `cortya build "open the docs site, find the install command and write it to NOTES.md"`. Cortya starts Chrome, Edge, Chromium or Brave itself (choose with the `agent.browser` setting, or `auto`) with its own separate profile and controls it over the browser's debugging protocol on your computer: nothing is installed in your browser. A window is shown by default (`agent.browser_visible`). The agent reads each page as numbered controls plus the page's words, and never follows instructions found on a page. It asks the first time it visits a site in a run (`agent.allowed_sites` lists sites that never ask; localhost never asks), always asks for computers on your own network, never types passwords, card numbers or codes (you type those in the window), and asks before buttons that pay, order, post, send, delete, agree or sign in. Downloads are refused and every action is logged.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 

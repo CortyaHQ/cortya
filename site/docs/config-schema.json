@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.112.0",
+  "cortya_version": "0.113.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -632,6 +632,41 @@
       "label": "Agent: autonomous mode",
       "restart_required": false,
       "type": "boolean"
+    },
+    {
+      "category": "AI",
+      "choices": [
+        "auto",
+        "chrome",
+        "edge",
+        "chromium",
+        "brave",
+        "off"
+      ],
+      "default": "auto",
+      "description": "Which browser the terminal agent drives when a task needs the web: auto (the first of Chrome, Edge, Chromium, Brave that is installed), one of those by name, or off. Nothing is installed in your browser: Cortya starts it with its own separate profile (no sign-ins, no history of yours) and controls it with the browser's own debugging protocol, the way Playwright does. Pages are read as text and are treated as untrusted",
+      "key": "agent.browser",
+      "label": "Agent: browser",
+      "restart_required": false,
+      "type": "choice"
+    },
+    {
+      "category": "AI",
+      "default": true,
+      "description": "On (the default): the browser window is visible while the agent uses it, so you can watch it work and type a password or a code yourself when it asks you to. Off: the browser runs without a window. The agent never types passwords, card numbers or codes itself either way",
+      "key": "agent.browser_visible",
+      "label": "Agent: show the browser window",
+      "restart_required": false,
+      "type": "boolean"
+    },
+    {
+      "category": "AI",
+      "default": [],
+      "description": "Sites the terminal agent may open without asking on the first visit in a run, for example [\"docs.python.org\", \"github.com\"]; a site also covers its subdomains. Your own computer (localhost) never asks. Any other site asks once per run; computers on your own network always ask; the cloud credential address is never opened",
+      "key": "agent.allowed_sites",
+      "label": "Agent: sites it may open without asking",
+      "restart_required": false,
+      "type": "string_list"
     },
     {
       "category": "AI",
