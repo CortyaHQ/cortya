@@ -86,6 +86,10 @@ Type `cortya chat` in PowerShell, Terminal or any shell. You get a prompt; type 
 
 **Autonomous mode** is on by default: inside the folder the agent acts without asking. Turn it off (Settings, or `--ask` for one run) and it asks before every change and command. Either way a safety policy written in code decides what is allowed: some things are never done (broad deletes, secrets and credential files, cloud deletes, force-pushes, piping a download into a shell, system changes) and anything outside the folder, on the network, billable or published asks first. The policy reads commands as text, so it is one layer among several, not a guarantee. Every file it changes is copied first (`cortya undo`), and every action is logged in `.cortya/agent-log.jsonl`. Text from files and command output reaches the AI as data, never as instructions.
 
+## The team Build flow (0.111.0)
+
+`cortya build --team "create a small web app with a health route and a test"` puts the whole team on it. First the team plans: your AIs run a Deliberate (they answer, vote on the key claims, one argues the other side, a Chair writes the plan and lists what was taken for granted), with a default team of roles where installed. Then one Builder builds the plan inside the folder, with the same safety policy, undo and log as `cortya build`. Then the same team reviews the diff and the last test result and votes. A failing test beats any approval, and the team does not mark work accepted unless most reviewers approve. If they ask for changes, the Builder gets one more round, within the budget. The plan, the build and the review each have their own share of the budget.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 
