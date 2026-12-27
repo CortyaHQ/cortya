@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.114.1",
+  "cortya_version": "0.115.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -667,6 +667,15 @@
       "label": "Agent: sites it may open without asking",
       "restart_required": false,
       "type": "string_list"
+    },
+    {
+      "category": "AI",
+      "default": true,
+      "description": "On (the default): when a task needs it, the terminal agent can open and use other programs on this computer (Windows in this release; macOS and Linux are planned), through the same accessibility interface a screen reader uses: it reads each window as a numbered list of buttons and fields and works from names, never from pictures of your screen. It asks about each program once per run. It never drives terminals, password managers, system tools or Cortya itself, never types into password fields, and asks before buttons that pay, send, delete or sign in. Off: it never touches other programs",
+      "key": "agent.apps",
+      "label": "Agent: use other programs",
+      "restart_required": false,
+      "type": "boolean"
     },
     {
       "category": "AI",

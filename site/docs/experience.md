@@ -102,6 +102,10 @@ When a task needs the web, the terminal agent opens a browser: `cortya build "op
 
 `cortya prompt list` shows 48 starting prompts in 13 categories: everyday life, everyday work, learning, business, games, video, music and media, creative writing, websites, apps, tools, data, review and docs. `cortya prompt list CATEGORY` narrows it, `cortya prompt show ID` shows one whole, and `cortya prompt run ID` asks its questions and builds the brief. On the website the Prompt Dictionary page has the categories across the top with counts, and a search box.
 
+## Other programs (0.115.0)
+
+On Windows the terminal agent can use other programs when a task needs it (`agent.apps`, on by default). It lists the open windows, launches an installed program by its Start menu name, reads a window as numbered controls (what a screen reader sees), clicks and types. It asks the first time it uses each program in a run, never drives terminals, password managers, system tools or Cortya, never types into password fields, and asks before anything that pays, sends, deletes or signs in. macOS and Linux are planned.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 
