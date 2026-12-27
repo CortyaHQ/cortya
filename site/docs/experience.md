@@ -151,3 +151,7 @@ On a finished Ensemble report, Share offers four ways to save it: **Image** (the
 ## Nothing shortened silently (0.125.0)
 
 When an AI stops writing because it reached its length limit, the answer ends with a note saying so, and the note is kept in saved reports and shared files. A long selection sent to an AI is marked as shortened with how many characters were kept. Raise `ensemble.max_tokens` in Settings to allow longer answers.
+
+## Seeing a change before you leave Settings (0.126.0)
+
+On Settings > Appearance, a preview card at the top shows a small terminal in your current theme, with the font, its size and the window opacity written on it. It updates as you change Theme, Theme mode, Font family, Font size or Window opacity. Searching settings hides the card.

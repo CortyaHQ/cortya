@@ -189,13 +189,27 @@ nav.site a,footer.site{font-size:12.5px;letter-spacing:.06em}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.primary:hover{background:var(--accent-hi);color:var(--on-accent);filter:none;box-shadow:0 12px 36px -10px rgba(var(--accent-rgb),.7)}
 .file,.card,.steps>li,.rel,.banner,.tablist,.soon-card,details.ver{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-header.site{gap:18px}header.site nav.site{margin-left:auto}
+header.site{gap:18px}header.site nav.site{margin-left:auto;align-items:center;flex-wrap:nowrap}
+/* "Developers" menu and the Download button. The header is lifted so the open menu is not drawn under the page. */
+header.site{position:relative;z-index:5}
+nav.site .more{position:relative}
+nav.site .more summary{list-style:none;cursor:pointer;color:var(--muted);padding:7px 13px;border-radius:999px;border:1px solid transparent;font:400 12.5px var(--mono);letter-spacing:.06em;white-space:nowrap}
+nav.site .more summary::-webkit-details-marker{display:none}
+nav.site .more summary::after{content:"";display:inline-block;width:5px;height:5px;margin-left:8px;vertical-align:2px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+nav.site .more summary:hover,nav.site .more[open] summary{color:var(--text);background:rgba(var(--ink-rgb),.06)}
+nav.site .more summary.here{color:var(--text);border-color:var(--line2);background:rgba(var(--accent-rgb),.10)}
+nav.site .more div{position:absolute;right:0;top:calc(100% + 8px);min-width:170px;display:flex;flex-direction:column;padding:6px;border:1px solid var(--line2);border-radius:14px;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+nav.site .more div a{border-radius:9px}
+nav.site a.nav-dl{color:var(--on-accent);background:var(--accent);border-color:var(--accent);margin-left:6px}
+nav.site a.nav-dl:hover{color:var(--on-accent);background:var(--accent-hi)}
+@media (max-width:1000px){header.site .modeset{margin-left:auto}header.site nav.site{order:3;width:100%;margin-left:0;flex-wrap:wrap}}
+@media (max-width:560px){nav.site .more div{right:auto;left:0}}
 footer.site{align-items:center}
 .footer__controls{display:inline-flex;gap:10px;align-items:center}
 .field-mode,.scheme-mode{font:400 11px/1 var(--mono);letter-spacing:.08em;text-transform:lowercase;color:var(--ink-2);background:none;border:0;cursor:pointer;padding:2px 0}
 .field-mode:hover,.scheme-mode:hover{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){html.js .bd,html.js .tick,html.js .tick::after{animation:none}}
-@media (max-width:560px){header.site .modeset{order:0;margin-left:auto}header.site nav.site{order:3;width:100%;margin-left:0}}
+@media (max-width:560px){header.site .modeset{order:0;margin-left:auto}header.site nav.site{order:3;width:100%;margin-left:0}nav.site a,nav.site .more summary{padding:7px 9px}}
 
 .vt{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:.86rem}.vt .lab{color:var(--muted)}.vt a{color:var(--accent)}
 /* the drawn picture of the guided home on the homepage (decorative; the text around it says the same) */
@@ -221,7 +235,7 @@ footer.site{align-items:center}
 <div class="wrap frame">
   <header class="site">
     <a class="brand" href="/"><span class="tick" aria-hidden="true"></span>cortya</a>
-    <nav class="site" aria-label="Main"><a href="/download/">Download</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="/docs/">Docs</a><a href="/prompts/">Prompts</a><a href="/integrations/" aria-current="page">Integrations</a><a href="/feedback/">Feedback</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a></nav>
+    <nav class="site" aria-label="Main"><a href="/docs/">Docs</a><a href="/prompts/">Prompts</a><a href="/integrations/" aria-current="page">Integrations</a><a href="/security/">Security</a><a href="/feedback/">Feedback</a><details class="more"><summary>Developers</summary><div><a href="/changelog/">Changelog</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="/docs/scripting/">Scripting</a><a href="https://github.com/CortyaHQ/cortya" target="_blank" rel="noopener noreferrer">GitHub</a></div></details><a class="nav-dl" href="/download/">Download</a></nav>
             <div class="modeset" role="group" aria-label="Color theme">
               <button type="button" class="modeset__b" data-mode="light" aria-pressed="false" aria-label="Light theme">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.6" y="5.6" width="4.8" height="4.8" transform="rotate(45 8 8)"/><g stroke-linecap="round"><line x1="8" y1="0.5" x2="8" y2="2.5"/><line x1="8" y1="13.5" x2="8" y2="15.5"/><line x1="0.5" y1="8" x2="2.5" y2="8"/><line x1="13.5" y1="8" x2="15.5" y2="8"/></g></svg>
@@ -302,7 +316,7 @@ footer.site{align-items:center}
   </main>
   <footer class="site">
     <span>&copy; Cortya &middot; Early alpha</span>
-    <nav aria-label="Footer"><a href="/download/">Download</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="/docs/">Docs</a><a href="/prompts/">Prompts</a><a href="/integrations/">Integrations</a><a href="/feedback/">Feedback</a><a href="https://github.com/CortyaHQ/cortya/security/policy" target="_blank" rel="noopener noreferrer">Report a vulnerability</a></nav>
+    <nav aria-label="Footer"><a href="/download/">Download</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="/docs/">Docs</a><a href="/prompts/">Prompts</a><a href="/integrations/">Integrations</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="/feedback/">Feedback</a><a href="https://github.com/CortyaHQ/cortya/security/policy" target="_blank" rel="noopener noreferrer">Report a vulnerability</a></nav>
     <span class="footer__controls"><button class="field-mode" id="field-mode" type="button" aria-label="Shuffle background field"></button><span aria-hidden="true">&middot;</span><button class="scheme-mode" id="scheme-mode" type="button" aria-label="Cycle color scheme"></button></span>
   </footer>
 </div>
@@ -333,6 +347,11 @@ footer.site{align-items:center}
   if (os === 'mac' || os === 'lin') { var r = d.getElementById('t-' + os); if (r) r.checked = true; }
   var heroes = d.querySelectorAll('[data-hero]');
   for (var i = 0; i < heroes.length; i++) { if (heroes[i].getAttribute('data-hero') === (os === 'mac' || os === 'lin' ? os : 'win')) { heroes[i].className += ' you'; } }
-})();</script>
+})();
+
+// The header "Developers" menu closes on Escape or a click elsewhere (it opens and closes without this script too).
+(function(){var m=document.querySelector('nav.site details.more');if(!m)return;
+document.addEventListener('click',function(e){if(!m.contains(e.target))m.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});})();</script>
 </body>
 </html>
