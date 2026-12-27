@@ -159,3 +159,7 @@ On Settings > Appearance, a preview card at the top shows a small terminal in yo
 ## Seeing your managed spend (0.127.0)
 
 Once you have run `cortya console login`, Settings > Account shows a spend bar for each organization, the day it was last checked, a "Heads up" at 80% of the limit and a note when the limit is reached. The page uses what was last saved on this computer and sends nothing; run `cortya console status` (or choose Refresh spend from the console) to update it.
+
+## Setting up a project (0.128.0)
+
+`cortya kit list` names four kinds of project. `cortya kit show game` (or `web`, `data`, `marketing`) lists the programs, services and first steps; `cortya kit check game` looks at this computer and says what is ready and what is missing, with the maker's own page for each missing program. Nothing is installed or run by these commands.
