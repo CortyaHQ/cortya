@@ -64,6 +64,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Already built (newest first)
 - Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
 - cortya chat drops text pasted after the first line, so pasted text can never answer a send-it question (0.109.1, [#153](https://github.com/CortyaHQ/cortya/issues/153)).
+- Your managed plan shown where you decide on a run (0.133.0, [#165](https://github.com/CortyaHQ/cortya/issues/165)).
 - Depth as an easy mode (0.132.0, [#166](https://github.com/CortyaHQ/cortya/issues/166)): quick, standard and thorough pick the models across Anthropic, OpenAI, xAI and Gemini.
 - Terminals that open into Cortya chat (0.131.0): new terminals open in the AI by default, with a setting for your computer's own shell.
 - Pictures and PDFs in a Conduct (0.130.0, [#133](https://github.com/CortyaHQ/cortya/issues/133)): the last mode that refused them now takes them.
