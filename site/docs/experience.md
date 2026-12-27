@@ -155,3 +155,7 @@ When an AI stops writing because it reached its length limit, the answer ends wi
 ## Seeing a change before you leave Settings (0.126.0)
 
 On Settings > Appearance, a preview card at the top shows a small terminal in your current theme, with the font, its size and the window opacity written on it. It updates as you change Theme, Theme mode, Font family, Font size or Window opacity. Searching settings hides the card.
+
+## Seeing your managed spend (0.127.0)
+
+Once you have run `cortya console login`, Settings > Account shows a spend bar for each organization, the day it was last checked, a "Heads up" at 80% of the limit and a note when the limit is reached. The page uses what was last saved on this computer and sends nothing; run `cortya console status` (or choose Refresh spend from the console) to update it.
