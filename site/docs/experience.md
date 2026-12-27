@@ -175,3 +175,7 @@ A Conduct takes attached pictures and PDFs as well as text files. Each participa
 ## Opening straight into the AI (0.131.0)
 
 A new terminal opens Cortya chat by default. If you want your computer's own shell, set **New terminals start in** (Settings > General) to `shell`. `cortya build TASK` still lets one AI work in a folder. A Shell command setting always takes priority.
+
+## Depth as an easy mode (0.132.0)
+
+If you have not named the AIs yourself, Depth (Settings > Depth: quick, standard or thorough) also picks the model each AI uses: the fastest and cheapest, a balanced one, or the most capable, with the strongest as Chair. The review step shows the picks and the most it can cost. Voices you name yourself, and the setting "Depth picks the models" turned off, keep your own models.

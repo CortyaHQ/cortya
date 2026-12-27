@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.131.0",
+  "cortya_version": "0.132.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -734,9 +734,9 @@
         "thorough"
       ],
       "default": "standard",
-      "description": "How hard the AIs work in a Deliberate. quick: they answer, vote on the key claims once, and the Chair writes the verdict. standard adds one round in which they read each other's reasons and may change a vote. thorough adds up to two such rounds. More rounds cost more; it stops early when nobody changes a vote, and the budget limit above always applies",
+      "description": "How hard the AIs work, and when Cortya chooses the AIs for you, which models they use (see Depth picks the models). In a Deliberate: quick: they answer, vote on the key claims once, and the Chair writes the verdict. standard adds one round in which they read each other's reasons and may change a vote. thorough adds up to two such rounds. More rounds cost more; it stops early when nobody changes a vote, and the budget limit above always applies",
       "key": "ensemble.deliberate_depth",
-      "label": "Deliberate depth",
+      "label": "Depth",
       "restart_required": false,
       "type": "choice"
     },
@@ -1033,6 +1033,15 @@
       "label": "Shell integration",
       "restart_required": false,
       "type": "choice"
+    },
+    {
+      "category": "AI",
+      "default": true,
+      "description": "When Cortya chooses the AIs for you (you have not named any Voices), the Depth setting also chooses which model each one uses: quick takes the fastest and cheapest, standard a balanced one, thorough the most capable, with the strongest going to the Chair. The review step shows exactly which models were picked and the most it can cost. Turn it off to keep every connection on the model you gave it. Names you set yourself in ensemble.voices are never changed",
+      "key": "ensemble.auto_models",
+      "label": "Depth picks the models",
+      "restart_required": false,
+      "type": "boolean"
     },
     {
       "category": "General",
