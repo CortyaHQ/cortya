@@ -10,7 +10,6 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Next
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first). Two lanes: the Cortya app, and the Cortya console, a web service for accounts, company key management and reports. Every change is labeled App, Console or Both.
   - **App**
-  - 0.120.0 Tool servers (MCP) ([#153](https://github.com/CortyaHQ/cortya/issues/153)): connect the agent to tool servers you choose, each one asked about before it is used.
   - 0.121.0 Control of other programs on macOS and Linux ([#153](https://github.com/CortyaHQ/cortya/issues/153)): the same for macOS (accessibility interface) and Linux, asking per program.
   - 0.122.0 Attach anything, the rest (the terminal part shipped in 0.118.0) ([#133](https://github.com/CortyaHQ/cortya/issues/133)): an Attach button with a file picker, thumbnails in the review step, and pictures for a Conduct.
   - 0.123.0 Libraries, part 2 ([#142](https://github.com/CortyaHQ/cortya/issues/142)): category tabs and search inside the window's pickers, the same for roles and integrations, and one search across every library on the home page.
@@ -63,6 +62,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Already built (newest first)
 - Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
 - cortya chat drops text pasted after the first line, so pasted text can never answer a send-it question (0.109.1, [#153](https://github.com/CortyaHQ/cortya/issues/153)).
+- Tool servers (MCP) for the terminal agent (0.120.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): `cortya mcp add NAME -- COMMAND ARGS`; each server asks before it starts, tools that are not read-only ask too, servers get no API keys, and what they return is untrusted text.
 - Moving your AI connections to a new computer (0.119.0, [#73](https://github.com/CortyaHQ/cortya/issues/73)): `cortya ai export FILE` and `cortya ai import FILE` save and load connections and keys as one file locked with a passphrase (Argon2id and ChaCha20-Poly1305); the unlock prompt before a key is used is still to come.
 - Too-long questions are refused with a plain explanation, and the case against a verdict has more room (0.118.1, [#156](https://github.com/CortyaHQ/cortya/issues/156), [#155](https://github.com/CortyaHQ/cortya/issues/155)).
 - Files in the terminal chat and distinct ready-made roles (0.118.0, [#133](https://github.com/CortyaHQ/cortya/issues/133)): `/attach FILE` in `cortya chat`, and catalog version 3 where every role has its own starting traits.
