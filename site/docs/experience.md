@@ -110,6 +110,10 @@ On Windows the terminal agent can use other programs when a task needs it (`agen
 
 Share (S on a finished Ensemble report) can save a picture, a PDF of the picture, or a **written report**: one web page with the question, how it was run (each AI and its model, the mode, the cost), what each AI said on its own, every claim with how each AI voted and why, who changed their mind, the argument for the other side, the banter as a coloured thread, and the Chair's verdict. Choose what goes in with the switches (Q question, V verdict, T votes, D case against, B banter, A what each AI said, H how it was run, P the Made with Cortya line) or the preset 4. The file is a single `.html` with no scripts and no outside requests; open it in any browser or print it to PDF.
 
+## Connecting your first AI (0.117.0)
+
+`cortya setup` is the walk-through for a new person: it explains that Cortya uses your own AI accounts, lets you pick a provider, shows that provider's key page, adds the connection (the key is typed hidden and kept in the credential store), tests it with one tiny request, and shows your spending limits. Run it in a terminal; for scripts use `cortya ai add` with `--key-env`.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 
