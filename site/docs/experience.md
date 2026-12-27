@@ -139,3 +139,7 @@ A side panel that stays open beside the conversation, and a redesigned home with
 ## Choosers for files and folders (0.122.0)
 
 On the guided home the last chip says "Attach a file": it opens the system's file window and the choice is attached like a dropped file. In Settings, the Projects folder and Memory folder rows open the system folder window from Change. Cancel changes nothing; where no chooser exists, Cortya says so.
+
+## Connecting to the console (0.123.0)
+
+`cortya console login` shows a code and opens the console in your browser; after you approve it, your managed AI connection (with its spending limit) is set up and the key goes straight into the system credential store. `cortya console status` shows what is spent; `cortya console logout` disconnects this computer. Settings > Account shows the connection.

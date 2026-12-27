@@ -1,4 +1,4 @@
-# Configure Cortya (version 0.122.0)
+# Configure Cortya (version 0.123.0)
 
 Generated from the app itself (`cortya config --schema`). Page for people: https://cortya.com/docs/configuration/ . Machine-readable: https://cortya.com/docs/config-schema.json
 
@@ -142,6 +142,10 @@ Generated from the app itself (`cortya config --schema`). Page for people: https
 - `ensemble.personas`: The role each Voice takes in Quorum and Conduct, one entry per connection, written connection=role. Example: ["claude=cto", "openai=security-engineer"]. The role must be installed (cortya persona add ID). The Chair and the reviewers stay neutral unless you set a role for them below. A --persona flag overrides this for one run. Values: list of text; default (empty).
 - `ensemble.reviewer_persona`: A role id (from cortya persona list, installed with cortya persona add) that every reviewer in a Quorum looks through, for example security-engineer for a security-minded cross-review. Empty means neutral reviewers, which is the default and the fairer choice. Values: text; default (empty).
 - `ensemble.chair_persona`: A role id the Chair takes when it writes the report, for example product-manager. Empty means a neutral Chair, which is the default. Values: text; default (empty).
+
+### Account
+
+- `console.url`: Where managed plans and your organization's AI connections come from: the Cortya console. Must be an https address. cortya console login connects this computer; leave the default unless your organization runs its own.. Values: text; default https://console.cortya.com.
 
 ### Agents
 

@@ -1,5 +1,5 @@
 {
-  "cortya_version": "0.122.0",
+  "cortya_version": "0.123.0",
   "file_format": "TOML",
   "note": "Keys are dotted: \"font.size\" is the key `size` in the [font] table. Unknown or invalid values are ignored with a warning, never fatal.",
   "schema_version": 1,
@@ -800,6 +800,15 @@
       "description": "The project in use: its memory is used with Ensemble questions and runs are journaled there, and sessions you open from the project picker start in its folder. Set by cortya project open or the palette; empty means none",
       "key": "projects.current",
       "label": "Current project",
+      "restart_required": false,
+      "type": "string"
+    },
+    {
+      "category": "Account",
+      "default": "https://console.cortya.com",
+      "description": "Where managed plans and your organization's AI connections come from: the Cortya console. Must be an https address. cortya console login connects this computer; leave the default unless your organization runs its own.",
+      "key": "console.url",
+      "label": "Console address",
       "restart_required": false,
       "type": "string"
     },
