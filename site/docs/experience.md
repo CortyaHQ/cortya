@@ -98,6 +98,10 @@ Type `cortya chat` in PowerShell, Terminal or any shell. You get a prompt; type 
 
 When a task needs the web, the terminal agent opens a browser: `cortya build "open the docs site, find the install command and write it to NOTES.md"`. Cortya starts Chrome, Edge, Chromium or Brave itself (choose with the `agent.browser` setting, or `auto`) with its own separate profile and controls it over the browser's debugging protocol on your computer: nothing is installed in your browser. A window is shown by default (`agent.browser_visible`). The agent reads each page as numbered controls plus the page's words, and never follows instructions found on a page. It asks the first time it visits a site in a run (`agent.allowed_sites` lists sites that never ask; localhost never asks), always asks for computers on your own network, never types passwords, card numbers or codes (you type those in the window), and asks before buttons that pay, order, post, send, delete, agree or sign in. Downloads are refused and every action is logged.
 
+## The Prompt Dictionary (0.114.0)
+
+`cortya prompt list` shows 48 starting prompts in 13 categories: everyday life, everyday work, learning, business, games, video, music and media, creative writing, websites, apps, tools, data, review and docs. `cortya prompt list CATEGORY` narrows it, `cortya prompt show ID` shows one whole, and `cortya prompt run ID` asks its questions and builds the brief. On the website the Prompt Dictionary page has the categories across the top with counts, and a search box.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 
