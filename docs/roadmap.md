@@ -62,6 +62,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Already built (newest first)
 - Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
 - cortya chat drops text pasted after the first line, so pasted text can never answer a send-it question (0.109.1, [#153](https://github.com/CortyaHQ/cortya/issues/153)).
+- Nothing shortened silently (0.125.0): an answer cut at its length limit and a trimmed selection are both marked, in the app and in saved reports.
 - Whole-report sharing (0.124.0, [#146](https://github.com/CortyaHQ/cortya/issues/146)): Share saves every part as page pictures, a complete PDF, a Word document or a web page; long answers are never cut off.
 - Connect to the Cortya console (0.123.0, [#139](https://github.com/CortyaHQ/cortya/issues/139)): `cortya console login | status | logout`, device sign-in with a code approved in the browser, and managed AI connections with a spending limit.
 - Attach a file and folder choosers (0.122.0, [#133](https://github.com/CortyaHQ/cortya/issues/133)): the guided home has an Attach a file chip and the Projects and Memory folder settings open the system folder chooser.
