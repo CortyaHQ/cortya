@@ -10,17 +10,16 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Next
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first). Two lanes: the Cortya app, and the Cortya console, a web service for accounts, company key management and reports. Every change is labeled App, Console or Both.
   - **App**
-  - 0.115.0 Tool servers (MCP) ([#153](https://github.com/CortyaHQ/cortya/issues/153)): connect the agent to tool servers you choose, each one asked about before it is used.
-  - 0.116.0 Control of other programs on macOS and Linux ([#153](https://github.com/CortyaHQ/cortya/issues/153)): the same for macOS (accessibility interface) and Linux, asking per program.
-  - 0.117.0 Attach anything, the rest ([#133](https://github.com/CortyaHQ/cortya/issues/133)): an Attach button with a file picker, thumbnails in the review step, and pictures for a Conduct.
-  - 0.118.0 Libraries, part 2 ([#142](https://github.com/CortyaHQ/cortya/issues/142)): category tabs and search inside the window's pickers, the same for roles and integrations, and one search across every library on the home page.
-  - 0.119.0 Personas, distinct roles ([#117](https://github.com/CortyaHQ/cortya/issues/117)) ([#134](https://github.com/CortyaHQ/cortya/issues/134)): every role gets its own trait profile and built-in work style.
-  - 0.120.0 Personas, the rest: several named copies of one role at a table, more business and creative roles, ready-made teams, a style picker in the window, and the full persona guide.
-  - 0.121.0 Settings, the rest ([#125](https://github.com/CortyaHQ/cortya/issues/125)): a live preview for themes and fonts and a folder picker.
-  - 0.122.0 The first fixes from a full product review of the guided and terminal experiences ([#137](https://github.com/CortyaHQ/cortya/issues/137)), including switching between them.
-  - 0.123.0 Key vault ([#73](https://github.com/CortyaHQ/cortya/issues/73)): unlock with your system sign-in, encrypted backup and restore.
-  - 0.124.0 Integration library and project setup guide ([#141](https://github.com/CortyaHQ/cortya/issues/141)) ([#138](https://github.com/CortyaHQ/cortya/issues/138)): what each outside service is, how to get a key, and a check of what a project needs.
-  - 0.125.0 Connect to the Cortya console ([#139](https://github.com/CortyaHQ/cortya/issues/139)): sign in, use connections your company provides, and share usage numbers you choose to share.
+  - 0.120.0 Tool servers (MCP) ([#153](https://github.com/CortyaHQ/cortya/issues/153)): connect the agent to tool servers you choose, each one asked about before it is used.
+  - 0.121.0 Control of other programs on macOS and Linux ([#153](https://github.com/CortyaHQ/cortya/issues/153)): the same for macOS (accessibility interface) and Linux, asking per program.
+  - 0.122.0 Attach anything, the rest (the terminal part shipped in 0.118.0) ([#133](https://github.com/CortyaHQ/cortya/issues/133)): an Attach button with a file picker, thumbnails in the review step, and pictures for a Conduct.
+  - 0.123.0 Libraries, part 2 ([#142](https://github.com/CortyaHQ/cortya/issues/142)): category tabs and search inside the window's pickers, the same for roles and integrations, and one search across every library on the home page.
+  - 0.124.0 Personas, the rest: several named copies of one role at a table, more business and creative roles, ready-made teams, a style picker in the window, and the full persona guide.
+  - 0.125.0 Settings, the rest ([#125](https://github.com/CortyaHQ/cortya/issues/125)): a live preview for themes and fonts and a folder picker.
+  - 0.126.0 The first fixes from a full product review of the guided and terminal experiences ([#137](https://github.com/CortyaHQ/cortya/issues/137)), including switching between them.
+  - 0.127.0 Key vault ([#73](https://github.com/CortyaHQ/cortya/issues/73)): unlock with your system sign-in before a key is used (encrypted export and import shipped in 0.119.0).
+  - 0.128.0 Integration library and project setup guide ([#141](https://github.com/CortyaHQ/cortya/issues/141)) ([#138](https://github.com/CortyaHQ/cortya/issues/138)): what each outside service is, how to get a key, and a check of what a project needs.
+  - 0.129.0 Connect to the Cortya console ([#139](https://github.com/CortyaHQ/cortya/issues/139)): sign in, use connections your company provides, and share usage numbers you choose to share.
   - Later: command blocks (fold, re-run, jump), Workflows and a Changes view, memory audit and large folders, tmux panes as real splits ([#26](https://github.com/CortyaHQ/cortya/issues/26)).
   - **Console** (planned; invite-only beta first; admins see numbers and records, never questions or answers)
   - console 0.1.0 Foundation: secure hosting, sign in with Google, accounts.
@@ -64,6 +63,12 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Already built (newest first)
 - Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
 - cortya chat drops text pasted after the first line, so pasted text can never answer a send-it question (0.109.1, [#153](https://github.com/CortyaHQ/cortya/issues/153)).
+- Moving your AI connections to a new computer (0.119.0, [#73](https://github.com/CortyaHQ/cortya/issues/73)): `cortya ai export FILE` and `cortya ai import FILE` save and load connections and keys as one file locked with a passphrase (Argon2id and ChaCha20-Poly1305); the unlock prompt before a key is used is still to come.
+- Too-long questions are refused with a plain explanation, and the case against a verdict has more room (0.118.1, [#156](https://github.com/CortyaHQ/cortya/issues/156), [#155](https://github.com/CortyaHQ/cortya/issues/155)).
+- Files in the terminal chat and distinct ready-made roles (0.118.0, [#133](https://github.com/CortyaHQ/cortya/issues/133)): `/attach FILE` in `cortya chat`, and catalog version 3 where every role has its own starting traits.
+- Long Ensemble claims and vote reasons end cleanly at a sentence or word instead of mid-word (0.117.1, [#155](https://github.com/CortyaHQ/cortya/issues/155)).
+- A guided first run for the first AI (0.117.0, [#138](https://github.com/CortyaHQ/cortya/issues/138)): `cortya setup` picks a provider, shows its key page, adds and tests the connection and shows your spending limits.
+- A written report to share (0.116.0, [#154](https://github.com/CortyaHQ/cortya/issues/154)): Share saves the whole Ensemble report as one web page (the question, how it was run, each AI's answer, every vote with its reason, the case against, the banter and the verdict) as well as the picture.
 - Control of other programs for the terminal agent on Windows (0.115.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): through the accessibility interface, asking per program, never terminals or password managers, never typing passwords.
 - One colour per AI for the banter in every report view (0.114.1, [#144](https://github.com/CortyaHQ/cortya/issues/144)).
 - A bigger Prompt Dictionary (0.114.0, [#142](https://github.com/CortyaHQ/cortya/issues/142)): 48 starting prompts in 13 categories, including video, music and media, games, learning, business and creative writing, with the categories across the top and a search box on this site.
