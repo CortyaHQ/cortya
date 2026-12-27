@@ -1,42 +1,42 @@
 {
-  "version": "0.111.0",
+  "version": "0.112.0",
   "notes_url": "https://cortya.com/changelog/",
   "download_url": "https://cortya.com/download/",
   "installer": {
-    "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.111.0/cortya-0.111.0-windows-x64-setup.exe",
-    "sha256": "3d4be510079f44a686c79f0dd2ad7010b7d78ca8e12205cc3ce28397d405ed45",
-    "size": 5568148
+    "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.112.0/cortya-0.112.0-windows-x64-setup.exe",
+    "sha256": "e541cc84d30d69b28e99ff40ae9c5310d6fbb6e9ae8579c4b68cb4e24552766b",
+    "size": 5570247
   },
   "platforms": {
     "windows": {
       "installer": {
-        "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.111.0/cortya-0.111.0-windows-x64-setup.exe",
-        "sha256": "3d4be510079f44a686c79f0dd2ad7010b7d78ca8e12205cc3ce28397d405ed45",
-        "size": 5568148
+        "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.112.0/cortya-0.112.0-windows-x64-setup.exe",
+        "sha256": "e541cc84d30d69b28e99ff40ae9c5310d6fbb6e9ae8579c4b68cb4e24552766b",
+        "size": 5570247
       }
     },
     "macos": {
       "zip": {
-        "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.111.0/cortya-0.111.0-macos-aarch64.zip",
-        "sha256": "2a540639d9d1e4df90326a2ed65081596e4f6adfdceb4061c71ac2f191f035fe",
-        "size": 6605915
+        "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.112.0/cortya-0.112.0-macos-aarch64.zip",
+        "sha256": "8df2fc14325f967f9947bcb6bbe0e0fea0d6ab5c1fc424c517ee11f0a070cab3",
+        "size": 6622135
       }
     },
     "linux": {
       "deb": {
-        "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.111.0/cortya-0.111.0-linux-x86_64.deb",
-        "sha256": "01360f24168952aaa445e5944fe99180e8a41aa28133c98ec41a3882ffa1f627",
-        "size": 9545114
+        "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.112.0/cortya-0.112.0-linux-x86_64.deb",
+        "sha256": "0f9e14d43242dc141b9eb0b2aad2854c0d041f127fe67f7c0e04e4d78aa58697",
+        "size": 9568092
       },
       "rpm": {
-        "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.111.0/cortya-0.111.0-linux-x86_64.rpm",
-        "sha256": "cb8dd86e16dfa719d29b42cf16f96d0ae94c175ff20fc223274649db740e8c40",
-        "size": 9552093
+        "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.112.0/cortya-0.112.0-linux-x86_64.rpm",
+        "sha256": "33f6dd02956cbb073360d3681b8f26fe067461f48cfc54627704397d16fb6d99",
+        "size": 9576740
       },
       "targz": {
-        "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.111.0/cortya-0.111.0-linux-x86_64.tar.gz",
-        "sha256": "2d2585d460ca164f11b2ea3585f86a1d9d67103562662b28eef6eb596005ea97",
-        "size": 12813372
+        "url": "https://github.com/CortyaHQ/cortya/releases/download/v0.112.0/cortya-0.112.0-linux-x86_64.tar.gz",
+        "sha256": "2ee3ef430fe5a9e54564706ec6f8ae10101470abfcb9c61a26ce43c8b17a8058",
+        "size": 12836961
       }
     }
   }

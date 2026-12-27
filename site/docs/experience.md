@@ -90,6 +90,10 @@ Type `cortya chat` in PowerShell, Terminal or any shell. You get a prompt; type 
 
 `cortya build --team "create a small web app with a health route and a test"` puts the whole team on it. First the team plans: your AIs run a Deliberate (they answer, vote on the key claims, one argues the other side, a Chair writes the plan and lists what was taken for granted), with a default team of roles where installed. Then one Builder builds the plan inside the folder, with the same safety policy, undo and log as `cortya build`. Then the same team reviews the diff and the last test result and votes. A failing test beats any approval, and the team does not mark work accepted unless most reviewers approve. If they ask for changes, the Builder gets one more round, within the budget. The plan, the build and the review each have their own share of the budget.
 
+## Scripts and sessions (0.112.0)
+
+`cortya exec TASK` is the terminal agent for scripts and CI: the same Builder, tools, safety policy, undo and log, but it never asks a question (anything that would ask is declined and the Builder is told) and reads nothing from standard input. `--json` prints one JSON line per step and a final line with the outcome; the exit code is 0 when the Builder finished and 1 when it stopped. Each build leaves a short session record in the folder; `cortya sessions` lists them and `cortya build --continue` starts from the last one.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 
