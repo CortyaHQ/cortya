@@ -64,6 +64,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Already built (newest first)
 - Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
 - cortya chat drops text pasted after the first line, so pasted text can never answer a send-it question (0.109.1, [#153](https://github.com/CortyaHQ/cortya/issues/153)).
+- One colour per AI for the banter in every report view (0.114.1, [#144](https://github.com/CortyaHQ/cortya/issues/144)).
 - A bigger Prompt Dictionary (0.114.0, [#142](https://github.com/CortyaHQ/cortya/issues/142)): 48 starting prompts in 13 categories, including video, music and media, games, learning, business and creative writing, with the categories across the top and a search box on this site.
 - Browser control for the terminal agent (0.113.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): Chrome, Edge, Chromium or Brave with a profile of its own and nothing to install in your browser; pages read as text; first visits ask, passwords and codes are never typed, paying, posting and signing in ask.
 - Scripts and sessions (0.112.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): `cortya exec` for scripts and CI (no questions, one JSON line per step, the exit code says how it ended), `cortya sessions`, and `cortya build --continue`.
