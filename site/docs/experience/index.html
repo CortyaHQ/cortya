@@ -304,6 +304,8 @@ footer.site{align-items:center}
 <p><code>cortya console login</code> shows a code and opens the console in your browser; after you approve it, your managed AI connection (with its spending limit) is set up and the key goes straight into the system credential store. <code>cortya console status</code> shows what is spent; <code>cortya console logout</code> disconnects this computer. Settings &gt; Account shows the connection.</p>
 <h2 id="sharing-a-whole-report-0-124-0">Sharing a whole report (0.124.0)</h2>
 <p>On a finished Ensemble report, Share offers four ways to save it: <strong>Image</strong> (the summary card for a post, or every part as numbered page pictures in a folder), <strong>PDF</strong> (every part, several A4 pages with page numbers), <strong>Document</strong> (a Word file you can edit and send) and <strong>Web page</strong>. The ticks on the left decide what goes in; nothing is shortened, so a long answer continues to its last word. Nothing is uploaded: the files are saved in your Downloads folder.</p>
+<h2 id="nothing-shortened-silently-0-125-0">Nothing shortened silently (0.125.0)</h2>
+<p>When an AI stops writing because it reached its length limit, the answer ends with a note saying so, and the note is kept in saved reports and shared files. A long selection sent to an AI is marked as shortened with how many characters were kept. Raise <code>ensemble.max_tokens</code> in Settings to allow longer answers.</p>
 </section>
   </main>
   <footer class="site">

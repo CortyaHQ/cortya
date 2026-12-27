@@ -147,3 +147,7 @@ On the guided home the last chip says "Attach a file": it opens the system's fil
 ## Sharing a whole report (0.124.0)
 
 On a finished Ensemble report, Share offers four ways to save it: **Image** (the summary card for a post, or every part as numbered page pictures in a folder), **PDF** (every part, several A4 pages with page numbers), **Document** (a Word file you can edit and send) and **Web page**. The ticks on the left decide what goes in; nothing is shortened, so a long answer continues to its last word. Nothing is uploaded: the files are saved in your Downloads folder.
+
+## Nothing shortened silently (0.125.0)
+
+When an AI stops writing because it reached its length limit, the answer ends with a note saying so, and the note is kept in saved reports and shared files. A long selection sent to an AI is marked as shortened with how many characters were kept. Raise `ensemble.max_tokens` in Settings to allow longer answers.
