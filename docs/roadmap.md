@@ -11,7 +11,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 - **Planned builds, in order** (versions are a plan, not a promise, and each ships on its own with a public issue first). Two lanes: the Cortya app, and the Cortya console, a web service for accounts, company key management and reports. Every change is labeled App, Console or Both.
   - **App**
   - 0.115.0 Tool servers (MCP) ([#153](https://github.com/CortyaHQ/cortya/issues/153)): connect the agent to tool servers you choose, each one asked about before it is used.
-  - 0.116.0 Control of other apps ([#153](https://github.com/CortyaHQ/cortya/issues/153)): the agent can use other programs on your computer one app at a time, asking before it touches each one.
+  - 0.116.0 Control of other programs on macOS and Linux ([#153](https://github.com/CortyaHQ/cortya/issues/153)): the same for macOS (accessibility interface) and Linux, asking per program.
   - 0.117.0 Attach anything, the rest ([#133](https://github.com/CortyaHQ/cortya/issues/133)): an Attach button with a file picker, thumbnails in the review step, and pictures for a Conduct.
   - 0.118.0 Libraries, part 2 ([#142](https://github.com/CortyaHQ/cortya/issues/142)): category tabs and search inside the window's pickers, the same for roles and integrations, and one search across every library on the home page.
   - 0.119.0 Personas, distinct roles ([#117](https://github.com/CortyaHQ/cortya/issues/117)) ([#134](https://github.com/CortyaHQ/cortya/issues/134)): every role gets its own trait profile and built-in work style.
@@ -64,6 +64,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#alr
 ## Already built (newest first)
 - Projects stay in the guided window (0.100.1, [#136](https://github.com/CortyaHQ/cortya/issues/136)): choosing a project lands on Home instead of a terminal; and an unfinished banter line is no longer shown ([#140](https://github.com/CortyaHQ/cortya/issues/140)).
 - cortya chat drops text pasted after the first line, so pasted text can never answer a send-it question (0.109.1, [#153](https://github.com/CortyaHQ/cortya/issues/153)).
+- Control of other programs for the terminal agent on Windows (0.115.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): through the accessibility interface, asking per program, never terminals or password managers, never typing passwords.
 - One colour per AI for the banter in every report view (0.114.1, [#144](https://github.com/CortyaHQ/cortya/issues/144)).
 - A bigger Prompt Dictionary (0.114.0, [#142](https://github.com/CortyaHQ/cortya/issues/142)): 48 starting prompts in 13 categories, including video, music and media, games, learning, business and creative writing, with the categories across the top and a search box on this site.
 - Browser control for the terminal agent (0.113.0, [#153](https://github.com/CortyaHQ/cortya/issues/153)): Chrome, Edge, Chromium or Brave with a profile of its own and nothing to install in your browser; pages read as text; first visits ask, passwords and codes are never typed, paying, posting and signing in ask.
