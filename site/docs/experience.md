@@ -114,6 +114,10 @@ Share (S on a finished Ensemble report) can save a picture, a PDF of the picture
 
 `cortya setup` is the walk-through for a new person: it explains that Cortya uses your own AI accounts, lets you pick a provider, shows that provider's key page, adds the connection (the key is typed hidden and kept in the credential store), tests it with one tiny request, and shows your spending limits. Run it in a terminal; for scripts use `cortya ai add` with `--key-env`.
 
+## Files in the terminal chat (0.118.0)
+
+In `cortya chat`, `/attach FILE` sends a picture, PDF, text or code file with your next question. `/files` lists them, `/detach` clears them, and `cortya chat --attach FILE` begins with one. The same checks apply as everywhere: secrets are scanned, program files are refused, the cost limit counts pictures and pages, and you see which AIs receive each file before anything is sent.
+
 ## Settings
 `ui.experience`, `items.mode`, `projects.folder`, `projects.current`. The full list with defaults is in the configuration guide.
 
