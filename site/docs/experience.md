@@ -167,3 +167,7 @@ Once you have run `cortya console login`, Settings > Account shows a spend bar f
 ## Work styles from the window (0.129.0)
 
 In the role picker (the review step, then R), press S on a row that has a role. Pick an example style (balanced, pacesetter, connector, anchor or analyst) or "Undo my changes". It nudges the role's traits for you only; the role file is unchanged. Choosing a style replaces earlier trait changes you made to that role.
+
+## Pictures and PDFs in a Conduct (0.130.0)
+
+A Conduct takes attached pictures and PDFs as well as text files. Each participant sees them on its first turn and the Chair for the conclusion, where that AI can read them; the review step lists who can, and the cost shown includes them.
