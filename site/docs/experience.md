@@ -108,7 +108,7 @@ On Windows the terminal agent can use other programs when a task needs it (`agen
 
 ## Sharing as a written report (0.116.0)
 
-Share (S on a finished Ensemble report) can save a picture, a PDF of the picture, or a **written report**: one web page with the question, how it was run (each AI and its model, the mode, the cost), what each AI said on its own, every claim with how each AI voted and why, who changed their mind, the argument for the other side, the banter as a coloured thread, and the Chair's verdict. Choose what goes in with the switches (Q question, V verdict, T votes, D case against, B banter, A what each AI said, H how it was run, P the Made with Cortya line) or the preset 4. The file is a single `.html` with no scripts and no outside requests; open it in any browser or print it to PDF.
+Share (S on a finished Ensemble report) can save a picture, a PDF, a Word document or a **written report**: one web page with the question, how it was run (each AI and its model, the mode, the cost), what each AI said on its own, every claim with how each AI voted and why, who changed their mind, the argument for the other side, the banter as a coloured thread, and the Chair's verdict. Choose what goes in with the switches (Q question, V verdict, T votes, D case against, B banter, A what each AI said, H how it was run, P the Made with Cortya line) or the preset 4. The file is a single `.html` with no scripts and no outside requests; open it in any browser or print it to PDF.
 
 ## Connecting your first AI (0.117.0)
 
@@ -143,3 +143,7 @@ On the guided home the last chip says "Attach a file": it opens the system's fil
 ## Connecting to the console (0.123.0)
 
 `cortya console login` shows a code and opens the console in your browser; after you approve it, your managed AI connection (with its spending limit) is set up and the key goes straight into the system credential store. `cortya console status` shows what is spent; `cortya console logout` disconnects this computer. Settings > Account shows the connection.
+
+## Sharing a whole report (0.124.0)
+
+On a finished Ensemble report, Share offers four ways to save it: **Image** (the summary card for a post, or every part as numbered page pictures in a folder), **PDF** (every part, several A4 pages with page numbers), **Document** (a Word file you can edit and send) and **Web page**. The ticks on the left decide what goes in; nothing is shortened, so a long answer continues to its last word. Nothing is uploaded: the files are saved in your Downloads folder.
