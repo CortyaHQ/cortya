@@ -163,3 +163,7 @@ Once you have run `cortya console login`, Settings > Account shows a spend bar f
 ## Setting up a project (0.128.0)
 
 `cortya kit list` names four kinds of project. `cortya kit show game` (or `web`, `data`, `marketing`) lists the programs, services and first steps; `cortya kit check game` looks at this computer and says what is ready and what is missing, with the maker's own page for each missing program. Nothing is installed or run by these commands.
+
+## Work styles from the window (0.129.0)
+
+In the role picker (the review step, then R), press S on a row that has a role. Pick an example style (balanced, pacesetter, connector, anchor or analyst) or "Undo my changes". It nudges the role's traits for you only; the role file is unchanged. Choosing a style replaces earlier trait changes you made to that role.
