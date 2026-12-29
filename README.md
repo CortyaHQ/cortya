@@ -1,6 +1,6 @@
 # Cortya
 
-Bring a team of AI experts into the tool you already use. The Cortya API lets Claude Code, or another MCP client, put a question to several AI models and get their answers side by side, or one verdict after they have voted on each other's claims.
+Bring a team of AI models into the tool you already use. The Cortya API lets Claude Code, or another MCP client, put a question to several AI models and get their answers side by side, or one verdict after they have voted on each other's claims.
 
 **The API is in private testing and works only for approved accounts.** It will open to everyone when it is ready. Today each seat is a general AI model; teams with expert roles are coming and not available yet.
 
@@ -174,7 +174,7 @@ A terminal with an Ensemble of AI models built in. **It is no longer the main fo
 
 - Settings: in the Keys tab, Enter on a binding records the key combination you press (it needs Ctrl, Alt or Win and must not already be used; Backspace restores the default). Font family is a picker over your installed fonts and font changes apply at once.
 
-Not built: Windows code signing, a signed apt and dnf repository (the .deb and .rpm are updated by installing the newer package), Intel Mac and Arm Linux builds. The app gets security and serious-bug fixes only; see the [roadmap](docs/roadmap.md).
+Not built: Windows code signing, a signed apt and dnf repository (the .deb and .rpm are updated by installing the newer package). The app gets security and serious-bug fixes only; see the [roadmap](docs/roadmap.md).
 
 ## Install and verify the app
 
