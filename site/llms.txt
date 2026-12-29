@@ -4,6 +4,7 @@
 
 - All guides: https://cortya.com/docs/
 - Configure Cortya (settings, config file, keys, commands): https://cortya.com/docs/configuration.md
+- Cortya API (MCP; private testing, approved accounts only): https://cortya.com/docs/api/
 - Scripting Cortya (cortya-ctl and its pipe protocol): https://cortya.com/docs/scripting.md
 - tmux in Cortya (attach a session as a tab): https://cortya.com/docs/tmux.md
 - Memory (a folder of plain notes Ensemble reads and journals to): https://cortya.com/docs/memory.md
