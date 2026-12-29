@@ -1,12 +1,14 @@
 # Cortya
 
-> Cortya lets an AI assistant put a question to several AI models through an API (MCP) and get their answers side by side, or a verdict after a vote. The API is in private testing, approved accounts only; it will open to everyone when it is ready. This file is an index for AI assistants.
+> Cortya lets an AI assistant or a program put a question to several AI models through an API (MCP or REST) and get their answers side by side, or a verdict after a vote. The API is in private testing, approved accounts only; it will open to everyone when it is ready. This file is an index for AI assistants.
 
 ## API
 
 - Cortya API reference as plain text, with how to use it from an assistant: https://cortya.com/docs/api.md
 - The same as a web page: https://cortya.com/docs/api/
-- Teams that are coming (not available yet): https://cortya.com/teams/
+- REST endpoints, with curl examples: https://cortya.com/docs/api.md (section "REST")
+- OpenAPI description of the REST API: https://cortya.com/docs/api/openapi.json
+- Teams available through the API now: product and exec (see the reference). Other teams that are planned: https://cortya.com/teams/
 - Security, data handling and reporting: https://cortya.com/security/
 
 ## Desktop app

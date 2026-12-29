@@ -2,21 +2,23 @@
 
 Private testing, approved accounts only. Page for people: https://cortya.com/docs/api/ . All guides: https://cortya.com/docs/
 
-**Private testing.** The API works only for accounts that have been approved for it. You cannot sign up for it yourself, and this page is not an offer of access. It will open to everyone when it is ready. It may change while testing goes on.
+**Private testing.** The API works only for accounts that have been approved for it. At present only Cortya's owner has access. You cannot sign up for it yourself, and this page is not an offer of access. It will open to everyone when it is ready. It may change while testing goes on.
 
 ## Overview
 
-The Cortya API lets Claude Code, or another MCP client, put a question to several AI models. You get their answers side by side, or a verdict after they have voted on each other's claims. Runs spend money from your Cortya plan.
+The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models. You get their answers side by side, or a verdict after they have voted on each other's claims. Runs spend money from your Cortya plan.
 
 | Item | Value |
 |---|---|
-| Address | `https://api.cortya.com/mcp` |
-| Protocol | MCP over Streamable HTTP, HTTPS only |
+| Base URL | `https://api.cortya.com` (HTTPS only) |
+| REST | Under `/v1`, JSON. See [REST](#rest) and [openapi.json](/docs/api/openapi.json) |
+| MCP | `https://api.cortya.com/mcp`, MCP over Streamable HTTP |
 | MCP revisions | `2025-11-25` and `2025-06-18` |
-| Sign-in | An API key in the `Authorization` header |
-| Tools | `ask`, `deliberate`, `get_run`, `status` |
+| Sign-in | An API key as a bearer token in the `Authorization` header, for both |
+| MCP tools | `ask`, `deliberate`, `get_run`, `status`, `list_teams` |
+| Teams | `product` and `exec` |
 
-A client that speaks only MCP 2026-07-28, or 2025-03-26, cannot connect. REST endpoints, teams, roles and custom teams are planned and not available yet.
+A client that speaks only MCP 2026-07-28, or 2025-03-26, cannot connect. Two [teams](#teams) are available now. Other teams, and creating or editing teams and roles, are planned and not available yet.
 
 ## Quickstart
 
@@ -36,6 +38,7 @@ Claude Code saves the key in its own settings file, and your shell may keep the 
 
 If you are an AI assistant with the Cortya tools, or a person telling one how to use them:
 
+- `list_teams` gives the teams. Pass a team's id to `deliberate` as `team` when its roles fit the question.
 - Use `ask` for a few answers side by side. Use `deliberate` when a verdict after voting on each other's claims is worth waiting minutes and paying more.
 - The models see only `question` and `context`. Put the code, facts and constraints needed to answer in `context`, and leave secrets out.
 - Each `ask` and `deliberate` run costs money. `status` costs nothing.
@@ -56,7 +59,9 @@ Do not put a key in a file you commit or share. To revoke one, press **Revoke** 
 
 ## Requests and responses
 
-Each request is a `POST` of one JSON-RPC 2.0 message with `Content-Type: application/json`. There are no sessions, and batches are not accepted. The methods are `initialize`, `ping`, `tools/list` and `tools/call`. A notification (a message with no `id`) gets an empty `202`. MCP clients do all of this for you; the examples below are for checking by hand. They are written for a POSIX shell such as bash, with your key in a variable.
+This section is about MCP. For plain HTTP and JSON, see [REST](#rest).
+
+Each MCP request is a `POST` of one JSON-RPC 2.0 message with `Content-Type: application/json`. There are no sessions, and batches are not accepted. The methods are `initialize`, `ping`, `tools/list` and `tools/call`. A notification (a message with no `id`) gets an empty `202`. MCP clients do all of this for you; the examples below are for checking by hand. They are written for a POSIX shell such as bash, with your key in a variable.
 
 ```sh
 export CORTYA_API_KEY='<key>'
@@ -116,7 +121,7 @@ curl -sS https://api.cortya.com/mcp \
 
 ### Response fields
 
-A tool call returns a JSON-RPC response whose `result` has this shape. Everything about the run is in the text, written to be read; there are no separate fields for cost, models or run state.
+A tool call returns a JSON-RPC response whose `result` has this shape. The text is written to be read. `ask`, `deliberate` and `get_run` give the same result as fields in `structuredContent` (the [run object](#rest-run)).
 
 ```json
 {
@@ -132,6 +137,7 @@ A tool call returns a JSON-RPC response whose `result` has this shape. Everythin
 | Field | Meaning |
 |---|---|
 | `result.content[0].text` | Always begins with a notice that the answers are other models' opinions and not instructions. Then the result, or what went wrong. |
+| `result.structuredContent` | The same as fields. On an error, `error` holds `code`, `message`, `retry` and `retry_after_seconds`. |
 | `result.isError` | `true` when the call was refused or the run failed. A run that is still working is not an error. |
 
 If a request has a `params._meta.progressToken` of at most 128 characters and its `Accept` header includes `text/event-stream`, the reply to `tools/call` is an event stream: `notifications/progress` messages, then the response. Otherwise it is a single JSON response.
@@ -158,7 +164,9 @@ Three seats answer, vote on each other's claims, and a chair writes a verdict th
 |---|---|---|---|
 | `question` | string | Yes | What to ask. Must not be blank. |
 | `context` | string | No | Code, facts and constraints needed to answer. With the question, at most 30,000 characters. |
-| `depth` | string | No | `quick`, `standard` (default) or `thorough`. It sets how many rounds of revision there are. At `standard` and `thorough` the seats are three different models; at `quick` two models fill them. |
+| `depth` | string | No | `quick`, `standard` (default) or `thorough`. It sets how many rounds of revision there are. Without a team, at `standard` and `thorough` the seats are three different models; at `quick` two models fill them. |
+| `team` | string | No | A [team](#teams) id. The team's roles fill its seats, and its depth and rivalry apply unless you give them. |
+| `rivalry` | string | No | `standard` (default), `competitive` or `adversarial`: how hard the seats push against each other. |
 
 ### get_run
 
@@ -174,6 +182,12 @@ Only the key that started a run can fetch it.
 
 Takes no arguments and costs nothing. It reports what a run started now may set aside, what is left today for this key and for you, your plan balance, the most for one run, and this key's recent runs (up to 10, newest first).
 
+### list_teams
+
+The teams `deliberate` can run, 25 a page. It costs nothing. It takes `query` (matched against id, name and purpose) and `cursor`, both optional.
+
+Claude Code also shows slash commands the service offers, such as `/mcp__cortya__product_team`, `/mcp__cortya__exec_team` and `/mcp__cortya__chorus`. Type your question after the command.
+
 ### What a finished run says
 
 - The run id and what the run cost. If the cost cannot be read it says unknown, which does not mean free.
@@ -182,22 +196,318 @@ Takes no arguments and costs nothing. It reports what a run started now may set 
 
 ### Long runs
 
-A call waits up to 50 seconds, then returns a `run_id` for `get_run`. **The run goes on, and is charged, even if you stop waiting or cancel in your client.** The only way to stop it is to revoke its key. Do not ask again to get a result: that starts, and charges, a second run.
+A call waits up to 50 seconds, then returns a `run_id` for `get_run`. **The run goes on, and is charged, even if you stop waiting or cancel in your client.** An MCP client cannot cancel a run except by revoking its key; over REST there is a [cancel call](#rest-cancel). Do not ask again to get a result: that starts, and charges, a second run.
 
 Results are kept in memory for one hour. A restart or a new deployment of the service stops runs under way and forgets results. A lost run is charged for what it had already sent.
+
+## REST
+
+The same key, limits and money as MCP, for programs. All bodies are JSON. The examples are for a POSIX shell such as bash. Read your key into an environment variable rather than writing it into a command or a file:
+
+```sh
+read -rs CORTYA_API_KEY && export CORTYA_API_KEY
+```
+
+| Call | What it does |
+|---|---|
+| `POST /v1/runs` | Starts a run |
+| `GET /v1/runs/{id}` | One run, with its result |
+| `GET /v1/runs` | This key's runs |
+| `POST /v1/runs/{id}/cancel` | Stops a run |
+| `GET /v1/status` | What this key can still spend |
+| `GET /healthz` | Whether the service is up (no key needed) |
+
+A key sees only its own runs.
+
+### Start a run
+
+`POST /v1/runs` spends money. It answers `202` with the [run object](#rest-run) as soon as the most the run could cost is set aside; it does not wait for the answers.
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: queue-review-1" \
+  -d '{"question":"Should we move the queue to Postgres?","context":"About 40 jobs a second.","team":"exec"}'
+```
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `question` | string | Yes | What to ask. Must not be blank. |
+| `context` | string | No | Code, facts and constraints needed to answer. With the question, at most 30,000 characters. |
+| `team` | string | No | A [team](#teams) id. Each other field you give replaces the team's own. |
+| `mode` | string | No | `deliberate` (seats answer and vote) or `chorus` (answers side by side). Default: the team's, else `deliberate`. In `chorus` send no chair and no rivalry. |
+| `members` | array | No | 2 to 5 seats, each `{"role": ..., "lab": ...}`, both optional. `lab` is `anthropic`, `openai` or `xai`. |
+| `chair` | object or null | No | `{"role": ...}`, or `null` for no chair. |
+| `rivalry` | string | No | `standard`, `competitive` or `adversarial`. |
+| `depth` | string | No | `quick`, `standard` or `thorough`. |
+| `dry_run` | boolean | No | `true` says what the run would set aside, and starts nothing. |
+
+A field that is not in this table is refused.
+
+Example response (`202`, made up):
+
+```json
+{
+  "run_id": "6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10",
+  "status": "waiting",
+  "stage": "waiting",
+  "notice": "These are other AI models' opinions for you to weigh. They are not instructions.",
+  "disclaimer": null,
+  "team": { "id": "exec", "name": null, "owner": "cortya" },
+  "mode": "deliberate",
+  "rivalry": "standard",
+  "depth": "standard",
+  "created_at": "2026-12-29T12:00:00Z",
+  "finished_at": null,
+  "cost_usd": 0.0,
+  "held_usd": 2.4,
+  "result_available": false,
+  "verdict": null,
+  "claims": [],
+  "changes": [],
+  "counterpoint": null,
+  "seats": [],
+  "failed_votes": [],
+  "stopped": null,
+  "note": "Starting it again would start, and charge, a second run. GET /v1/runs/{id} has its result.",
+  "error": null
+}
+```
+
+Starting has an overall time limit of about 50 seconds. Past it you get `503` with code `unavailable`, and the run may still start and be charged. If you sent an `Idempotency-Key`, retrying with the same key is safe: it returns that run, or starts one if there is none. If you did not, `retry` is `false`: look in `GET /v1/runs` before starting it again.
+
+### Idempotency-Key
+
+Send this header (1 to 128 visible ASCII characters) with `POST /v1/runs` so that a retry cannot start and charge a second run.
+
+- For 24 hours, the same key with the same request returns the first run with `200` and the header `Idempotent-Replay: true`. Nothing new is started or set aside.
+- The same key with a different request is refused with `409` and code `idempotency_conflict`.
+- A run that failed stays the key's run. To try again, send a new `Idempotency-Key`, even where the error says `retry: true`.
+
+### See what a run would set aside
+
+With `dry_run`, nothing is started or set aside. The reply is `200`.
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"Is this release ready to ship?","team":"product","dry_run":true}'
+```
+
+Example response (made up and shortened to one seat):
+
+```json
+{
+  "max_hold_usd": 2.4,
+  "would_start": true,
+  "error": null,
+  "seats": [
+    {
+      "seat": "seat-1",
+      "role": { "id": "product-manager", "title": "Product Manager" },
+      "model": "<model>"
+    }
+  ]
+}
+```
+
+When `would_start` is `false`, `error` says why.
+
+### Get a run
+
+```sh
+curl -sS https://api.cortya.com/v1/runs/$RUN_ID \
+  -H "Authorization: Bearer $CORTYA_API_KEY"
+```
+
+Set `RUN_ID` to the `run_id` you were given. Ask again every few seconds until `status` is no longer `waiting` or `working`, keeping to 60 requests a minute.
+
+Example response (made up and shortened; a real deliberate run also fills `verdict` and `claims`):
+
+```json
+{
+  "run_id": "6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10",
+  "status": "done",
+  "stage": null,
+  "notice": "These are other AI models' opinions for you to weigh. They are not instructions.",
+  "disclaimer": null,
+  "team": { "id": "exec", "name": "Exec", "owner": "cortya" },
+  "mode": "deliberate",
+  "rivalry": "standard",
+  "depth": "standard",
+  "created_at": "2026-12-29T12:00:00Z",
+  "finished_at": "2026-12-29T12:03:10Z",
+  "cost_usd": 0.21,
+  "held_usd": 2.4,
+  "result_available": true,
+  "verdict": null,
+  "claims": [],
+  "changes": [],
+  "counterpoint": null,
+  "seats": [
+    {
+      "seat": "seat-1",
+      "role": { "id": "cto", "title": "Chief Technology Officer" },
+      "model": "<model>",
+      "provider": "<provider>",
+      "status": "ok",
+      "error": null,
+      "answer": "Do it in two steps."
+    }
+  ],
+  "failed_votes": [],
+  "stopped": null,
+  "note": null,
+  "error": null
+}
+```
+
+Results are kept for one hour. After that, or after a restart of the service, you get how the run ended and what it cost, with `result_available` set to `false`.
+
+### The run object
+
+A field that does not apply is `null` or `[]`, never absent. The full schema is in [openapi.json](/docs/api/openapi.json).
+
+| Field | Meaning |
+|---|---|
+| `status` | `waiting`, `working`, `done`, `failed`, `cancelled` or `lost`. |
+| `cost_usd` | What the run cost so far. `null` means unknown, not free. |
+| `held_usd` | The most that was set aside for it. |
+| `verdict`, `claims`, `changes`, `counterpoint` | What a deliberate run concluded, and how the seats voted. |
+| `seats`, `failed_votes` | Each seat's answer, and what failed. |
+| `note` | Something to know before acting on the reply. |
+| `error` | Why a run failed or was lost, as an [error](#rest-errors) object. |
+
+A run whose ending was not recorded says so in `error` and `note`, has status `lost` and is not marked retryable: it may have finished. It is charged for what it had sent.
+
+### List runs
+
+Newest first, without their content: `verdict`, `claims`, `changes`, `counterpoint`, `seats` and `failed_votes` are empty. `limit` is 1 to 100 (default 20). Pass `next_cursor` back as `cursor` for the next page.
+
+```sh
+curl -sS "https://api.cortya.com/v1/runs?limit=5" \
+  -H "Authorization: Bearer $CORTYA_API_KEY"
+```
+
+Example response (made up, no runs on this key):
+
+```json
+{ "runs": [], "next_cursor": null }
+```
+
+### Cancel a run
+
+Stops the run: nothing more is sent. Calls a model is already answering are read to the end and charged. A finished run is left as it is. The reply is the [run object](#rest-run) as it is now, and it may still be stopping. If `note` says the cancel did not take effect, the run was not stopped.
+
+```sh
+curl -sS -X POST https://api.cortya.com/v1/runs/$RUN_ID/cancel \
+  -H "Authorization: Bearer $CORTYA_API_KEY"
+```
+
+Example response (made up, showing only some of the fields):
+
+```json
+{ "run_id": "6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10", "status": "cancelled", "cost_usd": 0.04, "error": null }
+```
+
+### Status
+
+Costs nothing and answers 6 times a minute.
+
+```sh
+curl -sS https://api.cortya.com/v1/status \
+  -H "Authorization: Bearer $CORTYA_API_KEY"
+```
+
+Example response (made up):
+
+```json
+{
+  "service_on": true,
+  "account_set_up": true,
+  "may_hold_usd": 5.0,
+  "key_left_today_usd": 9.79,
+  "key_day_limit_usd": 10.0,
+  "person_left_today_usd": 14.79,
+  "person_day_limit_usd": 15.0,
+  "plan_balance_usd": 15.29,
+  "run_max_usd": 5.0,
+  "service_limit_is_tightest": false,
+  "runs": [{ "run_id": "6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10", "stage": "finished" }]
+}
+```
+
+`may_hold_usd` is the most a run started now may set aside.
+
+### Health check
+
+```sh
+curl -sS https://api.cortya.com/healthz
+```
+
+Example response:
+
+```
+ok
+```
+
+### REST errors
+
+Every error under `/v1` has one shape. `retry` says whether the same request may work later, and `retry_after_seconds` is `null` when that is not known. When it is known, a `Retry-After` header says the same.
+
+Example response (made up):
+
+```json
+{
+  "error": {
+    "code": "key_daily_limit",
+    "message": "Not started, and nothing was charged: this run could cost up to $2.40 and would pass this key's daily limit of $1.00.",
+    "retry": true,
+    "retry_after_seconds": 43200
+  }
+}
+```
+
+| Status | Codes |
+|---|---|
+| `400` | `invalid_request` |
+| `401` | `invalid_key` |
+| `402` | `balance_too_low`, `no_plan` |
+| `403` | `foreign_origin`, `plan_suspended`, `not_set_up` |
+| `404` | `not_found`, `unknown_team`, `unknown_role` |
+| `405` | `method_not_allowed` |
+| `409` | `idempotency_conflict` |
+| `413` | `body_too_large` |
+| `415` | `not_json` |
+| `422` | `text_too_long`, `secret_found`, `run_too_large` |
+| `429` | `too_many_requests`, `busy`, `key_daily_limit`, `person_daily_limit`, `service_daily_limit` |
+| `503` | `service_off`, `unavailable`, `shutting_down`, `model_unavailable`, `key_retiring` |
+
+## Teams
+
+A team gives each seat a role and has a chair that writes the verdict. Two teams are available now, both `deliberate` at `standard` depth and rivalry. A team run has more seats than the default, so use `dry_run` to see what it would set aside.
+
+| Id | For | Seats (role ids) | Chair |
+|---|---|---|---|
+| `product` | Deciding what to build, how far to take it, and whether it is ready to ship. | `senior-software-engineer`, `product-manager`, `ux-designer`, `qa-engineer` | `cto` |
+| `exec` | Weighing a business decision by its purpose, systems, daily work, technology and money. | `cio`, `coo`, `cto`, `cfo` | `ceo` |
+
+A role is a way for a model to look at a question, not a person, and its answers can be wrong.
 
 ## Limits and costs
 
 | Limit | Amount |
 |---|---|
 | Question and context together | 30,000 characters |
-| Request body | 512 KiB |
+| Request body | 512 KiB, sent within 15 seconds |
 | Answer from one model call | At most 2,048 output tokens (some models may use more for reasoning) |
 | One run | $5 |
 | One person, one day, app and API together | $15: past this no new run starts |
 | One key, one day | The limit you gave it, $0.10 to $15 |
 | The whole service, one day | $20 |
-| Requests | 60 a minute and 6 calls under way, per person, all keys together |
+| Requests | 60 a minute and 6 calls under way, per person, all keys and MCP and REST together |
 | `status` | 6 times a minute |
 | Failed sign-ins | 20 a minute from one address, then everyone at that address waits |
 | Deliberations | One works at a time for the whole service and five more wait, at most 30 minutes |
@@ -206,6 +516,8 @@ Results are kept in memory for one hour. A restart or a new deployment of the se
 Days end at 00:00 UTC. Your plan balance also applies. When a run starts it sets aside the most it could cost and gives back what it does not use, so money held by a run that is still working counts as spent. A `thorough` deliberation, or a long question in a script other than Latin, can need more than $5 and is then refused before anything is sent.
 
 ## Errors
+
+The tables here are for MCP. REST has [its own](#rest-errors).
 
 ### HTTP
 
@@ -243,11 +555,11 @@ These come back as a normal response with `isError` set to `true`, and the text 
 
 ## Models
 
-The models come from Anthropic, OpenAI and xAI, and the service chooses which; you cannot pick them. Each result says which model answered and through which provider. When a model refuses, another may stand in, even one that already has a seat. Answers can be wrong, and agreement between models is not proof.
+The models come from Anthropic, OpenAI and xAI, and the service chooses which; over REST you can choose each seat's `lab`, not the model. Each result says which model answered and through which provider. When a model refuses, another may stand in, even one that already has a seat. Answers can be wrong, and agreement between models is not proof.
 
 ## Data handling
 
-Only the `question` and `context` you pass are sent to the models. Your client decides what goes in them, so look at what it sends if the material is sensitive.
+Of what you send, only the `question` and `context` go to the models, along with the instructions for the roles you pick. Your client decides what goes in them, so look at what it sends if the material is sensitive.
 
 They pass through Cortya's server to models running on Microsoft Azure. For Claude models, Anthropic processes the content under its own terms, and some of that processing is outside Azure. Either may happen outside your country.
 
@@ -255,6 +567,7 @@ They pass through Cortya's server to models running on Microsoft Azure. For Clau
 
 - for each model call, when it was made, which model, how many tokens, what it cost, and which run and key, kept for 13 months;
 - for each key, its name, daily limit, the date it was made or revoked, when it was last used, a hash of it, and its first six characters after `ctya_`;
+- for a run started with an `Idempotency-Key`, keyed hashes of that key and of the request, which cannot be tested against guesses without the service's own key;
 - an audit entry when a key is made or revoked.
 
 The answers also land in your own client's conversation, which your client keeps and uses as it does any other tool result.
@@ -265,4 +578,5 @@ Do not send secrets. Text that looks as if it holds one is refused before anythi
 
 | Date | Change |
 |---|---|
+| 2026-12-29 | REST under `/v1` with [openapi.json](/docs/api/openapi.json), the `product` and `exec` teams, and `list_teams`. |
 | 2026-12-29 | Private testing opened: MCP at `https://api.cortya.com/mcp` with `ask`, `deliberate`, `get_run`, `status`, and API keys in the console. |

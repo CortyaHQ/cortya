@@ -1,13 +1,14 @@
 # Cortya
 
-Bring a team of AI models into the tool you already use. The Cortya API lets Claude Code, or another MCP client, put a question to several AI models and get their answers side by side, or one verdict after they have voted on each other's claims.
+Bring a team of AI models into the tool you already use. The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models and get their answers side by side, or one verdict after they have voted on each other's claims.
 
-**The API is in private testing and works only for approved accounts.** It will open to everyone when it is ready. Today each seat is a general AI model; teams with expert roles are coming and not available yet.
+**The API is in private testing and works only for approved accounts; at present only the owner has access.** It will open to everyone when it is ready. Two teams with expert roles, `product` and `exec`, are available; other teams, and creating your own, are coming.
 
 This repository is the public home of Cortya: releases, documentation, the roadmap and feedback. Development happens in a private repository.
 
 - Website: https://cortya.com
 - API reference: https://cortya.com/docs/api/
+- OpenAPI description: https://cortya.com/docs/api/openapi.json
 - Teams that are coming: https://cortya.com/teams/
 - Desktop app: https://cortya.com/app/
 - Roadmap: [docs/roadmap.md](docs/roadmap.md)
@@ -24,10 +25,12 @@ claude mcp add --transport http cortya https://api.cortya.com/mcp --header "Auth
 ```
 
 - `ask`: 2 to 5 answers to the same question, side by side.
-- `deliberate`: three seats answer and vote on each other's claims, then a chair writes a verdict that keeps the disagreement.
+- `deliberate`: three seats answer and vote on each other's claims, then a chair writes a verdict that keeps the disagreement. With `team`, a team's roles fill the seats; `list_teams` lists the teams.
 - `get_run` fetches a run that is still working; `status` shows what you can still spend.
 
-Each `ask` and `deliberate` run spends money from your Cortya plan. Cortya does not store or log your questions or the answers; [data handling](https://cortya.com/docs/api/#data) says what is kept and where the content goes.
+Programs can use REST at `https://api.cortya.com/v1` with the same key: start, read, list and cancel runs, and check status. See the [API reference](https://cortya.com/docs/api/#rest).
+
+Each `ask`, `deliberate` and REST run spends money from your Cortya plan. Cortya does not store or log your questions or the answers; [data handling](https://cortya.com/docs/api/#data) says what is kept and where the content goes.
 
 ## The desktop app
 
