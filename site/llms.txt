@@ -8,7 +8,7 @@
 - The same as a web page: https://cortya.com/docs/api/
 - REST endpoints, with curl examples: https://cortya.com/docs/api.md (section "REST")
 - OpenAPI description of the REST API: https://cortya.com/docs/api/openapi.json
-- Teams available through the API now: product and exec (see the reference). The other 12 are coming: https://cortya.com/teams/
+- Built-in teams available now: product and exec. You can also save your own teams and roles over REST (section "Your own teams and roles" of the reference). The other 12 built-in teams are coming: https://cortya.com/teams/
 - Security, data handling and reporting: https://cortya.com/security/
 
 ## Desktop app

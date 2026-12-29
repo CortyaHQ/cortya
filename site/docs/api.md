@@ -16,9 +16,9 @@ The Cortya API lets Claude Code, another MCP client, or your own program put a q
 | MCP revisions | `2025-11-25` and `2025-06-18` |
 | Sign-in | An API key as a bearer token in the `Authorization` header, for both |
 | MCP tools | `ask`, `deliberate`, `get_run`, `status`, `list_teams` |
-| Teams | `product` and `exec` |
+| Teams | Built in: `product` and `exec`. You can also save your own over REST |
 
-A client that speaks only MCP 2026-07-28, or 2025-03-26, cannot connect. Two [teams](#teams) are available now, in private testing. The other 12 planned teams, and creating or editing teams and roles, are planned and not available yet.
+A client that speaks only MCP 2026-07-28, or 2025-03-26, cannot connect. Two built-in [teams](#teams) are available now, in private testing; the other 12 planned teams are coming. You can also save [your own teams and roles](#own) over REST.
 
 ## Quickstart
 
@@ -53,7 +53,9 @@ Every request carries one header: `Authorization: Bearer <key>`. A key starts wi
 
 1. Sign in at the console and open `/account/keys`. If you signed in more than 15 minutes ago, you are asked to sign in again.
 2. Give the key a name and a daily spending limit from $0.10 to $15.
-3. Copy the key. It is shown once. Only a hash of it and its first six characters after `ctya_` are kept, so if you lose it, revoke it and make another.
+3. Copy the key. It is shown once. You may have 10 keys that are not revoked. Only a hash of it and its first six characters after `ctya_` are kept, so if you lose it, revoke it and make another.
+
+On the same page, **Edit** changes a key's name and daily limit (it needs a sign-in from the last 15 minutes); the new limit counts from the next run. A revoked key can be taken off the list with **Remove from list**: it is only hidden, and what it spent stays in your history.
 
 Do not put a key in a file you commit or share. To revoke one, press **Revoke** next to it on the same page. New requests with it are refused at once. Runs it started send nothing further; a model that is already answering is read to the end and charged. **Sign out everywhere** on your account page revokes all your keys.
 
@@ -215,6 +217,7 @@ read -rs CORTYA_API_KEY && export CORTYA_API_KEY
 | `GET /v1/runs` | This key's runs |
 | `POST /v1/runs/{id}/cancel` | Stops a run |
 | `GET /v1/status` | What this key can still spend |
+| `/v1/teams`, `/v1/roles` | [Your own teams and roles](#own) |
 | `GET /healthz` | Whether the service is up (no key needed) |
 
 A key sees only its own runs.
@@ -494,11 +497,12 @@ Example response (made up):
   "plan_balance_usd": 15.29,
   "run_max_usd": 5.0,
   "service_limit_is_tightest": false,
-  "runs": [{ "run_id": "6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10", "stage": "finished" }]
+  "runs": [{ "run_id": "6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10", "stage": "finished" }],
+  "notices": []
 }
 ```
 
-`may_hold_usd` is the most a run started now may set aside.
+`may_hold_usd` is the most a run started now may set aside. `notices` is a list of `{code, message}`: `low_balance` when your plan has less than $4.00 left, and `key_limit_near` when 20% or less of this key's day is left.
 
 ### Health check
 
@@ -537,7 +541,7 @@ Example response (made up):
 | `403` | `foreign_origin`, `plan_suspended`, `not_set_up` |
 | `404` | `not_found`, `unknown_team`, `unknown_role` |
 | `405` | `method_not_allowed` |
-| `409` | `idempotency_conflict` |
+| `409` | `idempotency_conflict`, `id_taken`, `already_exists`, `role_in_use`, `limit_reached` |
 | `413` | `body_too_large` |
 | `415` | `not_json` |
 | `422` | `text_too_long`, `secret_found`, `run_too_large` |
@@ -546,7 +550,7 @@ Example response (made up):
 
 ## Teams
 
-A team gives each seat a role and has a chair that writes the verdict. Two teams are available now, both `deliberate` at `standard` depth and rivalry. A team run has more seats than the default, so use `dry_run` to see what it would set aside.
+These are Cortya's built-in teams. A team gives each seat a role and has a chair that writes the verdict. Two teams are available now, both `deliberate` at `standard` depth and rivalry. A team run has more seats than the default, so use `dry_run` to see what it would set aside.
 
 | Id | For | Seats (role ids) | Chair |
 |---|---|---|---|
@@ -554,6 +558,249 @@ A team gives each seat a role and has a chair that writes the verdict. Two teams
 | `exec` | Weighing a business decision by its purpose, systems, daily work, technology and money. | `cio`, `coo`, `cto`, `cfo` | `ceo` |
 
 A role is a way for a model to look at a question, not a person, and its answers can be wrong.
+
+## Your own teams and roles
+
+You can save your own teams and roles over REST, next to Cortya's. They are used like the built-in ones: pass a team's id as `team`, or a role's id in `members` or `chair`. MCP's `list_teams` lists your teams first, and `deliberate` runs them. Saving, reading and deleting make no model calls.
+
+| Call | What it does |
+|---|---|
+| `GET /v1/teams`, `GET /v1/roles` | Lists yours first, then Cortya's |
+| `GET /v1/teams/{id}`, `GET /v1/roles/{id}` | One card. Yours also has what you sent |
+| `POST /v1/teams`, `POST /v1/roles` | Saves a new one: `201` |
+| `PUT /v1/teams/{id}`, `PUT /v1/roles/{id}` | Replaces one of yours: `200`. The id in the body must be the one in the path |
+| `DELETE /v1/teams/{id}`, `DELETE /v1/roles/{id}` | Deletes one of yours: `204` |
+
+You can have at most 50 teams and 50 roles. Cortya's cannot be changed or deleted (`not_found`), and their ids cannot be taken (`id_taken`). Your teams and roles are seen by no other account. Text that looks as if it holds a secret is not saved.
+
+### List teams and roles
+
+Both lists take `query` (text to find), `owner` (`cortya` or `you`), `limit` (1 to 100, default 50) and `cursor` (the `next_cursor` of the page before).
+
+```sh
+curl -sS "https://api.cortya.com/v1/teams?owner=you" \
+  -H "Authorization: Bearer $CORTYA_API_KEY"
+```
+
+```sh
+curl -sS "https://api.cortya.com/v1/roles?query=critic" \
+  -H "Authorization: Bearer $CORTYA_API_KEY"
+```
+
+Example response for roles (made up):
+
+```json
+{
+  "roles": [
+    {
+      "id": "my-critic",
+      "title": "Critic",
+      "summary": "Finds the weak point in a plan.",
+      "version": 1,
+      "tags": [
+        "review"
+      ],
+      "owner": "you"
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+A card shows a role's title and summary. The role file is shown only for your own, by `GET /v1/roles/{id}`, in `text`.
+
+### Save a role
+
+A role is a text file of at most 8192 bytes, sent as `{"text": "..."}`. It starts with five header lines, `id`, `title`, `summary`, `version` and `tags`, then a line `---`. The body has six headings in this order: Charter, How it works, What it will not do, Voice, Traits and In an Ensemble, and is at least 600 characters. Traits is one intro line and then 30 lines, one for each trait in the order below, each `- Name: N - what it means` with N from 1 to 10. No links, code fences or the characters `<`, `>` and backtick.
+
+Save this example as `my-critic.txt`:
+
+```text
+id: my-critic
+title: Critic
+summary: Finds the weak point in a plan.
+version: 1
+tags: review
+---
+## Charter
+Look for the one thing most likely to make the plan fail, and say how to check it.
+
+## How it works
+Reads the question and the context, names the assumption that carries the most weight, and asks what would happen if it were wrong. Prefers a small test to a long argument.
+
+## What it will not do
+It will not invent facts that are not in the context, and it will not soften a serious risk.
+
+## Voice
+Plain and short.
+
+## Traits
+Each value runs from 1 to 10.
+- Humor: 3 - low humor in how it reviews
+- Wittiness: 3 - low wittiness in how it reviews
+- Honesty: 9 - high honesty in how it reviews
+- Openness: 5 - moderate openness in how it reviews
+- Conscientiousness: 8 - high conscientiousness in how it reviews
+- Extraversion: 5 - moderate extraversion in how it reviews
+- Agreeableness: 5 - moderate agreeableness in how it reviews
+- Neuroticism: 3 - low neuroticism in how it reviews
+- Industriousness: 5 - moderate industriousness in how it reviews
+- Methodicalness: 5 - moderate methodicalness in how it reviews
+- Resilience: 5 - moderate resilience in how it reviews
+- Optimism: 5 - moderate optimism in how it reviews
+- Compassion: 5 - moderate compassion in how it reviews
+- Adaptable: 5 - moderate adaptable in how it reviews
+- Assertive: 5 - moderate assertive in how it reviews
+- Charismatic: 5 - moderate charismatic in how it reviews
+- Courageous: 5 - moderate courageous in how it reviews
+- Dependable: 5 - moderate dependable in how it reviews
+- Empathetic: 5 - moderate empathetic in how it reviews
+- Intellectual: 5 - moderate intellectual in how it reviews
+- Proactive: 5 - moderate proactive in how it reviews
+- Sociable: 5 - moderate sociable in how it reviews
+- Verbosity: 3 - low verbosity in how it reviews
+- Formality: 5 - moderate formality in how it reviews
+- Directness: 8 - high directness in how it reviews
+- Pragmatism: 5 - moderate pragmatism in how it reviews
+- Skepticism: 8 - high skepticism in how it reviews
+- Patience: 5 - moderate patience in how it reviews
+- Risk Tolerance: 5 - moderate risk tolerance in how it reviews
+- Decisiveness: 5 - moderate decisiveness in how it reviews
+
+## In an Ensemble
+States its own view first, then says which claim of the others it doubts and why.
+```
+
+Then send it. This uses `jq` to put the file into JSON:
+
+```sh
+jq -Rs '{text: .}' my-critic.txt | curl -sS https://api.cortya.com/v1/roles \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d @-
+```
+
+The reply is the role's card with `text`. To replace it, send the same body with `-X PUT` to `https://api.cortya.com/v1/roles/my-critic`.
+
+### Save a team
+
+```sh
+curl -sS https://api.cortya.com/v1/teams \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"id":"my-team","name":"My team","purpose":"Reviews a design.","chair":"cto","members":[{"role":"my-critic"},{"role":"senior-software-engineer"},{"lab":"openai"}]}'
+```
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `id` | string | Yes | 1 to 40 of a-z, 0-9 and single dashes inside |
+| `name` | string | Yes | One line, at most 60 characters |
+| `purpose` | string | Yes | One line, at most 140 characters |
+| `members` | array | Yes | 2 to 5 seats, each with `role`, `lab`, both or neither |
+| `chair` | string or null | No | A role id |
+| `mode` | string | No | `deliberate` (default) or `chorus` |
+| `rivalry` | string | No | `standard` (default), `competitive` or `adversarial` |
+| `depth` | string | No | `quick`, `standard` (default) or `thorough` |
+| `disclaimer` | string or null | No | At most 300 characters; repeated on the team's results |
+
+Example response (`201`, made up):
+
+```json
+{
+  "id": "my-team",
+  "name": "My team",
+  "purpose": "Reviews a design.",
+  "owner": "you",
+  "chair": {
+    "id": "cto",
+    "title": "Chief Technology Officer",
+    "summary": "Decides how it is built.",
+    "lab": null
+  },
+  "members": [
+    {
+      "id": "my-critic",
+      "title": "Critic",
+      "summary": "Finds the weak point in a plan.",
+      "lab": null
+    },
+    {
+      "id": "senior-software-engineer",
+      "title": "Senior Software Engineer",
+      "summary": "...",
+      "lab": null
+    },
+    {
+      "id": null,
+      "title": null,
+      "summary": null,
+      "lab": "openai"
+    }
+  ],
+  "mode": "deliberate",
+  "rivalry": "standard",
+  "depth": "standard",
+  "regulated": null,
+  "disclaimer": null,
+  "good_question": null,
+  "poor_question": null,
+  "definition": {
+    "id": "my-team",
+    "name": "My team",
+    "purpose": "Reviews a design.",
+    "chair": "cto",
+    "members": [
+      {
+        "role": "my-critic",
+        "lab": null
+      },
+      {
+        "role": "senior-software-engineer",
+        "lab": null
+      },
+      {
+        "role": null,
+        "lab": "openai"
+      }
+    ],
+    "mode": "deliberate",
+    "rivalry": "standard",
+    "depth": "standard",
+    "disclaimer": null
+  }
+}
+```
+
+Then see what a run of it would set aside, before spending anything:
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"Is this design sound?","team":"my-team","dry_run":true}'
+```
+
+To replace the team, send the whole team again with `-X PUT` to `https://api.cortya.com/v1/teams/my-team`.
+
+### Delete
+
+Delete the team first: a role that a team of yours uses is not deleted (`role_in_use`). The reply is `204` with no body, and a later `GET` is `404`.
+
+```sh
+curl -sS -X DELETE https://api.cortya.com/v1/teams/my-team \
+  -H "Authorization: Bearer $CORTYA_API_KEY"
+```
+
+```sh
+curl -sS -X DELETE https://api.cortya.com/v1/roles/my-critic \
+  -H "Authorization: Bearer $CORTYA_API_KEY"
+```
+
+## Runs, spend and notices
+
+[console.cortya.com/account/runs](https://console.cortya.com/account/runs) lists your runs, newest first: when, which key, team, mode, rivalry, depth, how it ended and what it cost. It also shows what each key was charged today and this month (UTC), and what is held for work still going. A CSV file of the same list is offered there, covering up to 13 months and at most 5,000 runs. Neither the page nor the file has any question or answer.
+
+The runs page, the keys page, the `status` tool and `GET /v1/status` warn when your plan has less than $4.00 left, or 20% or less of a key's day is left. No email is sent.
 
 ## Limits and costs
 
@@ -566,6 +813,8 @@ A role is a way for a model to look at a question, not a person, and its answers
 | One person, one day, app and API together | $15: past this no new run starts |
 | One key, one day | The limit you gave it, $0.10 to $15 |
 | The whole service, one day | $20 |
+| Keys | 10 that are not revoked |
+| Your own teams and roles | 50 of each |
 | Requests | 60 a minute and 6 calls under way, per person, all keys and MCP and REST together |
 | `status` | 6 times a minute |
 | Failed sign-ins | 20 a minute from one address, then everyone at that address waits |
@@ -622,12 +871,12 @@ Of what you send, only the `question` and `context` go to the models, along with
 
 They pass through Cortya's server to models running on Microsoft Azure. For Claude models, Anthropic processes the content under its own terms, and some of that processing is outside Azure. Either may happen outside your country.
 
-**Cortya does not store or log your questions or the answers.** They are held in the server's memory while a run works, and results for one hour after. What is stored is numbers and names:
+**Cortya does not store or log your questions or the answers.** They are held in the server's memory while a run works, and results for one hour after. The teams and roles you save are stored as you sent them, seen by no other account, and deleted with your account. Otherwise what is stored is numbers and names:
 
 - for each model call, when it was made, which model, how many tokens, what it cost, and which run and key, kept for 13 months;
-- for each key, its name, daily limit, the date it was made or revoked, when it was last used, a hash of it, and its first six characters after `ctya_`;
+- for each key, its name, daily limit, the date it was made, revoked or removed from your list, when it was last used, a hash of it, and its first six characters after `ctya_`;
 - for a run started with an `Idempotency-Key`, keyed hashes of that key and of the request, which cannot be tested against guesses without the service's own key;
-- an audit entry when a key is made or revoked.
+- an audit entry when a key is made, changed, revoked or removed, and when a team or role of yours is saved or deleted.
 
 The answers also land in your own client's conversation, which your client keeps and uses as it does any other tool result.
 
@@ -637,5 +886,6 @@ Do not send secrets. Text that looks as if it holds one is refused before anythi
 
 | Date | Change |
 |---|---|
+| 2026-12-29 | Your own teams and roles over REST; the runs and spend page with CSV; key editing; low balance notice. |
 | 2026-12-29 | REST under `/v1` with [openapi.json](/docs/api/openapi.json), the `product` and `exec` teams, and `list_teams`. |
 | 2026-12-29 | Private testing opened: MCP at `https://api.cortya.com/mcp` with `ask`, `deliberate`, `get_run`, `status`, and API keys in the console. |

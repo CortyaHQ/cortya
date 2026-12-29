@@ -422,10 +422,662 @@
                       "run_id": "6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10",
                       "stage": "finished"
                     }
-                  ]
+                  ],
+                  "notices": []
                 }
               }
             }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/teams": {
+      "get": {
+        "summary": "Your own teams, then Cortya's, each by id",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to find in the id, name and purpose, case ignored."
+          },
+          {
+            "name": "owner",
+            "in": "query",
+            "schema": {
+              "enum": [
+                "cortya",
+                "you"
+              ]
+            },
+            "description": "Ours or your own only."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "next_cursor of the page before."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of teams.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamList"
+                },
+                "example": {
+                  "teams": [
+                    {
+                      "id": "my-team",
+                      "name": "My team",
+                      "purpose": "Reviews a design.",
+                      "owner": "you",
+                      "chair": {
+                        "id": "cto",
+                        "title": "Chief Technology Officer",
+                        "summary": "Decides how it is built.",
+                        "lab": null
+                      },
+                      "members": [
+                        {
+                          "id": "my-critic",
+                          "title": "Critic",
+                          "summary": "Finds the weak point.",
+                          "lab": null
+                        },
+                        {
+                          "id": null,
+                          "title": null,
+                          "summary": null,
+                          "lab": "openai"
+                        }
+                      ],
+                      "mode": "deliberate",
+                      "rivalry": "standard",
+                      "depth": "standard",
+                      "regulated": null,
+                      "disclaimer": null,
+                      "good_question": null,
+                      "poor_question": null
+                    }
+                  ],
+                  "next_cursor": null
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Save a new team of your own (at most 50)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamDef"
+              },
+              "example": {
+                "id": "my-team",
+                "name": "My team",
+                "purpose": "Reviews a design.",
+                "chair": "cto",
+                "members": [
+                  {
+                    "role": "my-critic",
+                    "lab": null
+                  },
+                  {
+                    "role": null,
+                    "lab": "openai"
+                  }
+                ],
+                "mode": "deliberate",
+                "rivalry": "standard",
+                "depth": "standard",
+                "disclaimer": null
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OneTeam"
+                },
+                "example": {
+                  "id": "my-team",
+                  "name": "My team",
+                  "purpose": "Reviews a design.",
+                  "owner": "you",
+                  "chair": {
+                    "id": "cto",
+                    "title": "Chief Technology Officer",
+                    "summary": "Decides how it is built.",
+                    "lab": null
+                  },
+                  "members": [
+                    {
+                      "id": "my-critic",
+                      "title": "Critic",
+                      "summary": "Finds the weak point.",
+                      "lab": null
+                    },
+                    {
+                      "id": null,
+                      "title": null,
+                      "summary": null,
+                      "lab": "openai"
+                    }
+                  ],
+                  "mode": "deliberate",
+                  "rivalry": "standard",
+                  "depth": "standard",
+                  "regulated": null,
+                  "disclaimer": null,
+                  "good_question": null,
+                  "poor_question": null,
+                  "definition": {
+                    "id": "my-team",
+                    "name": "My team",
+                    "purpose": "Reviews a design.",
+                    "chair": "cto",
+                    "members": [
+                      {
+                        "role": "my-critic",
+                        "lab": null
+                      },
+                      {
+                        "role": null,
+                        "lab": "openai"
+                      }
+                    ],
+                    "mode": "deliberate",
+                    "rivalry": "standard",
+                    "depth": "standard",
+                    "disclaimer": null
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/teams/{id}": {
+      "get": {
+        "summary": "One team; your own also with what you sent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,40}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The team.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OneTeam"
+                },
+                "example": {
+                  "id": "my-team",
+                  "name": "My team",
+                  "purpose": "Reviews a design.",
+                  "owner": "you",
+                  "chair": {
+                    "id": "cto",
+                    "title": "Chief Technology Officer",
+                    "summary": "Decides how it is built.",
+                    "lab": null
+                  },
+                  "members": [
+                    {
+                      "id": "my-critic",
+                      "title": "Critic",
+                      "summary": "Finds the weak point.",
+                      "lab": null
+                    },
+                    {
+                      "id": null,
+                      "title": null,
+                      "summary": null,
+                      "lab": "openai"
+                    }
+                  ],
+                  "mode": "deliberate",
+                  "rivalry": "standard",
+                  "depth": "standard",
+                  "regulated": null,
+                  "disclaimer": null,
+                  "good_question": null,
+                  "poor_question": null,
+                  "definition": {
+                    "id": "my-team",
+                    "name": "My team",
+                    "purpose": "Reviews a design.",
+                    "chair": "cto",
+                    "members": [
+                      {
+                        "role": "my-critic",
+                        "lab": null
+                      },
+                      {
+                        "role": null,
+                        "lab": "openai"
+                      }
+                    ],
+                    "mode": "deliberate",
+                    "rivalry": "standard",
+                    "depth": "standard",
+                    "disclaimer": null
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "put": {
+        "summary": "Replace a team of your own. The id in the body must be the one in the path. Cortya's cannot be changed: not_found.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,40}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamDef"
+              },
+              "example": {
+                "id": "my-team",
+                "name": "My team",
+                "purpose": "Reviews a design.",
+                "chair": "cto",
+                "members": [
+                  {
+                    "role": "my-critic",
+                    "lab": null
+                  },
+                  {
+                    "role": null,
+                    "lab": "openai"
+                  }
+                ],
+                "mode": "deliberate",
+                "rivalry": "standard",
+                "depth": "standard",
+                "disclaimer": null
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OneTeam"
+                },
+                "example": {
+                  "id": "my-team",
+                  "name": "My team",
+                  "purpose": "Reviews a design.",
+                  "owner": "you",
+                  "chair": {
+                    "id": "cto",
+                    "title": "Chief Technology Officer",
+                    "summary": "Decides how it is built.",
+                    "lab": null
+                  },
+                  "members": [
+                    {
+                      "id": "my-critic",
+                      "title": "Critic",
+                      "summary": "Finds the weak point.",
+                      "lab": null
+                    },
+                    {
+                      "id": null,
+                      "title": null,
+                      "summary": null,
+                      "lab": "openai"
+                    }
+                  ],
+                  "mode": "deliberate",
+                  "rivalry": "standard",
+                  "depth": "standard",
+                  "regulated": null,
+                  "disclaimer": null,
+                  "good_question": null,
+                  "poor_question": null,
+                  "definition": {
+                    "id": "my-team",
+                    "name": "My team",
+                    "purpose": "Reviews a design.",
+                    "chair": "cto",
+                    "members": [
+                      {
+                        "role": "my-critic",
+                        "lab": null
+                      },
+                      {
+                        "role": null,
+                        "lab": "openai"
+                      }
+                    ],
+                    "mode": "deliberate",
+                    "rivalry": "standard",
+                    "depth": "standard",
+                    "disclaimer": null
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a team of your own",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,40}$"
+            },
+            "example": "my-team"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/roles": {
+      "get": {
+        "summary": "Your own roles, then Cortya's, each by id",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to find in the id, title, summary and tags, case ignored."
+          },
+          {
+            "name": "owner",
+            "in": "query",
+            "schema": {
+              "enum": [
+                "cortya",
+                "you"
+              ]
+            },
+            "description": "Ours or your own only."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "next_cursor of the page before."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of roles.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleList"
+                },
+                "example": {
+                  "roles": [
+                    {
+                      "id": "my-critic",
+                      "title": "Critic",
+                      "summary": "Finds the weak point.",
+                      "version": 1,
+                      "tags": [
+                        "review"
+                      ],
+                      "owner": "you"
+                    }
+                  ],
+                  "next_cursor": null
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Save a new role of your own (at most 50)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewRole"
+              },
+              "example": {
+                "text": "id: my-critic\ntitle: Critic\nsummary: Finds the weak point in a plan.\nversion: 1\ntags: review\n---\n## Charter\nLook for the one thing most likely to make the plan fail, and say how to check it.\n\n## How it works\nReads the question and the context, names the assumption that carries the most weight, and asks what would happen if it were wrong. Prefers a small test to a long argument.\n\n## What it will not do\nIt will not invent facts that are not in the context, and it will not soften a serious risk.\n\n## Voice\nPlain and short.\n\n## Traits\nEach value runs from 1 to 10.\n- Humor: 3 - low humor in how it reviews\n- Wittiness: 3 - low wittiness in how it reviews\n- Honesty: 9 - high honesty in how it reviews\n- Openness: 5 - moderate openness in how it reviews\n- Conscientiousness: 8 - high conscientiousness in how it reviews\n- Extraversion: 5 - moderate extraversion in how it reviews\n- Agreeableness: 5 - moderate agreeableness in how it reviews\n- Neuroticism: 3 - low neuroticism in how it reviews\n- Industriousness: 5 - moderate industriousness in how it reviews\n- Methodicalness: 5 - moderate methodicalness in how it reviews\n- Resilience: 5 - moderate resilience in how it reviews\n- Optimism: 5 - moderate optimism in how it reviews\n- Compassion: 5 - moderate compassion in how it reviews\n- Adaptable: 5 - moderate adaptable in how it reviews\n- Assertive: 5 - moderate assertive in how it reviews\n- Charismatic: 5 - moderate charismatic in how it reviews\n- Courageous: 5 - moderate courageous in how it reviews\n- Dependable: 5 - moderate dependable in how it reviews\n- Empathetic: 5 - moderate empathetic in how it reviews\n- Intellectual: 5 - moderate intellectual in how it reviews\n- Proactive: 5 - moderate proactive in how it reviews\n- Sociable: 5 - moderate sociable in how it reviews\n- Verbosity: 3 - low verbosity in how it reviews\n- Formality: 5 - moderate formality in how it reviews\n- Directness: 8 - high directness in how it reviews\n- Pragmatism: 5 - moderate pragmatism in how it reviews\n- Skepticism: 8 - high skepticism in how it reviews\n- Patience: 5 - moderate patience in how it reviews\n- Risk Tolerance: 5 - moderate risk tolerance in how it reviews\n- Decisiveness: 5 - moderate decisiveness in how it reviews\n\n## In an Ensemble\nStates its own view first, then says which claim of the others it doubts and why.\n"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OneRole"
+                },
+                "example": {
+                  "id": "my-critic",
+                  "title": "Critic",
+                  "summary": "Finds the weak point.",
+                  "version": 1,
+                  "tags": [
+                    "review"
+                  ],
+                  "owner": "you",
+                  "text": "id: my-critic\ntitle: Critic\nsummary: Finds the weak point in a plan.\nversion: 1\ntags: review\n---\n## Charter\nLook for the one thing most likely to make the plan fail, and say how to check it.\n\n## How it works\nReads the question and the context, names the assumption that carries the most weight, and asks what would happen if it were wrong. Prefers a small test to a long argument.\n\n## What it will not do\nIt will not invent facts that are not in the context, and it will not soften a serious risk.\n\n## Voice\nPlain and short.\n\n## Traits\nEach value runs from 1 to 10.\n- Humor: 3 - low humor in how it reviews\n- Wittiness: 3 - low wittiness in how it reviews\n- Honesty: 9 - high honesty in how it reviews\n- Openness: 5 - moderate openness in how it reviews\n- Conscientiousness: 8 - high conscientiousness in how it reviews\n- Extraversion: 5 - moderate extraversion in how it reviews\n- Agreeableness: 5 - moderate agreeableness in how it reviews\n- Neuroticism: 3 - low neuroticism in how it reviews\n- Industriousness: 5 - moderate industriousness in how it reviews\n- Methodicalness: 5 - moderate methodicalness in how it reviews\n- Resilience: 5 - moderate resilience in how it reviews\n- Optimism: 5 - moderate optimism in how it reviews\n- Compassion: 5 - moderate compassion in how it reviews\n- Adaptable: 5 - moderate adaptable in how it reviews\n- Assertive: 5 - moderate assertive in how it reviews\n- Charismatic: 5 - moderate charismatic in how it reviews\n- Courageous: 5 - moderate courageous in how it reviews\n- Dependable: 5 - moderate dependable in how it reviews\n- Empathetic: 5 - moderate empathetic in how it reviews\n- Intellectual: 5 - moderate intellectual in how it reviews\n- Proactive: 5 - moderate proactive in how it reviews\n- Sociable: 5 - moderate sociable in how it reviews\n- Verbosity: 3 - low verbosity in how it reviews\n- Formality: 5 - moderate formality in how it reviews\n- Directness: 8 - high directness in how it reviews\n- Pragmatism: 5 - moderate pragmatism in how it reviews\n- Skepticism: 8 - high skepticism in how it reviews\n- Patience: 5 - moderate patience in how it reviews\n- Risk Tolerance: 5 - moderate risk tolerance in how it reviews\n- Decisiveness: 5 - moderate decisiveness in how it reviews\n\n## In an Ensemble\nStates its own view first, then says which claim of the others it doubts and why.\n"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/roles/{id}": {
+      "get": {
+        "summary": "One role; your own also with what you sent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,40}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The role.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OneRole"
+                },
+                "example": {
+                  "id": "my-critic",
+                  "title": "Critic",
+                  "summary": "Finds the weak point.",
+                  "version": 1,
+                  "tags": [
+                    "review"
+                  ],
+                  "owner": "you",
+                  "text": "id: my-critic\ntitle: Critic\nsummary: Finds the weak point in a plan.\nversion: 1\ntags: review\n---\n## Charter\nLook for the one thing most likely to make the plan fail, and say how to check it.\n\n## How it works\nReads the question and the context, names the assumption that carries the most weight, and asks what would happen if it were wrong. Prefers a small test to a long argument.\n\n## What it will not do\nIt will not invent facts that are not in the context, and it will not soften a serious risk.\n\n## Voice\nPlain and short.\n\n## Traits\nEach value runs from 1 to 10.\n- Humor: 3 - low humor in how it reviews\n- Wittiness: 3 - low wittiness in how it reviews\n- Honesty: 9 - high honesty in how it reviews\n- Openness: 5 - moderate openness in how it reviews\n- Conscientiousness: 8 - high conscientiousness in how it reviews\n- Extraversion: 5 - moderate extraversion in how it reviews\n- Agreeableness: 5 - moderate agreeableness in how it reviews\n- Neuroticism: 3 - low neuroticism in how it reviews\n- Industriousness: 5 - moderate industriousness in how it reviews\n- Methodicalness: 5 - moderate methodicalness in how it reviews\n- Resilience: 5 - moderate resilience in how it reviews\n- Optimism: 5 - moderate optimism in how it reviews\n- Compassion: 5 - moderate compassion in how it reviews\n- Adaptable: 5 - moderate adaptable in how it reviews\n- Assertive: 5 - moderate assertive in how it reviews\n- Charismatic: 5 - moderate charismatic in how it reviews\n- Courageous: 5 - moderate courageous in how it reviews\n- Dependable: 5 - moderate dependable in how it reviews\n- Empathetic: 5 - moderate empathetic in how it reviews\n- Intellectual: 5 - moderate intellectual in how it reviews\n- Proactive: 5 - moderate proactive in how it reviews\n- Sociable: 5 - moderate sociable in how it reviews\n- Verbosity: 3 - low verbosity in how it reviews\n- Formality: 5 - moderate formality in how it reviews\n- Directness: 8 - high directness in how it reviews\n- Pragmatism: 5 - moderate pragmatism in how it reviews\n- Skepticism: 8 - high skepticism in how it reviews\n- Patience: 5 - moderate patience in how it reviews\n- Risk Tolerance: 5 - moderate risk tolerance in how it reviews\n- Decisiveness: 5 - moderate decisiveness in how it reviews\n\n## In an Ensemble\nStates its own view first, then says which claim of the others it doubts and why.\n"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "put": {
+        "summary": "Replace a role of your own. The id in the file must be the one in the path. Cortya's cannot be changed: not_found.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,40}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewRole"
+              },
+              "example": {
+                "text": "id: my-critic\ntitle: Critic\nsummary: Finds the weak point in a plan.\nversion: 1\ntags: review\n---\n## Charter\nLook for the one thing most likely to make the plan fail, and say how to check it.\n\n## How it works\nReads the question and the context, names the assumption that carries the most weight, and asks what would happen if it were wrong. Prefers a small test to a long argument.\n\n## What it will not do\nIt will not invent facts that are not in the context, and it will not soften a serious risk.\n\n## Voice\nPlain and short.\n\n## Traits\nEach value runs from 1 to 10.\n- Humor: 3 - low humor in how it reviews\n- Wittiness: 3 - low wittiness in how it reviews\n- Honesty: 9 - high honesty in how it reviews\n- Openness: 5 - moderate openness in how it reviews\n- Conscientiousness: 8 - high conscientiousness in how it reviews\n- Extraversion: 5 - moderate extraversion in how it reviews\n- Agreeableness: 5 - moderate agreeableness in how it reviews\n- Neuroticism: 3 - low neuroticism in how it reviews\n- Industriousness: 5 - moderate industriousness in how it reviews\n- Methodicalness: 5 - moderate methodicalness in how it reviews\n- Resilience: 5 - moderate resilience in how it reviews\n- Optimism: 5 - moderate optimism in how it reviews\n- Compassion: 5 - moderate compassion in how it reviews\n- Adaptable: 5 - moderate adaptable in how it reviews\n- Assertive: 5 - moderate assertive in how it reviews\n- Charismatic: 5 - moderate charismatic in how it reviews\n- Courageous: 5 - moderate courageous in how it reviews\n- Dependable: 5 - moderate dependable in how it reviews\n- Empathetic: 5 - moderate empathetic in how it reviews\n- Intellectual: 5 - moderate intellectual in how it reviews\n- Proactive: 5 - moderate proactive in how it reviews\n- Sociable: 5 - moderate sociable in how it reviews\n- Verbosity: 3 - low verbosity in how it reviews\n- Formality: 5 - moderate formality in how it reviews\n- Directness: 8 - high directness in how it reviews\n- Pragmatism: 5 - moderate pragmatism in how it reviews\n- Skepticism: 8 - high skepticism in how it reviews\n- Patience: 5 - moderate patience in how it reviews\n- Risk Tolerance: 5 - moderate risk tolerance in how it reviews\n- Decisiveness: 5 - moderate decisiveness in how it reviews\n\n## In an Ensemble\nStates its own view first, then says which claim of the others it doubts and why.\n"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OneRole"
+                },
+                "example": {
+                  "id": "my-critic",
+                  "title": "Critic",
+                  "summary": "Finds the weak point.",
+                  "version": 1,
+                  "tags": [
+                    "review"
+                  ],
+                  "owner": "you",
+                  "text": "id: my-critic\ntitle: Critic\nsummary: Finds the weak point in a plan.\nversion: 1\ntags: review\n---\n## Charter\nLook for the one thing most likely to make the plan fail, and say how to check it.\n\n## How it works\nReads the question and the context, names the assumption that carries the most weight, and asks what would happen if it were wrong. Prefers a small test to a long argument.\n\n## What it will not do\nIt will not invent facts that are not in the context, and it will not soften a serious risk.\n\n## Voice\nPlain and short.\n\n## Traits\nEach value runs from 1 to 10.\n- Humor: 3 - low humor in how it reviews\n- Wittiness: 3 - low wittiness in how it reviews\n- Honesty: 9 - high honesty in how it reviews\n- Openness: 5 - moderate openness in how it reviews\n- Conscientiousness: 8 - high conscientiousness in how it reviews\n- Extraversion: 5 - moderate extraversion in how it reviews\n- Agreeableness: 5 - moderate agreeableness in how it reviews\n- Neuroticism: 3 - low neuroticism in how it reviews\n- Industriousness: 5 - moderate industriousness in how it reviews\n- Methodicalness: 5 - moderate methodicalness in how it reviews\n- Resilience: 5 - moderate resilience in how it reviews\n- Optimism: 5 - moderate optimism in how it reviews\n- Compassion: 5 - moderate compassion in how it reviews\n- Adaptable: 5 - moderate adaptable in how it reviews\n- Assertive: 5 - moderate assertive in how it reviews\n- Charismatic: 5 - moderate charismatic in how it reviews\n- Courageous: 5 - moderate courageous in how it reviews\n- Dependable: 5 - moderate dependable in how it reviews\n- Empathetic: 5 - moderate empathetic in how it reviews\n- Intellectual: 5 - moderate intellectual in how it reviews\n- Proactive: 5 - moderate proactive in how it reviews\n- Sociable: 5 - moderate sociable in how it reviews\n- Verbosity: 3 - low verbosity in how it reviews\n- Formality: 5 - moderate formality in how it reviews\n- Directness: 8 - high directness in how it reviews\n- Pragmatism: 5 - moderate pragmatism in how it reviews\n- Skepticism: 8 - high skepticism in how it reviews\n- Patience: 5 - moderate patience in how it reviews\n- Risk Tolerance: 5 - moderate risk tolerance in how it reviews\n- Decisiveness: 5 - moderate decisiveness in how it reviews\n\n## In an Ensemble\nStates its own view first, then says which claim of the others it doubts and why.\n"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a role of your own. Refused (role_in_use) while a team of yours uses it.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,40}$"
+            },
+            "example": "my-critic"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted."
           },
           "default": {
             "$ref": "#/components/responses/Error"
@@ -1380,6 +2032,29 @@
           "service_limit_is_tightest": {
             "type": "boolean"
           },
+          "notices": {
+            "type": "array",
+            "description": "What to know before the next run is refused. Empty when there is nothing to say.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "low_balance",
+                    "key_limit_near"
+                  ]
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
           "runs": {
             "type": "array",
             "items": {
@@ -1410,7 +2085,184 @@
           "plan_balance_usd",
           "run_max_usd",
           "service_limit_is_tightest",
-          "runs"
+          "runs",
+          "notices"
+        ]
+      },
+      "TeamList": {
+        "type": "object",
+        "properties": {
+          "teams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamCard"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "teams",
+          "next_cursor"
+        ]
+      },
+      "RoleList": {
+        "type": "object",
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleCard"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "roles",
+          "next_cursor"
+        ]
+      },
+      "TeamDef": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,40}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "purpose": {
+            "type": "string",
+            "maxLength": 140
+          },
+          "chair": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A role id."
+          },
+          "members": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lab": {
+                  "enum": [
+                    "anthropic",
+                    "openai",
+                    "xai",
+                    null
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "mode": {
+            "enum": [
+              "chorus",
+              "deliberate"
+            ],
+            "default": "deliberate"
+          },
+          "rivalry": {
+            "enum": [
+              "standard",
+              "competitive",
+              "adversarial"
+            ],
+            "default": "standard"
+          },
+          "depth": {
+            "enum": [
+              "quick",
+              "standard",
+              "thorough"
+            ],
+            "default": "standard"
+          },
+          "disclaimer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "purpose",
+          "members"
+        ],
+        "additionalProperties": false
+      },
+      "NewRole": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "A role file: header, then the six headed parts. At most 8192 bytes."
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "OneTeam": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/TeamCard"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "definition": {
+                "$ref": "#/components/schemas/TeamDef",
+                "description": "Your own teams only."
+              }
+            },
+            "required": []
+          }
+        ]
+      },
+      "OneRole": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RoleCard"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "Your own roles only, as you sent it."
+              }
+            },
+            "required": []
+          }
         ]
       }
     }

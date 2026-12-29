@@ -12,8 +12,8 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [The desktop app](#t
 - The [API reference](https://cortya.com/docs/api/) covers connecting, keys, limits, errors and data handling.
 
 ## Next
-- **Teams**: groups of expert roles for one kind of question. The [Teams page](https://cortya.com/teams/) shows them: Product and Exec are available in private testing, the other 12 are coming.
-- **REST**: the same runs from any program, without an MCP client. Not available yet.
+- **Teams**: groups of expert roles for one kind of question. The [Teams page](https://cortya.com/teams/) shows them: Product and Exec are available in private testing, the other 12 are coming. You can also save your own teams and roles over REST.
+- **REST**: the same runs from any program, without an MCP client. Available in private testing.
 
 ## Later
 - **A general release.** The API will open to everyone when it is ready.

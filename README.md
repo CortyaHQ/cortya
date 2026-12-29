@@ -2,7 +2,7 @@
 
 Bring a team of AI models into the tool you already use. The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models and get their answers side by side, or one verdict after they have voted on each other's claims.
 
-**The API is in private testing and works only for approved accounts; at present only the owner has access.** It will open to everyone when it is ready. Two teams with expert roles, `product` and `exec`, are available; other teams, and creating your own, are coming.
+**The API is in private testing and works only for approved accounts; at present only the owner has access.** It will open to everyone when it is ready. Two built-in teams with expert roles, `product` and `exec`, are available, and you can save your own teams and roles over REST; other built-in teams are coming.
 
 This repository is the public home of Cortya: releases, documentation, the roadmap and feedback. Development happens in a private repository.
 
@@ -28,7 +28,7 @@ claude mcp add --transport http cortya https://api.cortya.com/mcp --header "Auth
 - `deliberate`: three seats answer and vote on each other's claims, then a chair writes a verdict that keeps the disagreement. With `team`, a team's roles fill the seats; `list_teams` lists the teams.
 - `get_run` fetches a run that is still working; `status` shows what you can still spend.
 
-Programs can use REST at `https://api.cortya.com/v1` with the same key: start, read, list and cancel runs, and check status. See the [API reference](https://cortya.com/docs/api/#rest).
+Programs can use REST at `https://api.cortya.com/v1` with the same key: start, read, list and cancel runs, check status, and save your own teams and roles. Your runs and spend, with a CSV file, are at https://console.cortya.com/account/runs. See the [API reference](https://cortya.com/docs/api/#rest).
 
 Each `ask`, `deliberate` and REST run spends money from your Cortya plan. Cortya does not store or log your questions or the answers; [data handling](https://cortya.com/docs/api/#data) says what is kept and where the content goes.
 
