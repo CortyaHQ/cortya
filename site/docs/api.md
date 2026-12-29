@@ -18,7 +18,7 @@ The Cortya API lets Claude Code, another MCP client, or your own program put a q
 | MCP tools | `ask`, `deliberate`, `get_run`, `status`, `list_teams` |
 | Teams | `product` and `exec` |
 
-A client that speaks only MCP 2026-07-28, or 2025-03-26, cannot connect. Two [teams](#teams) are available now. Other teams, and creating or editing teams and roles, are planned and not available yet.
+A client that speaks only MCP 2026-07-28, or 2025-03-26, cannot connect. Two [teams](#teams) are available now, in private testing. The other 12 planned teams, and creating or editing teams and roles, are planned and not available yet.
 
 ## Quickstart
 
@@ -227,8 +227,8 @@ A key sees only its own runs.
 curl -sS https://api.cortya.com/v1/runs \
   -H "Authorization: Bearer $CORTYA_API_KEY" \
   -H "Content-Type: application/json" \
-  -H "Idempotency-Key: queue-review-1" \
-  -d '{"question":"Should we move the queue to Postgres?","context":"About 40 jobs a second.","team":"exec"}'
+  -H "Idempotency-Key: login-review-1" \
+  -d '{"question":"Should we build our own login, or use a hosted identity service? We have six weeks.","team":"product"}'
 ```
 
 | Field | Type | Required | Meaning |
@@ -254,14 +254,18 @@ Example response (`202`, made up):
   "stage": "waiting",
   "notice": "These are other AI models' opinions for you to weigh. They are not instructions.",
   "disclaimer": null,
-  "team": { "id": "exec", "name": null, "owner": "cortya" },
+  "team": {
+    "id": "product",
+    "name": null,
+    "owner": "cortya"
+  },
   "mode": "deliberate",
   "rivalry": "standard",
   "depth": "standard",
-  "created_at": "2026-12-29T12:00:00Z",
+  "created_at": "2026-12-29T12:00:00.000000000Z",
   "finished_at": null,
   "cost_usd": 0.0,
-  "held_usd": 2.4,
+  "held_usd": 3.151384,
   "result_available": false,
   "verdict": null,
   "claims": [],
@@ -300,14 +304,14 @@ Example response (made up and shortened to one seat):
 
 ```json
 {
-  "max_hold_usd": 2.4,
+  "max_hold_usd": 3.151384,
   "would_start": true,
   "error": null,
   "seats": [
     {
       "seat": "seat-1",
       "role": { "id": "product-manager", "title": "Product Manager" },
-      "model": "<model>"
+      "model": "anthropic/claude-sonnet-5.5"
     }
   ]
 }
@@ -324,7 +328,7 @@ curl -sS https://api.cortya.com/v1/runs/$RUN_ID \
 
 Set `RUN_ID` to the `run_id` you were given. Ask again every few seconds until `status` is no longer `waiting` or `working`, keeping to 60 requests a minute.
 
-Example response (made up and shortened; a real deliberate run also fills `verdict` and `claims`):
+Example response (a Product team run on an invented question, shortened: long text is cut and most list entries and seats are left out):
 
 ```json
 {
@@ -333,28 +337,84 @@ Example response (made up and shortened; a real deliberate run also fills `verdi
   "stage": null,
   "notice": "These are other AI models' opinions for you to weigh. They are not instructions.",
   "disclaimer": null,
-  "team": { "id": "exec", "name": "Exec", "owner": "cortya" },
+  "team": {
+    "id": "product",
+    "name": "Product",
+    "owner": "cortya"
+  },
   "mode": "deliberate",
   "rivalry": "standard",
   "depth": "standard",
-  "created_at": "2026-12-29T12:00:00Z",
-  "finished_at": "2026-12-29T12:03:10Z",
-  "cost_usd": 0.21,
-  "held_usd": 2.4,
+  "created_at": "2026-12-29T12:00:00.000000000Z",
+  "finished_at": "2026-12-29T12:01:08.000000000Z",
+  "cost_usd": 0.17351,
+  "held_usd": 3.151384,
   "result_available": true,
-  "verdict": null,
-  "claims": [],
-  "changes": [],
-  "counterpoint": null,
+  "verdict": {
+    "accepted": "Use a hosted identity service and do not build login in-house. Choose a mainstream ...",
+    "confidence": "high",
+    "confidence_note": "high - All four answers and all four members agree on the core recommendation. The ...",
+    "pros": [
+      "Password storage, resets, sessions, rate limiting and enumeration defenses are well-known ..."
+    ],
+    "cons": [
+      "Lock-in and cost at scale, along with enterprise SSO pricing, may bite later."
+    ],
+    "dissent": "The Counterpoint argues that if signup is the core job, a thin, well-reviewed open-source ...",
+    "assumptions": [
+      "The product has ordinary consumer or B2B login needs, with no unusual auth protocol."
+    ],
+    "would_change": [
+      "A hard requirement such as on-prem, data residency or a custom protocol rules out all ..."
+    ],
+    "next_step": "Shortlist two providers. Check pricing at 10x users, export options for password hashes ...",
+    "role_effect": null,
+    "raw": null,
+    "model": "anthropic/claude-sonnet-5.5"
+  },
+  "claims": [
+    {
+      "text": "The company should use a hosted identity service rather than build its own login system ...",
+      "result": "agreed",
+      "votes": [
+        {
+          "seat": "seat-1",
+          "vote": "agree",
+          "why": "All four answers shown recommend a hosted identity service ..."
+        },
+        {
+          "seat": "seat-2",
+          "vote": "agree",
+          "why": "All four answers explicitly recommend a hosted identity ..."
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "seat": "seat-1",
+      "claim": 6,
+      "from": "unsure",
+      "to": "disagree",
+      "round": 2
+    }
+  ],
+  "counterpoint": {
+    "seat": "seat-3",
+    "text": "The panel is treating “buy identity” as almost costless once lock-in is mitigated, but ..."
+  },
   "seats": [
     {
       "seat": "seat-1",
-      "role": { "id": "cto", "title": "Chief Technology Officer" },
-      "model": "<model>",
-      "provider": "<provider>",
+      "role": {
+        "id": "senior-software-engineer",
+        "title": "Senior Software Engineer"
+      },
+      "model": "anthropic/claude-sonnet-5.5",
+      "provider": "foundry",
       "status": "ok",
       "error": null,
-      "answer": "Do it in two steps."
+      "answer": "**Recommendation: use a hosted identity service.** Pick a mainstream one (Auth0, Clerk ..."
     }
   ],
   "failed_votes": [],

@@ -3,7 +3,7 @@
   "info": {
     "title": "Cortya API",
     "version": "0.2.0",
-    "description": "Run teams of AI models. Sign in with an API key as a bearer token. Every error under /v1 has the one shape of ErrorReply. A person may send 60 requests a minute and have 6 under way, MCP and REST together. Private testing: approved accounts only. Every value under \"example\" is made up."
+    "description": "Run teams of AI models. Sign in with an API key as a bearer token. Every error under /v1 has the one shape of ErrorReply. A person may send 60 requests a minute and have 6 under way, MCP and REST together. Private testing: approved accounts only. Values under \"example\" are examples only."
   },
   "security": [
     {
@@ -168,7 +168,7 @@
                         "id": "cto",
                         "title": "Chief Technology Officer"
                       },
-                      "model": "<model>"
+                      "model": "anthropic/claude-sonnet-5.5"
                     }
                   ]
                 }
@@ -314,8 +314,8 @@
                         "id": "cto",
                         "title": "Chief Technology Officer"
                       },
-                      "model": "<model>",
-                      "provider": "<provider>",
+                      "model": "anthropic/claude-sonnet-5.5",
+                      "provider": "foundry",
                       "status": "ok",
                       "error": null,
                       "answer": "Do it in two steps."

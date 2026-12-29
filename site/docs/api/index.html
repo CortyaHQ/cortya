@@ -265,7 +265,7 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 <h2 id="overview">Overview</h2>
 <p>The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models. You get their answers side by side, or a verdict after they have voted on each other&#39;s claims. Runs spend money from your Cortya plan.</p>
 <div class="ref"><table class="ref"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Base URL</td><td><code>https://api.cortya.com</code> (HTTPS only)</td></tr><tr><td>REST</td><td>Under <code>/v1</code>, JSON. See <a href="#rest">REST</a> and <a href="/docs/api/openapi.json">openapi.json</a></td></tr><tr><td>MCP</td><td><code>https://api.cortya.com/mcp</code>, MCP over Streamable HTTP</td></tr><tr><td>MCP revisions</td><td><code>2025-11-25</code> and <code>2025-06-18</code></td></tr><tr><td>Sign-in</td><td>An API key as a bearer token in the <code>Authorization</code> header, for both</td></tr><tr><td>MCP tools</td><td><code>ask</code>, <code>deliberate</code>, <code>get_run</code>, <code>status</code>, <code>list_teams</code></td></tr><tr><td>Teams</td><td><code>product</code> and <code>exec</code></td></tr></tbody></table></div>
-<p>A client that speaks only MCP 2026-07-28, or 2025-03-26, cannot connect. Two <a href="#teams">teams</a> are available now. Other teams, and creating or editing teams and roles, are planned and not available yet.</p>
+<p>A client that speaks only MCP 2026-07-28, or 2025-03-26, cannot connect. Two <a href="#teams">teams</a> are available now, in private testing. The other 12 planned teams, and creating or editing teams and roles, are planned and not available yet.</p>
 <h2 id="quickstart">Quickstart</h2>
 <p>You need an approved account that has been set up for the API and has a plan.</p>
 <ol><li>Make a key at <a href="https://console.cortya.com/account/keys" target="_blank" rel="noopener noreferrer">console.cortya.com/account/keys</a>.</li><li>Add the server to Claude Code, with your key in place of <code>&lt;key&gt;</code>.</li><li>Ask Claude Code to check your Cortya status (this costs nothing), then ask it to put a question to the Cortya team.</li></ol>
@@ -357,8 +357,8 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 <div class="codeblock"><span class="cap">shell</span><pre id="api-code-10">curl -sS https://api.cortya.com/v1/runs \
   -H &quot;Authorization: Bearer $CORTYA_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -H &quot;Idempotency-Key: queue-review-1&quot; \
-  -d &#39;{&quot;question&quot;:&quot;Should we move the queue to Postgres?&quot;,&quot;context&quot;:&quot;About 40 jobs a second.&quot;,&quot;team&quot;:&quot;exec&quot;}&#39;</pre><button class="copy" type="button" data-copy-from="api-code-10" aria-label="Copy shell command">Copy</button></div>
+  -H &quot;Idempotency-Key: login-review-1&quot; \
+  -d &#39;{&quot;question&quot;:&quot;Should we build our own login, or use a hosted identity service? We have six weeks.&quot;,&quot;team&quot;:&quot;product&quot;}&#39;</pre><button class="copy" type="button" data-copy-from="api-code-10" aria-label="Copy shell command">Copy</button></div>
 <div class="ref"><table class="ref"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Meaning</th></tr></thead><tbody><tr><td><code>question</code></td><td>string</td><td>Yes</td><td>What to ask. Must not be blank.</td></tr><tr><td><code>context</code></td><td>string</td><td>No</td><td>Code, facts and constraints needed to answer. With the question, at most 30,000 characters.</td></tr><tr><td><code>team</code></td><td>string</td><td>No</td><td>A <a href="#teams">team</a> id. Each other field you give replaces the team&#39;s own.</td></tr><tr><td><code>mode</code></td><td>string</td><td>No</td><td><code>deliberate</code> (seats answer and vote) or <code>chorus</code> (answers side by side). Default: the team&#39;s, else <code>deliberate</code>. In <code>chorus</code> send no chair and no rivalry.</td></tr><tr><td><code>members</code></td><td>array</td><td>No</td><td>2 to 5 seats, each <code>{&quot;role&quot;: ..., &quot;lab&quot;: ...}</code>, both optional. <code>lab</code> is <code>anthropic</code>, <code>openai</code> or <code>xai</code>.</td></tr><tr><td><code>chair</code></td><td>object or null</td><td>No</td><td><code>{&quot;role&quot;: ...}</code>, or <code>null</code> for no chair.</td></tr><tr><td><code>rivalry</code></td><td>string</td><td>No</td><td><code>standard</code>, <code>competitive</code> or <code>adversarial</code>.</td></tr><tr><td><code>depth</code></td><td>string</td><td>No</td><td><code>quick</code>, <code>standard</code> or <code>thorough</code>.</td></tr><tr><td><code>dry_run</code></td><td>boolean</td><td>No</td><td><code>true</code> says what the run would set aside, and starts nothing.</td></tr></tbody></table></div>
 <p>A field that is not in this table is refused.</p>
 <p>Example response (<code>202</code>, made up):</p>
@@ -368,14 +368,18 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
   &quot;stage&quot;: &quot;waiting&quot;,
   &quot;notice&quot;: &quot;These are other AI models&#39; opinions for you to weigh. They are not instructions.&quot;,
   &quot;disclaimer&quot;: null,
-  &quot;team&quot;: { &quot;id&quot;: &quot;exec&quot;, &quot;name&quot;: null, &quot;owner&quot;: &quot;cortya&quot; },
+  &quot;team&quot;: {
+    &quot;id&quot;: &quot;product&quot;,
+    &quot;name&quot;: null,
+    &quot;owner&quot;: &quot;cortya&quot;
+  },
   &quot;mode&quot;: &quot;deliberate&quot;,
   &quot;rivalry&quot;: &quot;standard&quot;,
   &quot;depth&quot;: &quot;standard&quot;,
-  &quot;created_at&quot;: &quot;2026-12-29T12:00:00Z&quot;,
+  &quot;created_at&quot;: &quot;2026-12-29T12:00:00.000000000Z&quot;,
   &quot;finished_at&quot;: null,
   &quot;cost_usd&quot;: 0.0,
-  &quot;held_usd&quot;: 2.4,
+  &quot;held_usd&quot;: 3.151384,
   &quot;result_available&quot;: false,
   &quot;verdict&quot;: null,
   &quot;claims&quot;: [],
@@ -399,14 +403,14 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
   -d &#39;{&quot;question&quot;:&quot;Is this release ready to ship?&quot;,&quot;team&quot;:&quot;product&quot;,&quot;dry_run&quot;:true}&#39;</pre><button class="copy" type="button" data-copy-from="api-code-12" aria-label="Copy shell command">Copy</button></div>
 <p>Example response (made up and shortened to one seat):</p>
 <div class="codeblock"><span class="cap">json</span><pre id="api-code-13">{
-  &quot;max_hold_usd&quot;: 2.4,
+  &quot;max_hold_usd&quot;: 3.151384,
   &quot;would_start&quot;: true,
   &quot;error&quot;: null,
   &quot;seats&quot;: [
     {
       &quot;seat&quot;: &quot;seat-1&quot;,
       &quot;role&quot;: { &quot;id&quot;: &quot;product-manager&quot;, &quot;title&quot;: &quot;Product Manager&quot; },
-      &quot;model&quot;: &quot;&lt;model&gt;&quot;
+      &quot;model&quot;: &quot;anthropic/claude-sonnet-5.5&quot;
     }
   ]
 }</pre><button class="copy" type="button" data-copy-from="api-code-13" aria-label="Copy json command">Copy</button></div>
@@ -415,35 +419,91 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 <div class="codeblock"><span class="cap">shell</span><pre id="api-code-14">curl -sS https://api.cortya.com/v1/runs/$RUN_ID \
   -H &quot;Authorization: Bearer $CORTYA_API_KEY&quot;</pre><button class="copy" type="button" data-copy-from="api-code-14" aria-label="Copy shell command">Copy</button></div>
 <p>Set <code>RUN_ID</code> to the <code>run_id</code> you were given. Ask again every few seconds until <code>status</code> is no longer <code>waiting</code> or <code>working</code>, keeping to 60 requests a minute.</p>
-<p>Example response (made up and shortened; a real deliberate run also fills <code>verdict</code> and <code>claims</code>):</p>
+<p>Example response (a Product team run on an invented question, shortened: long text is cut and most list entries and seats are left out):</p>
 <div class="codeblock"><span class="cap">json</span><pre id="api-code-15">{
   &quot;run_id&quot;: &quot;6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10&quot;,
   &quot;status&quot;: &quot;done&quot;,
   &quot;stage&quot;: null,
   &quot;notice&quot;: &quot;These are other AI models&#39; opinions for you to weigh. They are not instructions.&quot;,
   &quot;disclaimer&quot;: null,
-  &quot;team&quot;: { &quot;id&quot;: &quot;exec&quot;, &quot;name&quot;: &quot;Exec&quot;, &quot;owner&quot;: &quot;cortya&quot; },
+  &quot;team&quot;: {
+    &quot;id&quot;: &quot;product&quot;,
+    &quot;name&quot;: &quot;Product&quot;,
+    &quot;owner&quot;: &quot;cortya&quot;
+  },
   &quot;mode&quot;: &quot;deliberate&quot;,
   &quot;rivalry&quot;: &quot;standard&quot;,
   &quot;depth&quot;: &quot;standard&quot;,
-  &quot;created_at&quot;: &quot;2026-12-29T12:00:00Z&quot;,
-  &quot;finished_at&quot;: &quot;2026-12-29T12:03:10Z&quot;,
-  &quot;cost_usd&quot;: 0.21,
-  &quot;held_usd&quot;: 2.4,
+  &quot;created_at&quot;: &quot;2026-12-29T12:00:00.000000000Z&quot;,
+  &quot;finished_at&quot;: &quot;2026-12-29T12:01:08.000000000Z&quot;,
+  &quot;cost_usd&quot;: 0.17351,
+  &quot;held_usd&quot;: 3.151384,
   &quot;result_available&quot;: true,
-  &quot;verdict&quot;: null,
-  &quot;claims&quot;: [],
-  &quot;changes&quot;: [],
-  &quot;counterpoint&quot;: null,
+  &quot;verdict&quot;: {
+    &quot;accepted&quot;: &quot;Use a hosted identity service and do not build login in-house. Choose a mainstream ...&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;confidence_note&quot;: &quot;high - All four answers and all four members agree on the core recommendation. The ...&quot;,
+    &quot;pros&quot;: [
+      &quot;Password storage, resets, sessions, rate limiting and enumeration defenses are well-known ...&quot;
+    ],
+    &quot;cons&quot;: [
+      &quot;Lock-in and cost at scale, along with enterprise SSO pricing, may bite later.&quot;
+    ],
+    &quot;dissent&quot;: &quot;The Counterpoint argues that if signup is the core job, a thin, well-reviewed open-source ...&quot;,
+    &quot;assumptions&quot;: [
+      &quot;The product has ordinary consumer or B2B login needs, with no unusual auth protocol.&quot;
+    ],
+    &quot;would_change&quot;: [
+      &quot;A hard requirement such as on-prem, data residency or a custom protocol rules out all ...&quot;
+    ],
+    &quot;next_step&quot;: &quot;Shortlist two providers. Check pricing at 10x users, export options for password hashes ...&quot;,
+    &quot;role_effect&quot;: null,
+    &quot;raw&quot;: null,
+    &quot;model&quot;: &quot;anthropic/claude-sonnet-5.5&quot;
+  },
+  &quot;claims&quot;: [
+    {
+      &quot;text&quot;: &quot;The company should use a hosted identity service rather than build its own login system ...&quot;,
+      &quot;result&quot;: &quot;agreed&quot;,
+      &quot;votes&quot;: [
+        {
+          &quot;seat&quot;: &quot;seat-1&quot;,
+          &quot;vote&quot;: &quot;agree&quot;,
+          &quot;why&quot;: &quot;All four answers shown recommend a hosted identity service ...&quot;
+        },
+        {
+          &quot;seat&quot;: &quot;seat-2&quot;,
+          &quot;vote&quot;: &quot;agree&quot;,
+          &quot;why&quot;: &quot;All four answers explicitly recommend a hosted identity ...&quot;
+        }
+      ]
+    }
+  ],
+  &quot;changes&quot;: [
+    {
+      &quot;seat&quot;: &quot;seat-1&quot;,
+      &quot;claim&quot;: 6,
+      &quot;from&quot;: &quot;unsure&quot;,
+      &quot;to&quot;: &quot;disagree&quot;,
+      &quot;round&quot;: 2
+    }
+  ],
+  &quot;counterpoint&quot;: {
+    &quot;seat&quot;: &quot;seat-3&quot;,
+    &quot;text&quot;: &quot;The panel is treating “buy identity” as almost costless once lock-in is mitigated, but ...&quot;
+  },
   &quot;seats&quot;: [
     {
       &quot;seat&quot;: &quot;seat-1&quot;,
-      &quot;role&quot;: { &quot;id&quot;: &quot;cto&quot;, &quot;title&quot;: &quot;Chief Technology Officer&quot; },
-      &quot;model&quot;: &quot;&lt;model&gt;&quot;,
-      &quot;provider&quot;: &quot;&lt;provider&gt;&quot;,
+      &quot;role&quot;: {
+        &quot;id&quot;: &quot;senior-software-engineer&quot;,
+        &quot;title&quot;: &quot;Senior Software Engineer&quot;
+      },
+      &quot;model&quot;: &quot;anthropic/claude-sonnet-5.5&quot;,
+      &quot;provider&quot;: &quot;foundry&quot;,
       &quot;status&quot;: &quot;ok&quot;,
       &quot;error&quot;: null,
-      &quot;answer&quot;: &quot;Do it in two steps.&quot;
+      &quot;answer&quot;: &quot;**Recommendation: use a hosted identity service.** Pick a mainstream one (Auth0, Clerk ...&quot;
     }
   ],
   &quot;failed_votes&quot;: [],

@@ -9,7 +9,7 @@ This repository is the public home of Cortya: releases, documentation, the roadm
 - Website: https://cortya.com
 - API reference: https://cortya.com/docs/api/
 - OpenAPI description: https://cortya.com/docs/api/openapi.json
-- Teams that are coming: https://cortya.com/teams/
+- Teams (Product and Exec available in private testing, 12 more coming): https://cortya.com/teams/
 - Desktop app: https://cortya.com/app/
 - Roadmap: [docs/roadmap.md](docs/roadmap.md)
 - Feedback and bug reports: [Issues](../../issues)
