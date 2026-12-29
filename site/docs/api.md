@@ -2,7 +2,7 @@
 
 Private testing, approved accounts only. Page for people: https://cortya.com/docs/api/ . All guides: https://cortya.com/docs/
 
-**Private testing.** The API works only for accounts that have been approved for it. You cannot sign up for it yourself, and this page is not an offer of access. It may change while testing goes on.
+**Private testing.** The API works only for accounts that have been approved for it. You cannot sign up for it yourself, and this page is not an offer of access. It will open to everyone when it is ready. It may change while testing goes on.
 
 ## Overview
 

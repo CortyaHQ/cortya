@@ -1,21 +1,30 @@
 # Cortya
 
-> Cortya is a terminal built around agent sessions (early alpha, Windows). This file is an index for AI assistants.
+> Cortya lets an AI assistant put a question to several AI models through an API (MCP) and get their answers side by side, or a verdict after a vote. The API is in private testing, approved accounts only; it will open to everyone when it is ready. This file is an index for AI assistants.
 
+## API
+
+- Cortya API reference as plain text, with how to use it from an assistant: https://cortya.com/docs/api.md
+- The same as a web page: https://cortya.com/docs/api/
+- Teams that are coming (not available yet): https://cortya.com/teams/
+- Security, data handling and reporting: https://cortya.com/security/
+
+## Desktop app
+
+A terminal with several AI models built in (early alpha; Windows, macOS and Linux). No longer the main focus: it gets security and serious-bug fixes only.
+
+- About the app: https://cortya.com/app/
 - All guides: https://cortya.com/docs/
 - Configure Cortya (settings, config file, keys, commands): https://cortya.com/docs/configuration.md
-- Cortya API (MCP; private testing, approved accounts only): https://cortya.com/docs/api/
-- Cortya API reference as plain text, with how to use it from an assistant: https://cortya.com/docs/api.md
+- The same as a web page: https://cortya.com/docs/configuration/
+- Every setting as JSON: https://cortya.com/docs/config-schema.json
 - Scripting Cortya (cortya-ctl and its pipe protocol): https://cortya.com/docs/scripting.md
 - tmux in Cortya (attach a session as a tab): https://cortya.com/docs/tmux.md
 - Memory (a folder of plain notes Ensemble reads and journals to): https://cortya.com/docs/memory.md
 - Guided start and projects (an optional home screen to ask the Ensemble, a folder per project): https://cortya.com/docs/experience.md
 - Managed settings and a rollout guide for a small team: https://cortya.com/docs/managed-settings.md
 - Ensemble (ask several AI models, Quorum, Conduct; its settings): https://cortya.com/docs/ensemble.md
-- The same as a web page: https://cortya.com/docs/configuration/
-- Every setting as JSON: https://cortya.com/docs/config-schema.json
 - Download and verify: https://cortya.com/download/
-- Security and reporting: https://cortya.com/security/
 - Release notes: https://cortya.com/changelog/
 
-Current version: 0.133.0. To change a setting: cortya config --set KEY VALUE (see the configuration page for rules).
+Current app version: 0.133.0. To change a setting in the app: cortya config --set KEY VALUE (see the configuration page for rules).

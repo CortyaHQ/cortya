@@ -1,18 +1,41 @@
 # Cortya
 
-Ask several AIs at once, compare their answers and keep what they create: a terminal with an Ensemble of AI models built in, with a friendly guided home for people who mostly ask and write. It is also a cross-platform terminal built around agent sessions.
+Bring a team of AI experts into the tool you already use. The Cortya API lets Claude Code, or another MCP client, put a question to several AI models and get their answers side by side, or one verdict after they have voted on each other's claims.
 
-**Status: early alpha, released publicly for Windows x64, macOS (Apple silicon) and Linux (x86-64)** at [cortya.com/download](https://cortya.com/download/). The Windows build is unsigned (SmartScreen will warn); the macOS app is signed with a Developer ID and notarized by Apple; Linux packages are checked with the signed checksum list. macOS and Linux are new and have had the least real-world testing.
+**The API is in private testing and works only for approved accounts.** It will open to everyone when it is ready. Today each seat is a general AI model; teams with expert roles are coming and not available yet.
 
 This repository is the public home of Cortya: releases, documentation, the roadmap and feedback. Development happens in a private repository.
 
 - Website: https://cortya.com
+- API reference: https://cortya.com/docs/api/
+- Teams that are coming: https://cortya.com/teams/
+- Desktop app: https://cortya.com/app/
 - Roadmap: [docs/roadmap.md](docs/roadmap.md)
 - Feedback and bug reports: [Issues](../../issues)
 
-Binaries published here are built by Cortya's release pipeline and are the only supported way to get Cortya. Nothing in this repository is hand-edited source code.
+Binaries published here are built by Cortya's release pipeline and are the only supported way to get the app. Nothing in this repository is hand-edited source code.
 
-## What Cortya does today
+## The API
+
+With an approved account and a key from the console:
+
+```sh
+claude mcp add --transport http cortya https://api.cortya.com/mcp --header "Authorization: Bearer <key>"
+```
+
+- `ask`: 2 to 5 answers to the same question, side by side.
+- `deliberate`: three seats answer and vote on each other's claims, then a chair writes a verdict that keeps the disagreement.
+- `get_run` fetches a run that is still working; `status` shows what you can still spend.
+
+Each `ask` and `deliberate` run spends money from your Cortya plan. Cortya does not store or log your questions or the answers; [data handling](https://cortya.com/docs/api/#data) says what is kept and where the content goes.
+
+## The desktop app
+
+A terminal with an Ensemble of AI models built in. **It is no longer the main focus of Cortya and gets security and serious-bug fixes only.**
+
+**Status: early alpha, released publicly for Windows x64, macOS (Apple silicon) and Linux (x86-64)** at [cortya.com/download](https://cortya.com/download/). The Windows build is unsigned (SmartScreen will warn); the macOS app is signed with a Developer ID and notarized by Apple; Linux packages are checked with the signed checksum list. macOS and Linux are new and have had the least real-world testing.
+
+### What the app does
 
 - A terminal built on the Ghostty engine (libghostty-vt) with real keyboard, mouse, selection across scrollback and clipboard handling.
 - Several sessions per window, with a sidebar showing live agent status, cost and limits.
@@ -26,7 +49,6 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 - Theme picker with live preview: the palette command "Themes: preview and choose" (or Settings > Appearance > Choose a theme) shows each theme on the window as you move the highlight; Enter keeps it, Esc puts back the one you had.
 - `cortya update --rollback [VERSION] [--dry-run]`: go back to an older release; the installer is downloaded from the release page, checked against the SHA-256 published on cortya.com, and refused while another Cortya window is open (Windows installer installs).
 - `cortya doctor [--json]`: a read-only report of the setup (config problems, font, the shell new sessions start, which scripting switches are on, update settings) that changes nothing, never reads AI keys and exits with 1 when it finds a problem.
-- Cortya API, in private testing for approved accounts only: ask a team of AI models from Claude Code or another MCP client. Reference: https://cortya.com/docs/api/
 - Guides on cortya.com at /docs/: how to configure Cortya and how to script it (the scripting guide is generated from the project's own document), each also as plain text for AI assistants, listed in /llms.txt.
 - Feedback: https://cortya.com/feedback/ explains how to request a feature, vote on ideas (GitHub Discussions), report a bug (issue forms that ask for the steps and your version) and report a vulnerability privately. Accepted ideas carry a public status (considering, planned, building, shipped). In the app, the palette entry "Help: request a feature or report a bug" and a Settings > General row open that page with your version and operating system filled into the form link; nothing is sent by Cortya itself.
 - Window opacity: the setting `window.opacity` (0.3 to 1.0) makes the whole window, text included, see-through; it applies at once and is in the Settings Appearance tab.
@@ -154,7 +176,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 
 Not built yet: Windows code signing, a signed apt and dnf repository (the .deb and .rpm are updated by installing the newer package), Intel Mac and Arm Linux builds, a theme preview in the settings page. See the [roadmap](docs/roadmap.md).
 
-## Install and verify
+## Install and verify the app
 
 - Download from [cortya.com/download](https://cortya.com/download/): installer or zip (the zip is portable: extract it anywhere and run it).
 - Or with [Scoop](https://scoop.sh): `scoop bucket add cortya https://github.com/CortyaHQ/cortya` then `scoop install cortya`.
