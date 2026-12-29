@@ -191,7 +191,7 @@ Claude Code also shows slash commands the service offers, such as `/mcp__cortya_
 ### What a finished run says
 
 - The run id and what the run cost. If the cost cannot be read it says unknown, which does not mean free.
-- Each seat's answer, with the model and provider that gave it, and any seat that failed.
+- Each seat's answer, with the model that gave it, and any seat that failed.
 - For `deliberate`: the verdict, failed votes, what was agreed and disputed, and each seat's position on each claim.
 
 ### Long runs
@@ -411,7 +411,6 @@ Example response (a Product team run on an invented question, shortened: long te
         "title": "Senior Software Engineer"
       },
       "model": "anthropic/claude-sonnet-5.5",
-      "provider": "foundry",
       "status": "ok",
       "error": null,
       "answer": "**Recommendation: use a hosted identity service.** Pick a mainstream one (Auth0, Clerk ..."
@@ -615,7 +614,7 @@ These come back as a normal response with `isError` set to `true`, and the text 
 
 ## Models
 
-The models come from Anthropic, OpenAI and xAI, and the service chooses which; over REST you can choose each seat's `lab`, not the model. Each result says which model answered and through which provider. When a model refuses, another may stand in, even one that already has a seat. Answers can be wrong, and agreement between models is not proof.
+The models come from Anthropic, OpenAI and xAI, and the service chooses which; over REST you can choose each seat's `lab`, not the model. Each result says which model answered. When a model refuses, another may stand in, even one that already has a seat. Answers can be wrong, and agreement between models is not proof.
 
 ## Data handling
 

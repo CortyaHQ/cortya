@@ -343,7 +343,7 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 <p>The teams <code>deliberate</code> can run, 25 a page. It costs nothing. It takes <code>query</code> (matched against id, name and purpose) and <code>cursor</code>, both optional.</p>
 <p>Claude Code also shows slash commands the service offers, such as <code>/mcp__cortya__product_team</code>, <code>/mcp__cortya__exec_team</code> and <code>/mcp__cortya__chorus</code>. Type your question after the command.</p>
 <h3 id="results">What a finished run says</h3>
-<ul><li>The run id and what the run cost. If the cost cannot be read it says unknown, which does not mean free.</li><li>Each seat&#39;s answer, with the model and provider that gave it, and any seat that failed.</li><li>For <code>deliberate</code>: the verdict, failed votes, what was agreed and disputed, and each seat&#39;s position on each claim.</li></ul>
+<ul><li>The run id and what the run cost. If the cost cannot be read it says unknown, which does not mean free.</li><li>Each seat&#39;s answer, with the model that gave it, and any seat that failed.</li><li>For <code>deliberate</code>: the verdict, failed votes, what was agreed and disputed, and each seat&#39;s position on each claim.</li></ul>
 <h3 id="long-runs">Long runs</h3>
 <p>A call waits up to 50 seconds, then returns a <code>run_id</code> for <code>get_run</code>. <strong>The run goes on, and is charged, even if you stop waiting or cancel in your client.</strong> An MCP client cannot cancel a run except by revoking its key; over REST there is a <a href="#rest-cancel">cancel call</a>. Do not ask again to get a result: that starts, and charges, a second run.</p>
 <p>Results are kept in memory for one hour. A restart or a new deployment of the service stops runs under way and forgets results. A lost run is charged for what it had already sent.</p>
@@ -500,7 +500,6 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
         &quot;title&quot;: &quot;Senior Software Engineer&quot;
       },
       &quot;model&quot;: &quot;anthropic/claude-sonnet-5.5&quot;,
-      &quot;provider&quot;: &quot;foundry&quot;,
       &quot;status&quot;: &quot;ok&quot;,
       &quot;error&quot;: null,
       &quot;answer&quot;: &quot;**Recommendation: use a hosted identity service.** Pick a mainstream one (Auth0, Clerk ...&quot;
@@ -580,7 +579,7 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 <p>These come back as a normal response with <code>isError</code> set to <code>true</code>, and the text says what to do.</p>
 <ul><li><strong>Not sent:</strong> a bad argument, text over the length limit, or text that looks as if it holds a secret.</li><li><strong>Not started, and nothing was charged:</strong> a spending limit or the plan balance would be passed, the account is not set up or not approved, the key was revoked, the deliberation queue is full, a model is not available, or the service is off or restarting.</li><li><strong>Starting is taking too long:</strong> the run may still start and be charged. Call <code>status</code> before asking again.</li><li><strong>A run failed:</strong> the text gives one of <code>key_revoked</code>, <code>not_approved</code>, <code>run_lost</code>, <code>shutting_down</code>, <code>timed_out</code>, <code>engine_refused</code>, <code>crashed</code> and the cost.</li><li><strong>No such run:</strong> it never existed for this key, finished more than an hour ago, or was lost in a restart.</li></ul>
 <h2 id="models">Models</h2>
-<p>The models come from Anthropic, OpenAI and xAI, and the service chooses which; over REST you can choose each seat&#39;s <code>lab</code>, not the model. Each result says which model answered and through which provider. When a model refuses, another may stand in, even one that already has a seat. Answers can be wrong, and agreement between models is not proof.</p>
+<p>The models come from Anthropic, OpenAI and xAI, and the service chooses which; over REST you can choose each seat&#39;s <code>lab</code>, not the model. Each result says which model answered. When a model refuses, another may stand in, even one that already has a seat. Answers can be wrong, and agreement between models is not proof.</p>
 <h2 id="data">Data handling</h2>
 <p>Of what you send, only the <code>question</code> and <code>context</code> go to the models, along with the instructions for the roles you pick. Your client decides what goes in them, so look at what it sends if the material is sensitive.</p>
 <p>They pass through Cortya&#39;s server to models running on Microsoft Azure. For Claude models, Anthropic processes the content under its own terms, and some of that processing is outside Azure. Either may happen outside your country.</p>

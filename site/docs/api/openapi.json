@@ -315,7 +315,6 @@
                         "title": "Chief Technology Officer"
                       },
                       "model": "anthropic/claude-sonnet-5.5",
-                      "provider": "foundry",
                       "status": "ok",
                       "error": null,
                       "answer": "Do it in two steps."
@@ -890,12 +889,6 @@
           "model": {
             "type": "string"
           },
-          "provider": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
           "status": {
             "enum": [
               "ok",
@@ -919,7 +912,6 @@
           "seat",
           "role",
           "model",
-          "provider",
           "status",
           "error",
           "answer"
