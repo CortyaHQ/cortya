@@ -50,7 +50,7 @@ Every request carries one header: `Authorization: Bearer <key>`. A key starts wi
 
 1. Sign in at the console and open `/account/keys`. If you signed in more than 15 minutes ago, you are asked to sign in again.
 2. Give the key a name and a daily spending limit from $0.10 to $15.
-3. Copy the key. It is shown once. Only a hash of it is kept, so if you lose it, revoke it and make another.
+3. Copy the key. It is shown once. Only a hash of it and its first six characters after `ctya_` are kept, so if you lose it, revoke it and make another.
 
 Do not put a key in a file you commit or share. To revoke one, press **Revoke** next to it on the same page. New requests with it are refused at once. Runs it started send nothing further; a model that is already answering is read to the end and charged. **Sign out everywhere** on your account page revokes all your keys.
 
@@ -254,7 +254,7 @@ They pass through Cortya's server to models running on Microsoft Azure. For Clau
 **Cortya does not store or log your questions or the answers.** They are held in the server's memory while a run works, and results for one hour after. What is stored is numbers and names:
 
 - for each model call, when it was made, which model, how many tokens, what it cost, and which run and key, kept for 13 months;
-- for each key, its name, daily limit, the date it was made or revoked, and a hash of it;
+- for each key, its name, daily limit, the date it was made or revoked, when it was last used, a hash of it, and its first six characters after `ctya_`;
 - an audit entry when a key is made or revoked.
 
 The answers also land in your own client's conversation, which your client keeps and uses as it does any other tool result.
