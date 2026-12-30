@@ -4,11 +4,15 @@
 
 ## API
 
-- Cortya API reference as plain text, with how to use it from an assistant: https://cortya.com/docs/api.md
-- The same as a web page: https://cortya.com/docs/api/
-- REST endpoints, with curl examples: https://cortya.com/docs/api.md (section "REST")
+- Every API page in one file: https://cortya.com/llms-full.txt
+- Overview, quickstart, keys, limits and data handling: https://cortya.com/docs/api.md (as a web page: https://cortya.com/docs/api/)
+- Using Cortya from an assistant: MCP tools, slash commands, hanging up: https://cortya.com/docs/api/assistants.md
+- REST calls and errors, with curl, Python and TypeScript examples: https://cortya.com/docs/api/rest.md
+- The built-in teams, with measured cost and time: https://cortya.com/docs/api/teams.md
+- Your own teams and roles: https://cortya.com/docs/api/your-own-team.md
+- Modes, rivalry, depth, and what a run sets aside: https://cortya.com/docs/api/modes-and-depth.md
 - OpenAPI description of the REST API: https://cortya.com/docs/api/openapi.json
-- Built-in teams available now: product and exec. You can also save your own teams and roles over REST (section "Your own teams and roles" of the reference). The other 12 built-in teams are coming: https://cortya.com/teams/
+- Built-in teams available now: product and exec. You can also save your own teams and roles over REST. The other 12 built-in teams are coming: https://cortya.com/teams/
 - Security, data handling and reporting: https://cortya.com/security/
 
 ## Desktop app

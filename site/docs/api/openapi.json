@@ -19,11 +19,21 @@
           "200": {
             "description": "It is up.",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
                 },
-                "example": "ok"
+                "example": {
+                  "status": "ok"
+                }
               }
             }
           }
@@ -1653,7 +1663,7 @@
               "integer",
               "null"
             ],
-            "description": "Null when unknown. For daily limits it counts to 00:00 UTC."
+            "description": "Null when unknown. For a daily limit that is spent it counts to 00:00 UTC; for one that is only held by runs still going it is 60."
           }
         },
         "required": [
