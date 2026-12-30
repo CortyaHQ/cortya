@@ -6,8 +6,8 @@ These are the built-in teams available now. Both are `deliberate` at `standard` 
 
 | Team | For | Seats (role ids) | Chair | Measured |
 |---|---|---|---|---|
-| [`product`](https://cortya.com/docs/api/teams/product/) | Decides what to build, how far to take it, and whether it is ready to ship. | `senior-software-engineer`, `product-manager`, `ux-designer`, `qa-engineer` | `cto` | 3 runs each cost $0.18 to $0.23 and took 62 to 149 seconds |
-| [`exec`](https://cortya.com/docs/api/teams/exec/) | Weighs a business decision by its purpose, systems, daily work, technology, and money. | `cio`, `coo`, `cto`, `cfo` | `ceo` | 3 runs each cost $0.22 to $0.27 and took 69 to 117 seconds |
+| [`product`](https://cortya.com/docs/api/teams/product/) | Decides what to build, how far to take it, and whether it is ready to ship. | `senior-software-engineer`, `product-manager`, `ux-designer`, `qa-engineer` | `cto` | 3 runs each cost $0.28 to $0.35 and took 62 to 149 seconds |
+| [`exec`](https://cortya.com/docs/api/teams/exec/) | Weighs a business decision by its purpose, systems, daily work, technology, and money. | `cio`, `coo`, `cto`, `cfo` | `ceo` | 3 runs each cost $0.34 to $0.42 and took 69 to 117 seconds |
 
 The other 12 built-in teams are coming and cannot be run yet: [the list](https://cortya.com/teams/). You can also save [your own teams and roles](https://cortya.com/docs/api/your-own-team/).
 

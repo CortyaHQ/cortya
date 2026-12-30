@@ -46,7 +46,7 @@ From a program, start with [the first run over REST](https://cortya.com/docs/api
 Every request carries one header: `Authorization: Bearer <key>`. A key starts with `ctya_`.
 
 1. Sign in at the console and open `/account/keys`. If you signed in more than 15 minutes ago, you are asked to sign in again.
-2. Give the key a name, a daily spending limit from $0.10 to $15, and, if you want one, an expiry of 7, 30, 90 or 365 days. Without an expiry it works until you revoke it.
+2. Give the key a name, a daily spending limit from $0.10 to $25, and, if you want one, an expiry of 7, 30, 90 or 365 days. Without an expiry it works until you revoke it.
 3. Copy the key. It is shown once. You may have 10 keys that are not revoked. Only a hash of it and its first six characters after `ctya_` are kept, so if you lose it, revoke it and make another.
 
 On the same page, **Edit** changes a key's name and daily limit (it needs a sign-in from the last 15 minutes); the new limit counts from the next run. A revoked key can be taken off the list with **Remove from list**: it is only hidden, and what it spent stays in your history.
@@ -64,9 +64,9 @@ Do not put a key in a file you commit or share. To revoke one, press **Revoke** 
 | Question and context together | 30,000 characters |
 | Request body | 512 KiB, sent within 15 seconds |
 | Answer from one model call | At most 2,048 output tokens (some models may use more for reasoning) |
-| One run | $5 |
-| One person, one day, app and API together | $15: past this no new run starts |
-| One key, one day | The limit you gave it, $0.10 to $15 |
+| One run | $8 |
+| One person, one day, app and API together | $25: past this no new run starts |
+| One key, one day | The limit you gave it, $0.10 to $25 |
 | Keys | 10 that are not revoked |
 | Your own teams and roles | 50 of each |
 | Requests | 60 a minute and 6 calls under way, per person, all keys and MCP and REST together |
@@ -75,13 +75,15 @@ Do not put a key in a file you commit or share. To revoke one, press **Revoke** 
 | Your deliberates | Two at once, working or waiting, all keys together |
 | Length of a run | Stopped after 30 minutes of work |
 
+All amounts are dollars of your balance: you get as much balance as you pay for, and each run has a price.
+
 Days end at 00:00 UTC. The service has limits of its own: when it is busy or at capacity, a run is refused or waits, and the error says when to try again. Your plan balance also applies. When a run starts it sets aside the most it could cost and gives back what it does not use, so money held by a run that is still working counts as spent. If only held money is in the way of a new run, the error says so and `retry_after_seconds` is 60; if the day is really spent, it counts to 00:00 UTC. [What a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside) has figures.
 
 ## Runs, spend and notices
 
 [console.cortya.com/account/runs](https://console.cortya.com/account/runs) lists your runs, newest first: when, which key, team, mode, rivalry, depth, how it ended and what it cost. It also shows what each key was charged today and this month (UTC), and what is held for work still going. A CSV file of the same list is offered there, covering up to 13 months and at most 5,000 runs. Neither the page nor the file has any question or answer.
 
-The runs page, the keys page, the `status` tool and `GET /v1/status` warn when your plan has less than $4.00 left, or 20% or less of a key's day is left. No email is sent.
+The runs page, the keys page, the `status` tool and `GET /v1/status` warn when your plan has less than $6.25 left, or 20% or less of a key's day is left. No email is sent.
 
 ## Models
 
@@ -112,6 +114,7 @@ Do not send secrets. Text that looks as if it holds one is refused before anythi
 
 | Date | Change |
 |---|---|
+| 2026-12-30 | Balance is what you pay: $10 adds $10, and each run has a price. Earlier balances were raised to match. New limits: $8 a run, $25 a day for a person, up to $25 a day for a key (limits you already set stay). The low balance notice starts under $6.25. |
 | 2026-12-29 | Keys can expire and be replaced. A Connect page in the console. The secret check catches more. |
 | 2026-12-29 | MCP revision `2026-07-28`, where hanging up cancels the run. At most two deliberates at once for one person. A limit filled only by held money says to retry in 60 seconds. |
 | 2026-12-29 | Your own teams and roles over REST; the runs and spend page with CSV; key editing; low balance notice. |

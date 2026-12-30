@@ -19,18 +19,18 @@ How many rounds of revision there are: `quick`, `standard` or `thorough`. Withou
 
 ## What a run sets aside
 
-A run sets aside the most it could cost, and gives back what it does not use. This is not what it costs: the [Teams](https://cortya.com/docs/api/teams/) page has costs we measured, which are far lower. But a run is refused when your balance, or what is left of a daily limit, is below it, and no run may set aside more than $5.
+A run sets aside the most it could cost, and gives back what it does not use. This is not what it costs: the [Teams](https://cortya.com/docs/api/teams/) page has costs we measured, which are far lower. But a run is refused when your balance, or what is left of a daily limit, is below it, and no run may set aside more than $8.
 
-What `dry_run` answered for `deliberate` on 2026-12-29, for a question of 30 characters and for one of 30,000 (plain ASCII). Without a team and without a chair role:
+Based on what `dry_run` answered for `deliberate` on 2026-12-29, converted to the prices of 2026-12-30, for a question of 30 characters and for one of 30,000 (plain ASCII). Without a team and without a chair role:
 
 | Seats | `quick` | `standard` | `thorough` |
 |---|---|---|---|
-| 2 | $0.39 to $0.63 | $1.43 to $1.94 | $3.22 to $4.72 |
-| 3 | $0.50 to $0.78 | $2.19 to $2.88 | $4.52; refused when long |
-| 4 | $0.63 to $0.96 | $3.04 to $3.90 | Refused |
-| 5 | $0.78 to $1.12 | $3.98 to $4.81 | Refused |
-| `product` (4) | $0.67 to $0.99 | $3.15 to $3.96 | Refused |
-| `exec` (4) | $0.67 to $1.00 | $3.17 to $3.97 | Refused |
+| 2 | $0.60 to $0.97 | $2.20 to $2.98 | $4.95 to $7.26 |
+| 3 | $0.77 to $1.20 | $3.37 to $4.43 | $6.95; refused when long |
+| 4 | $0.97 to $1.48 | $4.68 to $6.00 | Refused |
+| 5 | $1.20 to $1.72 | $6.12 to $7.40 | Refused |
+| `product` (4) | $1.03 to $1.52 | $4.85 to $6.09 | Refused |
+| `exec` (4) | $1.03 to $1.54 | $4.88 to $6.11 | Refused |
 
 So `thorough` does not fit teams of four or five. Refused means `run_too_large`, before anything is sent or charged. Prices can change: use [`dry_run`](https://cortya.com/docs/api/rest/#see-what-a-run-would-set-aside) for your own question.
 

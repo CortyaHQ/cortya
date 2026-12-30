@@ -28,7 +28,7 @@ The good one gives the choice, the limits and the facts. The team sees only what
 
 ## What it cost and how long it took
 
-3 runs each cost $0.22 to $0.27 and took 69 to 117 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+3 runs each cost $0.34 to $0.42 and took 69 to 117 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
 
 ## Ask it
 

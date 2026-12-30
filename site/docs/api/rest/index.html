@@ -414,7 +414,7 @@ console.log(&quot;Cost in dollars:&quot;, run.cost_usd);</pre><button class="cop
   &quot;created_at&quot;: &quot;2026-12-29T12:00:00.000000000Z&quot;,
   &quot;finished_at&quot;: null,
   &quot;cost_usd&quot;: 0.0,
-  &quot;held_usd&quot;: 3.151384,
+  &quot;held_usd&quot;: 4.848284,
   &quot;result_available&quot;: false,
   &quot;verdict&quot;: null,
   &quot;claims&quot;: [],
@@ -438,7 +438,7 @@ console.log(&quot;Cost in dollars:&quot;, run.cost_usd);</pre><button class="cop
   -d &#39;{&quot;question&quot;:&quot;Is this release ready to ship?&quot;,&quot;team&quot;:&quot;product&quot;,&quot;dry_run&quot;:true}&#39;</pre><button class="copy" type="button" data-copy-from="doc-code-7" aria-label="Copy sh command">Copy</button></div>
 <p>Example response (made up and shortened to one seat):</p>
 <div class="codeblock"><span class="cap">json</span><pre id="doc-code-8">{
-  &quot;max_hold_usd&quot;: 3.151384,
+  &quot;max_hold_usd&quot;: 4.848284,
   &quot;would_start&quot;: true,
   &quot;error&quot;: null,
   &quot;seats&quot;: [
@@ -471,8 +471,8 @@ console.log(&quot;Cost in dollars:&quot;, run.cost_usd);</pre><button class="cop
   &quot;depth&quot;: &quot;standard&quot;,
   &quot;created_at&quot;: &quot;2026-12-29T12:00:00.000000000Z&quot;,
   &quot;finished_at&quot;: &quot;2026-12-29T12:01:08.000000000Z&quot;,
-  &quot;cost_usd&quot;: 0.17351,
-  &quot;held_usd&quot;: 3.151384,
+  &quot;cost_usd&quot;: 0.266939,
+  &quot;held_usd&quot;: 4.848284,
   &quot;result_available&quot;: true,
   &quot;verdict&quot;: {
     &quot;accepted&quot;: &quot;Use a hosted identity service and do not build login in-house. Choose a mainstream ...&quot;,
@@ -561,7 +561,7 @@ console.log(&quot;Cost in dollars:&quot;, run.cost_usd);</pre><button class="cop
 <div class="codeblock"><span class="cap">sh</span><pre id="doc-code-13">curl -sS -X POST https://api.cortya.com/v1/runs/$RUN_ID/cancel \
   -H &quot;Authorization: Bearer $CORTYA_API_KEY&quot;</pre><button class="copy" type="button" data-copy-from="doc-code-13" aria-label="Copy sh command">Copy</button></div>
 <p>Example response (made up, showing only some of the fields):</p>
-<div class="codeblock"><span class="cap">json</span><pre id="doc-code-14">{ &quot;run_id&quot;: &quot;6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10&quot;, &quot;status&quot;: &quot;cancelled&quot;, &quot;cost_usd&quot;: 0.04, &quot;error&quot;: null }</pre><button class="copy" type="button" data-copy-from="doc-code-14" aria-label="Copy json command">Copy</button></div>
+<div class="codeblock"><span class="cap">json</span><pre id="doc-code-14">{ &quot;run_id&quot;: &quot;6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10&quot;, &quot;status&quot;: &quot;cancelled&quot;, &quot;cost_usd&quot;: 0.06, &quot;error&quot;: null }</pre><button class="copy" type="button" data-copy-from="doc-code-14" aria-label="Copy json command">Copy</button></div>
 <h2 id="status">Status</h2>
 <p>Costs nothing and answers 6 times a minute.</p>
 <div class="codeblock"><span class="cap">sh</span><pre id="doc-code-15">curl -sS https://api.cortya.com/v1/status \
@@ -570,18 +570,18 @@ console.log(&quot;Cost in dollars:&quot;, run.cost_usd);</pre><button class="cop
 <div class="codeblock"><span class="cap">json</span><pre id="doc-code-16">{
   &quot;service_on&quot;: true,
   &quot;account_set_up&quot;: true,
-  &quot;may_hold_usd&quot;: 5.0,
-  &quot;key_left_today_usd&quot;: 9.79,
-  &quot;key_day_limit_usd&quot;: 10.0,
-  &quot;person_left_today_usd&quot;: 14.79,
-  &quot;person_day_limit_usd&quot;: 15.0,
+  &quot;may_hold_usd&quot;: 8.0,
+  &quot;key_left_today_usd&quot;: 24.79,
+  &quot;key_day_limit_usd&quot;: 25.0,
+  &quot;person_left_today_usd&quot;: 24.79,
+  &quot;person_day_limit_usd&quot;: 25.0,
   &quot;plan_balance_usd&quot;: 15.29,
-  &quot;run_max_usd&quot;: 5.0,
+  &quot;run_max_usd&quot;: 8.0,
   &quot;service_limit_is_tightest&quot;: false,
   &quot;runs&quot;: [{ &quot;run_id&quot;: &quot;6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10&quot;, &quot;stage&quot;: &quot;finished&quot; }],
   &quot;notices&quot;: []
 }</pre><button class="copy" type="button" data-copy-from="doc-code-16" aria-label="Copy json command">Copy</button></div>
-<p><code>may_hold_usd</code> is the most a run started now may set aside. <code>notices</code> is a list of <code>{code, message}</code>: <code>low_balance</code> when your plan has less than $4.00 left, and <code>key_limit_near</code> when 20% or less of this key&#39;s day is left.</p>
+<p><code>may_hold_usd</code> is the most a run started now may set aside. <code>notices</code> is a list of <code>{code, message}</code>: <code>low_balance</code> when your plan has less than $6.25 left, and <code>key_limit_near</code> when 20% or less of this key&#39;s day is left.</p>
 <h2 id="health-check">Health check</h2>
 <div class="codeblock"><span class="cap">sh</span><pre id="doc-code-17">curl -sS https://api.cortya.com/healthz</pre><button class="copy" type="button" data-copy-from="doc-code-17" aria-label="Copy sh command">Copy</button></div>
 <p>Example response:</p>
@@ -592,7 +592,7 @@ console.log(&quot;Cost in dollars:&quot;, run.cost_usd);</pre><button class="cop
 <div class="codeblock"><span class="cap">json</span><pre id="doc-code-19">{
   &quot;error&quot;: {
     &quot;code&quot;: &quot;key_daily_limit&quot;,
-    &quot;message&quot;: &quot;Not started, and nothing was charged: this run could cost up to $2.40 and would pass this key&#39;s daily limit of $1.00.&quot;,
+    &quot;message&quot;: &quot;Not started, and nothing was charged: this run could cost up to $3.69 and would pass this key&#39;s daily limit of $1.00.&quot;,
     &quot;retry&quot;: true,
     &quot;retry_after_seconds&quot;: 43200
   }

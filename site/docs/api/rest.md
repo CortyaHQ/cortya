@@ -207,7 +207,7 @@ Example response (`202`, made up):
   "created_at": "2026-12-29T12:00:00.000000000Z",
   "finished_at": null,
   "cost_usd": 0.0,
-  "held_usd": 3.151384,
+  "held_usd": 4.848284,
   "result_available": false,
   "verdict": null,
   "claims": [],
@@ -246,7 +246,7 @@ Example response (made up and shortened to one seat):
 
 ```json
 {
-  "max_hold_usd": 3.151384,
+  "max_hold_usd": 4.848284,
   "would_start": true,
   "error": null,
   "seats": [
@@ -289,8 +289,8 @@ Example response (a Product team run on an invented question, shortened: long te
   "depth": "standard",
   "created_at": "2026-12-29T12:00:00.000000000Z",
   "finished_at": "2026-12-29T12:01:08.000000000Z",
-  "cost_usd": 0.17351,
-  "held_usd": 3.151384,
+  "cost_usd": 0.266939,
+  "held_usd": 4.848284,
   "result_available": true,
   "verdict": {
     "accepted": "Use a hosted identity service and do not build login in-house. Choose a mainstream ...",
@@ -410,7 +410,7 @@ curl -sS -X POST https://api.cortya.com/v1/runs/$RUN_ID/cancel \
 Example response (made up, showing only some of the fields):
 
 ```json
-{ "run_id": "6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10", "status": "cancelled", "cost_usd": 0.04, "error": null }
+{ "run_id": "6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10", "status": "cancelled", "cost_usd": 0.06, "error": null }
 ```
 
 ## Status
@@ -428,20 +428,20 @@ Example response (made up):
 {
   "service_on": true,
   "account_set_up": true,
-  "may_hold_usd": 5.0,
-  "key_left_today_usd": 9.79,
-  "key_day_limit_usd": 10.0,
-  "person_left_today_usd": 14.79,
-  "person_day_limit_usd": 15.0,
+  "may_hold_usd": 8.0,
+  "key_left_today_usd": 24.79,
+  "key_day_limit_usd": 25.0,
+  "person_left_today_usd": 24.79,
+  "person_day_limit_usd": 25.0,
   "plan_balance_usd": 15.29,
-  "run_max_usd": 5.0,
+  "run_max_usd": 8.0,
   "service_limit_is_tightest": false,
   "runs": [{ "run_id": "6f1c2a9e-8b4d-4c57-9a31-2f6e0d7b5a10", "stage": "finished" }],
   "notices": []
 }
 ```
 
-`may_hold_usd` is the most a run started now may set aside. `notices` is a list of `{code, message}`: `low_balance` when your plan has less than $4.00 left, and `key_limit_near` when 20% or less of this key's day is left.
+`may_hold_usd` is the most a run started now may set aside. `notices` is a list of `{code, message}`: `low_balance` when your plan has less than $6.25 left, and `key_limit_near` when 20% or less of this key's day is left.
 
 ## Health check
 
@@ -465,7 +465,7 @@ Example response (made up):
 {
   "error": {
     "code": "key_daily_limit",
-    "message": "Not started, and nothing was charged: this run could cost up to $2.40 and would pass this key's daily limit of $1.00.",
+    "message": "Not started, and nothing was charged: this run could cost up to $3.69 and would pass this key's daily limit of $1.00.",
     "retry": true,
     "retry_after_seconds": 43200
   }
