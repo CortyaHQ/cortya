@@ -11,7 +11,7 @@ The Cortya API lets Claude Code, another MCP client, or your own program put a q
 | MCP | `https://api.cortya.com/mcp`, Streamable HTTP. See [Cortya from your assistant](https://cortya.com/docs/api/assistants/) |
 | MCP revisions | `2026-07-28`, `2025-11-25` and `2025-06-18` |
 | Sign-in | An API key as a bearer token in the `Authorization` header, for both |
-| Teams | Built in: `product` and `exec`. The other 12 are coming. You can also save your own |
+| Teams | Built in: [10 teams](https://cortya.com/docs/api/teams/), from `product` and `exec` to `debug` and `writing`. Another 4 are coming. You can also save your own |
 
 ## The pages
 
@@ -121,6 +121,7 @@ If models decline a question, so that a run reaches no conclusion, the run is `d
 
 | Date | Change |
 |---|---|
+| 2026-12-30 | Eight more built-in teams: `debug`, `review`, `writing`, `marketing`, `career`, `security`, `research` and `sales`. Each has a slash command. |
 | 2026-12-30 | The secret check says where it found something, and can be turned off for one API key in the console; it is on by default. A run that models decline says so, in the new `declined` field. More than one deliberate can be at work at once. |
 | 2026-12-30 | Balance is what you pay: $10 adds $10, and each run has a price. Earlier balances were raised to match. New limits: $8 a run, $25 a day for a person, up to $25 a day for a key (limits you already set stay). The low balance notice starts under $6.25. |
 | 2026-12-29 | Keys can expire and be replaced. A Connect page in the console. The secret check catches more. |

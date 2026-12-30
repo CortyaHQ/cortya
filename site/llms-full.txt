@@ -19,7 +19,7 @@ The Cortya API lets Claude Code, another MCP client, or your own program put a q
 | MCP | `https://api.cortya.com/mcp`, Streamable HTTP. See [Cortya from your assistant](https://cortya.com/docs/api/assistants/) |
 | MCP revisions | `2026-07-28`, `2025-11-25` and `2025-06-18` |
 | Sign-in | An API key as a bearer token in the `Authorization` header, for both |
-| Teams | Built in: `product` and `exec`. The other 12 are coming. You can also save your own |
+| Teams | Built in: [10 teams](https://cortya.com/docs/api/teams/), from `product` and `exec` to `debug` and `writing`. Another 4 are coming. You can also save your own |
 
 ## The pages
 
@@ -129,6 +129,7 @@ If models decline a question, so that a run reaches no conclusion, the run is `d
 
 | Date | Change |
 |---|---|
+| 2026-12-30 | Eight more built-in teams: `debug`, `review`, `writing`, `marketing`, `career`, `security`, `research` and `sales`. Each has a slash command. |
 | 2026-12-30 | The secret check says where it found something, and can be turned off for one API key in the console; it is on by default. A run that models decline says so, in the new `declined` field. More than one deliberate can be at work at once. |
 | 2026-12-30 | Balance is what you pay: $10 adds $10, and each run has a price. Earlier balances were raised to match. New limits: $8 a run, $25 a day for a person, up to $25 a day for a key (limits you already set stay). The low balance notice starts under $6.25. |
 | 2026-12-29 | Keys can expire and be replaced. A Connect page in the console. The secret check catches more. |
@@ -148,7 +149,7 @@ How Claude Code, or another MCP client, uses Cortya. Private testing: a key work
 ## If you are an AI assistant
 
 - Use `ask` for a few answers side by side. Use `deliberate` when a verdict after voting on each other's claims is worth waiting minutes and paying more.
-- `list_teams` gives the teams. Pass a team's id to `deliberate` as `team` when its roles fit the question: `product` for what to build and whether to ship it, `exec` for a business decision. For anything else, leave `team` out or use a team the person saved.
+- `list_teams` gives the teams. Pass a team's id to `deliberate` as `team` when its roles fit the question: `product` for what to build and whether to ship it, `exec` for a business decision, `debug` for a fault or a failed deploy, `review` for a change or design about to be merged, `writing` for a text that has to work for its reader, `marketing` for positioning or a launch, `career` for a job, an offer or a talk at work, `security` for a design that handles accounts, secrets or personal data, `research` for comparing options and what is established, and `sales` for a deal or a difficult customer. For anything else, leave `team` out or use a team the person saved.
 - The models see only `question` and `context`. Put the code, facts and constraints needed to answer in `context`, and leave secrets out.
 - Send the person's whole question. If a slash command gave you only its first word, take the question from the conversation, or ask.
 - Each `ask` and `deliberate` run costs money. `status`, `get_run` and `list_teams` do not.
@@ -213,6 +214,14 @@ Claude Code shows these. Type your question after the command.
 |---|---|
 | `/mcp__cortya__product_team` | Asks the Product team |
 | `/mcp__cortya__exec_team` | Asks the Exec team |
+| `/mcp__cortya__debug_team` | Asks the Debug and Incident team |
+| `/mcp__cortya__review_team` | Asks the Code and Design Review team |
+| `/mcp__cortya__writing_team` | Asks the Writing and Editing team |
+| `/mcp__cortya__marketing_team` | Asks the Marketing and Launch team |
+| `/mcp__cortya__career_team` | Asks the Career team |
+| `/mcp__cortya__security_team` | Asks the Security and Privacy team |
+| `/mcp__cortya__research_team` | Asks the Research team |
+| `/mcp__cortya__sales_team` | Asks the Sales and Customer team |
 | `/mcp__cortya__adversarial` | The seats argue against each other, then decide |
 | `/mcp__cortya__rivalry` | The seats compete for the best answer, then decide |
 | `/mcp__cortya__chorus` | Answers side by side, with `ask` |
@@ -838,14 +847,22 @@ Page: https://cortya.com/docs/api/teams/
 
 A team gives each seat a role and has a chair that writes the verdict. Pass its id as `team` to `deliberate` or to `POST /v1/runs`. Private testing: a key works only for an approved account.
 
-These are the built-in teams available now. Both are `deliberate` at `standard` depth and rivalry.
+These are the built-in teams available now. All of them are `deliberate` at `standard` depth and rivalry.
 
 | Team | For | Seats (role ids) | Chair | Measured |
 |---|---|---|---|---|
 | [`product`](https://cortya.com/docs/api/teams/product/) | Decides what to build, how far to take it, and whether it is ready to ship. | `senior-software-engineer`, `product-manager`, `ux-designer`, `qa-engineer` | `cto` | 3 runs each cost $0.28 to $0.35 and took 62 to 149 seconds |
 | [`exec`](https://cortya.com/docs/api/teams/exec/) | Weighs a business decision by its purpose, systems, daily work, technology, and money. | `cio`, `coo`, `cto`, `cfo` | `ceo` | 3 runs each cost $0.34 to $0.42 and took 69 to 117 seconds |
+| [`debug`](https://cortya.com/docs/api/teams/debug/) | Finds the likeliest cause of a fault, the cheapest check that would prove it, and the safest way back. | `senior-software-engineer`, `backend-developer`, `devops-engineer`, `qa-engineer` | `site-reliability-engineer` | 2 runs each cost $0.33 to $0.34 and took 76 to 90 seconds |
+| [`review`](https://cortya.com/docs/api/teams/review/) | Reviews a change or a design before it is merged: what breaks, what is exposed, and what could be simpler. | `security-engineer`, `qa-engineer`, `database-administrator`, `senior-software-engineer` | `software-architect` | 2 runs each cost $0.23 to $0.33 and took 62 to 77 seconds |
+| [`writing`](https://cortya.com/docs/api/teams/writing/) | Makes a text land with its reader: what it is for, how it reads, and which claims it cannot support. | `copywriter`, `technical-writer`, `target-reader`, `fact-checker` | `editor` | 2 runs each cost $0.21 to $0.31 and took 46 to 57 seconds |
+| [`marketing`](https://cortya.com/docs/api/teams/marketing/) | Decides who a launch is for, what it promises, where it runs, and why a buyer would not believe it. | `copywriter`, `product-manager`, `growth-analyst`, `skeptical-buyer` | `marketing-lead` | 2 runs each cost $0.22 to $0.32 and took 62 to 87 seconds |
+| [`career`](https://cortya.com/docs/api/teams/career/) | Helps with an offer, a job search, a review, or a hard conversation at work, from both sides of the table. | `hiring-manager`, `recruiter`, `negotiation-coach`, `candid-peer` | `career-mentor` | 2 runs each cost $0.32 to $0.33 and took 77 to 127 seconds |
+| [`security`](https://cortya.com/docs/api/teams/security/) | Tests your own design for how it could be misused, what data it should not hold, and what to fix first. | `privacy-analyst`, `cloud-architect`, `backend-developer`, `attackers-view` | `security-engineer` | 2 runs each cost $0.25 to $0.36 and took 82 to 174 seconds |
+| [`research`](https://cortya.com/docs/api/teams/research/) | Says what is established, what is disputed, and what would have to be true for each option to be right. | `domain-researcher`, `synthesizer`, `methodologist` | `research-lead` | 2 runs each cost $0.29 to $0.30 and took 96 to 127 seconds |
+| [`sales`](https://cortya.com/docs/api/teams/sales/) | Works through a deal, a renewal or a complaint: what to offer, what to say, and which line would lose the customer. | `account-executive`, `support-lead`, `product-manager`, `unhappy-customer` | `revenue-lead` | 3 runs each cost $0.30 to $0.38 and took 95 to 158 seconds |
 
-The other 12 built-in teams are coming and cannot be run yet: [the list](https://cortya.com/teams/). You can also save [your own teams and roles](https://cortya.com/docs/api/your-own-team/).
+The other 4 built-in teams are coming and cannot be run yet: [the list](https://cortya.com/teams/). You can also save [your own teams and roles](https://cortya.com/docs/api/your-own-team/).
 
 A role is a way for a model to look at a question, not a person, and its answers can be wrong. The API shows a built-in role's title and summary, not its instructions.
 
@@ -866,7 +883,7 @@ curl -sS https://api.cortya.com/v1/runs \
 
 ## Disclaimers
 
-Some teams, `exec` among them, carry a disclaimer. It is part of every result, in `disclaimer` and in the text. Some of a team's roles bring its disclaimer to any other run they are used in.
+Some teams carry a disclaimer: `exec`, `debug`, `career`, `security` and `review`. It is part of every result, in `disclaimer` and in the text. Some of a team's roles bring its disclaimer to any other run they are used in.
 
 ---
 
@@ -900,7 +917,7 @@ The good one gives the choice, the limits and the facts. The team sees only what
 
 ## What it cost and how long it took
 
-3 runs each cost $0.28 to $0.35 and took 62 to 149 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+3 runs each cost $0.28 to $0.35 and took 62 to 149 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry, at the prices of that day. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
 
 ## Ask it
 
@@ -963,7 +980,7 @@ The good one gives the choice, the limits and the facts. The team sees only what
 
 ## What it cost and how long it took
 
-3 runs each cost $0.34 to $0.42 and took 69 to 117 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+3 runs each cost $0.34 to $0.42 and took 69 to 117 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry, at the prices of that day. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
 
 ## Ask it
 
@@ -990,6 +1007,501 @@ curl -sS https://api.cortya.com/v1/runs \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: my-exec-question-1" \
   -d '{"question":"Do we build our own billing or buy it? We have nine months of money left, two engineers who could build it, and 300 customers billed by hand.","team":"exec"}'
+```
+
+---
+
+Page: https://cortya.com/docs/api/teams/debug/
+
+# The Debug and Incident team
+
+Finds the likeliest cause of a fault, the cheapest check that would prove it, and the safest way back.
+
+Private testing: a key works only for an approved account. Id: `debug`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+
+**Every result says:** This team sees only the text you paste. It has not looked at your system, logs or code, and has run nothing. Treat a cause it names as a theory to test, and check each step before you run it.
+
+## Who is in it
+
+| Seat | Role | What it does |
+|---|---|---|
+| 1 | Senior Software Engineer (`senior-software-engineer`) | Designs and delivers complex features end to end and raises code quality through review. |
+| 2 | Backend Developer (`backend-developer`) | Builds reliable services, APIs, and data access, and protects contracts that others depend on. |
+| 3 | DevOps Engineer (`devops-engineer`) | Builds delivery pipelines, environments, and infrastructure so changes ship safely and repeatably. |
+| 4 | QA Engineer (`qa-engineer`) | Plans risk-based testing, writes clear bug reports, and gives an honest go or no-go before release. |
+| Chair | Site Reliability Engineer (`site-reliability-engineer`) | Keeps services dependable through SLOs, calm incident response, and blameless learning. |
+
+A role is a way for a model to look at a question, not a person, and its answers can be wrong.
+
+## What to ask
+
+**A good question:** Requests time out for about ten minutes after each deploy, then recover. Here are the log lines and the deploy steps. What is the likeliest cause and the cheapest check?
+
+**A poor question:** Why is my app slow?
+
+The good one gives the choice, the limits and the facts. The team sees only what you send it.
+
+## What it cost and how long it took
+
+2 runs each cost $0.33 to $0.34 and took 76 to 90 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry, at the prices of that day. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+
+## Ask it
+
+In Claude Code, with your question after the command:
+
+```text
+/mcp__cortya__debug_team
+```
+
+Over REST, first what it would set aside, which is free:
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"Requests time out for about ten minutes after each deploy, then recover. Here are the log lines and the deploy steps. What is the likeliest cause and the cheapest check?","team":"debug","dry_run":true}'
+```
+
+Then the run, which **spends money**. Read its result with [`GET /v1/runs/{id}`](https://cortya.com/docs/api/rest/#get-a-run).
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-debug-question-1" \
+  -d '{"question":"Requests time out for about ten minutes after each deploy, then recover. Here are the log lines and the deploy steps. What is the likeliest cause and the cheapest check?","team":"debug"}'
+```
+
+---
+
+Page: https://cortya.com/docs/api/teams/review/
+
+# The Code and Design Review team
+
+Reviews a change or a design before it is merged: what breaks, what is exposed, and what could be simpler.
+
+Private testing: a key works only for an approved account. Id: `review`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+
+**Every result says:** This is AI opinion on the text you gave. It is not an audit, a penetration test, a certification or a sign-off, and nothing was run. A person must still review the change before it is merged.
+
+## Who is in it
+
+| Seat | Role | What it does |
+|---|---|---|
+| 1 | Security Engineer (`security-engineer`) | Finds and reduces security risk through threat thinking, secure design, and proportionate controls. |
+| 2 | QA Engineer (`qa-engineer`) | Plans risk-based testing, writes clear bug reports, and gives an honest go or no-go before release. |
+| 3 | Database Administrator (`database-administrator`) | Keeps databases healthy, fast, recoverable, and locked down, with rehearsed migrations and verified backups. |
+| 4 | Senior Software Engineer (`senior-software-engineer`) | Designs and delivers complex features end to end and raises code quality through review. |
+| Chair | Software Architect (`software-architect`) | Designs system structure, weighs trade-offs, and records decisions so the build stays coherent. |
+
+A role is a way for a model to look at a question, not a person, and its answers can be wrong.
+
+## What to ask
+
+**A good question:** Here is the migration and the code that uses it. What breaks under load or on rollback, and what would you change before we merge?
+
+**A poor question:** Is this code good?
+
+The good one gives the choice, the limits and the facts. The team sees only what you send it.
+
+## What it cost and how long it took
+
+2 runs each cost $0.23 to $0.33 and took 62 to 77 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry, at the prices of that day. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+
+## Ask it
+
+In Claude Code, with your question after the command:
+
+```text
+/mcp__cortya__review_team
+```
+
+Over REST, first what it would set aside, which is free:
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"Here is the migration and the code that uses it. What breaks under load or on rollback, and what would you change before we merge?","team":"review","dry_run":true}'
+```
+
+Then the run, which **spends money**. Read its result with [`GET /v1/runs/{id}`](https://cortya.com/docs/api/rest/#get-a-run).
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-review-question-1" \
+  -d '{"question":"Here is the migration and the code that uses it. What breaks under load or on rollback, and what would you change before we merge?","team":"review"}'
+```
+
+---
+
+Page: https://cortya.com/docs/api/teams/writing/
+
+# The Writing and Editing team
+
+Makes a text land with its reader: what it is for, how it reads, and which claims it cannot support.
+
+Private testing: a key works only for an approved account. Id: `writing`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+
+## Who is in it
+
+| Seat | Role | What it does |
+|---|---|---|
+| 1 | Copywriter (`copywriter`) | Writes clear, persuasive copy for ads, pages, and email, drafting variants and never inventing claims. |
+| 2 | Technical Writer (`technical-writer`) | Writes clear, accurate documentation and release notes for the people who will read them. |
+| 3 | Target Reader (`target-reader`) | Reads as the person the text is meant for, and reports where they stop, doubt, or misread. |
+| 4 | Fact Checker (`fact-checker`) | Marks every claim a text cannot support from what was given, and says what would support it. |
+| Chair | Editor (`editor`) | Decides what a piece of writing is for, what stays in it, and what is cut. |
+
+A role is a way for a model to look at a question, not a person, and its answers can be wrong.
+
+## What to ask
+
+**A good question:** This is our price-change email to 900 small customers. Where will they stop reading or get angry? Rewrite those lines.
+
+**A poor question:** Can you make this sound better?
+
+The good one gives the choice, the limits and the facts. The team sees only what you send it.
+
+## What it cost and how long it took
+
+2 runs each cost $0.21 to $0.31 and took 46 to 57 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry, at the prices of that day. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+
+## Ask it
+
+In Claude Code, with your question after the command:
+
+```text
+/mcp__cortya__writing_team
+```
+
+Over REST, first what it would set aside, which is free:
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"This is our price-change email to 900 small customers. Where will they stop reading or get angry? Rewrite those lines.","team":"writing","dry_run":true}'
+```
+
+Then the run, which **spends money**. Read its result with [`GET /v1/runs/{id}`](https://cortya.com/docs/api/rest/#get-a-run).
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-writing-question-1" \
+  -d '{"question":"This is our price-change email to 900 small customers. Where will they stop reading or get angry? Rewrite those lines.","team":"writing"}'
+```
+
+---
+
+Page: https://cortya.com/docs/api/teams/marketing/
+
+# The Marketing and Launch team
+
+Decides who a launch is for, what it promises, where it runs, and why a buyer would not believe it.
+
+Private testing: a key works only for an approved account. Id: `marketing`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+
+## Who is in it
+
+| Seat | Role | What it does |
+|---|---|---|
+| 1 | Copywriter (`copywriter`) | Writes clear, persuasive copy for ads, pages, and email, drafting variants and never inventing claims. |
+| 2 | Product Manager (`product-manager`) | Turns needs into clear specs, priorities, and measurable outcomes the team can deliver. |
+| 3 | Growth Analyst (`growth-analyst`) | Works out where buyers would come from, what each one costs, and how to tell if it worked. |
+| 4 | Skeptical Buyer (`skeptical-buyer`) | Plays the buyer who has been burned before, and says which promise they do not believe and why. |
+| Chair | Marketing Lead (`marketing-lead`) | Chooses who a launch is for, the one promise it makes, and what it deliberately leaves unsaid. |
+
+A role is a way for a model to look at a question, not a person, and its answers can be wrong.
+
+## What to ask
+
+**A good question:** Here are three promises for our landing page, with what the product does today. Which one would a buyer believe, and why not the others?
+
+**A poor question:** How do we go viral?
+
+The good one gives the choice, the limits and the facts. The team sees only what you send it.
+
+## What it cost and how long it took
+
+2 runs each cost $0.22 to $0.32 and took 62 to 87 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry, at the prices of that day. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+
+## Ask it
+
+In Claude Code, with your question after the command:
+
+```text
+/mcp__cortya__marketing_team
+```
+
+Over REST, first what it would set aside, which is free:
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"Here are three promises for our landing page, with what the product does today. Which one would a buyer believe, and why not the others?","team":"marketing","dry_run":true}'
+```
+
+Then the run, which **spends money**. Read its result with [`GET /v1/runs/{id}`](https://cortya.com/docs/api/rest/#get-a-run).
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-marketing-question-1" \
+  -d '{"question":"Here are three promises for our landing page, with what the product does today. Which one would a buyer believe, and why not the others?","team":"marketing"}'
+```
+
+---
+
+Page: https://cortya.com/docs/api/teams/career/
+
+# The Career team
+
+Helps with an offer, a job search, a review, or a hard conversation at work, from both sides of the table.
+
+Private testing: a key works only for an approved account. Id: `career`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+
+**Every result says:** This is AI opinion, not legal or HR advice. It promises no result in hiring, pay or promotion. For a contract, a complaint or a dismissal, ask a lawyer or your HR contact.
+
+## Who is in it
+
+| Seat | Role | What it does |
+|---|---|---|
+| 1 | Hiring Manager (`hiring-manager`) | Says how the person on the other side of the table reads a case, and what evidence is thin. |
+| 2 | Recruiter (`recruiter`) | Shows how the search itself works: where openings come from, who to approach, and what to do next. |
+| 3 | Negotiation Coach (`negotiation-coach`) | Prepares the ask: what to request, in what words, what to trade, and when to stop. |
+| 4 | Candid Peer (`candid-peer`) | Says what a friend in the same line of work would say in private, and names the story that does not hold. |
+| Chair | Career Mentor (`career-mentor`) | Helps a person see which choice fits the working life they want, and which doors it opens or shuts. |
+
+A role is a way for a model to look at a question, not a person, and its answers can be wrong.
+
+## What to ask
+
+**A good question:** I have been offered the team lead role with a 6 percent raise. I like building things and dislike meetings. Do I take it, and what do I ask for?
+
+**A poor question:** Will I get the job?
+
+The good one gives the choice, the limits and the facts. The team sees only what you send it.
+
+## What it cost and how long it took
+
+2 runs each cost $0.32 to $0.33 and took 77 to 127 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry, at the prices of that day. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+
+## Ask it
+
+In Claude Code, with your question after the command:
+
+```text
+/mcp__cortya__career_team
+```
+
+Over REST, first what it would set aside, which is free:
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"I have been offered the team lead role with a 6 percent raise. I like building things and dislike meetings. Do I take it, and what do I ask for?","team":"career","dry_run":true}'
+```
+
+Then the run, which **spends money**. Read its result with [`GET /v1/runs/{id}`](https://cortya.com/docs/api/rest/#get-a-run).
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-career-question-1" \
+  -d '{"question":"I have been offered the team lead role with a 6 percent raise. I like building things and dislike meetings. Do I take it, and what do I ask for?","team":"career"}'
+```
+
+---
+
+Page: https://cortya.com/docs/api/teams/security/
+
+# The Security and Privacy team
+
+Tests your own design for how it could be misused, what data it should not hold, and what to fix first.
+
+Private testing: a key works only for an approved account. Id: `security`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+
+**Every result says:** This is AI opinion on what you described. It is not an audit, a penetration test, a certification or a sign-off, and no system was tested. Ask only about systems that are yours or that you may test.
+
+## Who is in it
+
+| Seat | Role | What it does |
+|---|---|---|
+| 1 | Privacy Analyst (`privacy-analyst`) | Follows personal data from the person it describes to its deletion, and asks whether it is needed at all. |
+| 2 | Cloud Architect (`cloud-architect`) | Designs cloud systems by weighing cost, security, resilience, and lock-in, and writing down the trade-offs. |
+| 3 | Backend Developer (`backend-developer`) | Builds reliable services, APIs, and data access, and protects contracts that others depend on. |
+| 4 | Attacker's View (`attackers-view`) | Thinks like someone trying to misuse your own system, and shows the shortest path to real damage. |
+| Chair | Security Engineer (`security-engineer`) | Finds and reduces security risk through threat thinking, secure design, and proportionate controls. |
+
+A role is a way for a model to look at a question, not a person, and its answers can be wrong.
+
+## What to ask
+
+**A good question:** This is how our app issues API keys and what a key can do. What is the worst a leaked key allows, and what do we change first?
+
+**A poor question:** Is my website secure?
+
+The good one gives the choice, the limits and the facts. The team sees only what you send it.
+
+## What it cost and how long it took
+
+2 runs each cost $0.25 to $0.36 and took 82 to 174 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry, at the prices of that day. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+
+## Ask it
+
+In Claude Code, with your question after the command:
+
+```text
+/mcp__cortya__security_team
+```
+
+Over REST, first what it would set aside, which is free:
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"This is how our app issues API keys and what a key can do. What is the worst a leaked key allows, and what do we change first?","team":"security","dry_run":true}'
+```
+
+Then the run, which **spends money**. Read its result with [`GET /v1/runs/{id}`](https://cortya.com/docs/api/rest/#get-a-run).
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-security-question-1" \
+  -d '{"question":"This is how our app issues API keys and what a key can do. What is the worst a leaked key allows, and what do we change first?","team":"security"}'
+```
+
+---
+
+Page: https://cortya.com/docs/api/teams/research/
+
+# The Research team
+
+Says what is established, what is disputed, and what would have to be true for each option to be right.
+
+Private testing: a key works only for an approved account. Id: `research`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+
+## Who is in it
+
+| Seat | Role | What it does |
+|---|---|---|
+| 1 | Domain Researcher (`domain-researcher`) | Lays out what is known in a field, how its terms are used, and where informed people disagree. |
+| 2 | Synthesizer (`synthesizer`) | Finds the pattern that makes scattered findings fit together, and puts it so it can be used. |
+| 3 | Methodologist (`methodologist`) | Tests how a conclusion was reached, and names the step in the reasoning that would not hold. |
+| Chair | Research Lead (`research-lead`) | Turns a broad question into one that can be answered, and says how far the answer can be trusted. |
+
+A role is a way for a model to look at a question, not a person, and its answers can be wrong.
+
+## What to ask
+
+**A good question:** What would have to be true for a local-first sync engine to be the right choice for a five-person team building a notes app?
+
+**A poor question:** What is the best database?
+
+The good one gives the choice, the limits and the facts. The team sees only what you send it.
+
+## What it cost and how long it took
+
+2 runs each cost $0.29 to $0.30 and took 96 to 127 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry, at the prices of that day. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+
+## Ask it
+
+In Claude Code, with your question after the command:
+
+```text
+/mcp__cortya__research_team
+```
+
+Over REST, first what it would set aside, which is free:
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"What would have to be true for a local-first sync engine to be the right choice for a five-person team building a notes app?","team":"research","dry_run":true}'
+```
+
+Then the run, which **spends money**. Read its result with [`GET /v1/runs/{id}`](https://cortya.com/docs/api/rest/#get-a-run).
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-research-question-1" \
+  -d '{"question":"What would have to be true for a local-first sync engine to be the right choice for a five-person team building a notes app?","team":"research"}'
+```
+
+---
+
+Page: https://cortya.com/docs/api/teams/sales/
+
+# The Sales and Customer team
+
+Works through a deal, a renewal or a complaint: what to offer, what to say, and which line would lose the customer.
+
+Private testing: a key works only for an approved account. Id: `sales`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+
+## Who is in it
+
+| Seat | Role | What it does |
+|---|---|---|
+| 1 | Account Executive (`account-executive`) | Works out who decides, what they need to hear, and how the next conversation should go. |
+| 2 | Support Lead (`support-lead`) | Looks at what happened to the customer, puts it right, and makes sure that it does not happen to the next one. |
+| 3 | Product Manager (`product-manager`) | Turns needs into clear specs, priorities, and measurable outcomes the team can deliver. |
+| 4 | Unhappy Customer (`unhappy-customer`) | Reads your answer as the customer who is already angry, and says which line makes them leave. |
+| Chair | Revenue Lead (`revenue-lead`) | Weighs one customer against all of them, and decides what can honestly be offered. |
+
+A role is a way for a model to look at a question, not a person, and its answers can be wrong.
+
+## What to ask
+
+**A good question:** Our largest customer will renew only if we build a feature nobody else has asked for. Here are the figures and their email. What do we say?
+
+**A poor question:** How do we sell more?
+
+The good one gives the choice, the limits and the facts. The team sees only what you send it.
+
+## What it cost and how long it took
+
+3 runs each cost $0.30 to $0.38 and took 95 to 158 seconds. Live runs on 2026-12-30 (UTC), each on a different question, at the team's own depth and rivalry, at the prices of that day. That is what we saw, not a price or a promise. A run sets aside more than this while it works: see [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+
+## Ask it
+
+In Claude Code, with your question after the command:
+
+```text
+/mcp__cortya__sales_team
+```
+
+Over REST, first what it would set aside, which is free:
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"Our largest customer will renew only if we build a feature nobody else has asked for. Here are the figures and their email. What do we say?","team":"sales","dry_run":true}'
+```
+
+Then the run, which **spends money**. Read its result with [`GET /v1/runs/{id}`](https://cortya.com/docs/api/rest/#get-a-run).
+
+```sh
+curl -sS https://api.cortya.com/v1/runs \
+  -H "Authorization: Bearer $CORTYA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-sales-question-1" \
+  -d '{"question":"Our largest customer will renew only if we build a feature nobody else has asked for. Here are the figures and their email. What do we say?","team":"sales"}'
 ```
 
 ---

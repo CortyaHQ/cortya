@@ -5,7 +5,7 @@ How Claude Code, or another MCP client, uses Cortya. Private testing: a key work
 ## If you are an AI assistant
 
 - Use `ask` for a few answers side by side. Use `deliberate` when a verdict after voting on each other's claims is worth waiting minutes and paying more.
-- `list_teams` gives the teams. Pass a team's id to `deliberate` as `team` when its roles fit the question: `product` for what to build and whether to ship it, `exec` for a business decision. For anything else, leave `team` out or use a team the person saved.
+- `list_teams` gives the teams. Pass a team's id to `deliberate` as `team` when its roles fit the question: `product` for what to build and whether to ship it, `exec` for a business decision, `debug` for a fault or a failed deploy, `review` for a change or design about to be merged, `writing` for a text that has to work for its reader, `marketing` for positioning or a launch, `career` for a job, an offer or a talk at work, `security` for a design that handles accounts, secrets or personal data, `research` for comparing options and what is established, and `sales` for a deal or a difficult customer. For anything else, leave `team` out or use a team the person saved.
 - The models see only `question` and `context`. Put the code, facts and constraints needed to answer in `context`, and leave secrets out.
 - Send the person's whole question. If a slash command gave you only its first word, take the question from the conversation, or ask.
 - Each `ask` and `deliberate` run costs money. `status`, `get_run` and `list_teams` do not.
@@ -70,6 +70,14 @@ Claude Code shows these. Type your question after the command.
 |---|---|
 | `/mcp__cortya__product_team` | Asks the Product team |
 | `/mcp__cortya__exec_team` | Asks the Exec team |
+| `/mcp__cortya__debug_team` | Asks the Debug and Incident team |
+| `/mcp__cortya__review_team` | Asks the Code and Design Review team |
+| `/mcp__cortya__writing_team` | Asks the Writing and Editing team |
+| `/mcp__cortya__marketing_team` | Asks the Marketing and Launch team |
+| `/mcp__cortya__career_team` | Asks the Career team |
+| `/mcp__cortya__security_team` | Asks the Security and Privacy team |
+| `/mcp__cortya__research_team` | Asks the Research team |
+| `/mcp__cortya__sales_team` | Asks the Sales and Customer team |
 | `/mcp__cortya__adversarial` | The seats argue against each other, then decide |
 | `/mcp__cortya__rivalry` | The seats compete for the best answer, then decide |
 | `/mcp__cortya__chorus` | Answers side by side, with `ask` |

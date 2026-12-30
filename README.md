@@ -2,14 +2,14 @@
 
 Bring a team of AI models into the tool you already use. The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models and get their answers side by side, or one verdict after they have voted on each other's claims.
 
-**The API is in private testing and works only for approved accounts; at present only the owner has access.** It will open to everyone when it is ready. Two built-in teams with expert roles, `product` and `exec`, are available, and you can save your own teams and roles over REST; other built-in teams are coming.
+**The API is in private testing and works only for approved accounts; at present only the owner has access.** It will open to everyone when it is ready. Ten built-in teams with expert roles are available (`product`, `exec`, `debug`, `review`, `writing`, `research`, `sales`, `marketing`, `security`, `career`), and you can save your own teams and roles over REST; other built-in teams are coming.
 
 This repository is the public home of Cortya: releases, documentation, the roadmap and feedback. Development happens in a private repository.
 
 - Website: https://cortya.com
 - API reference: https://cortya.com/docs/api/
 - OpenAPI description: https://cortya.com/docs/api/openapi.json
-- Teams (Product and Exec available in private testing, 12 more coming): https://cortya.com/teams/
+- Teams (ten available in private testing, four more coming): https://cortya.com/teams/
 - Desktop app: https://cortya.com/app/
 - Roadmap: [docs/roadmap.md](docs/roadmap.md)
 - Feedback and bug reports: [Issues](../../issues)
