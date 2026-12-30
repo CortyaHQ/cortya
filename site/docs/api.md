@@ -13,6 +13,13 @@ The Cortya API lets Claude Code, another MCP client, or your own program put a q
 | Sign-in | An API key as a bearer token in the `Authorization` header, for both |
 | Teams | Built in: [10 teams](https://cortya.com/docs/api/teams/), from `product` and `exec` to `debug` and `writing`. Another 4 are coming. You can also save your own |
 
+## New here?
+
+- [Start here](https://cortya.com/docs/api/start/): what Cortya is, and when a team is worth it.
+- [Set up with your assistant](https://cortya.com/setup/): give Claude Code one link and it takes you through the steps.
+- [Your first run](https://cortya.com/docs/api/first-run/), [the ideas in plain words](https://cortya.com/docs/api/concepts/), [how to read a result](https://cortya.com/docs/api/read-a-result/) and [which team to choose](https://cortya.com/docs/api/choose-a-team/).
+- [Cost and limits](https://cortya.com/docs/api/cost/), [what happens to your text](https://cortya.com/docs/api/your-data/), and [questions and problems](https://cortya.com/docs/api/help/).
+
 ## The pages
 
 - [Cortya from your assistant](https://cortya.com/docs/api/assistants/): the MCP tools, slash commands, and how not to pay twice.
@@ -46,7 +53,7 @@ From a program, start with [the first run over REST](https://cortya.com/docs/api
 Every request carries one header: `Authorization: Bearer <key>`. A key starts with `ctya_`.
 
 1. Sign in at the console and open `/account/keys`. If you signed in more than 15 minutes ago, you are asked to sign in again.
-2. Give the key a name, a daily spending limit from $0.10 to $25, and, if you want one, an expiry of 7, 30, 90 or 365 days. Without an expiry it works until you revoke it.
+2. Give the key a name, a daily spending limit from $0.10 to $25 (more if you raise that on the [Limits](https://console.cortya.com/account/limits) page), and, if you want one, an expiry of 7, 30, 90 or 365 days. Without an expiry it works until you revoke it.
 3. Copy the key. It is shown once. You may have 10 keys that are not revoked. Only a hash of it and its first six characters after `ctya_` are kept, so if you lose it, revoke it and make another.
 
 On the same page, **Edit** changes a key's name and daily limit (it needs a sign-in from the last 15 minutes); the new limit counts from the next run. A revoked key can be taken off the list with **Remove from list**: it is only hidden, and what it spent stays in your history.
@@ -64,9 +71,9 @@ Do not put a key in a file you commit or share. To revoke one, press **Revoke** 
 | Question and context together | 30,000 characters |
 | Request body | 512 KiB, sent within 15 seconds |
 | Answer from one model call | At most 2,048 output tokens (some models may use more for reasoning) |
-| One run | $8 |
-| One person, one day, app and API together | $25: past this no new run starts |
-| One key, one day | The limit you gave it, $0.10 to $25 |
+| One run | $8, or what you set on the [Limits](https://console.cortya.com/account/limits) page, at most $25 |
+| One person, one day, app and API together | $25, or what you set on the same page: past this no new run starts |
+| One key, one day | The limit you gave it, $0.10 to $25, or to what you set on the same page |
 | Keys | 10 that are not revoked |
 | Your own teams and roles | 50 of each |
 | Requests | 60 a minute and 6 calls under way, per person, all keys and MCP and REST together |
@@ -75,6 +82,8 @@ Do not put a key in a file you commit or share. To revoke one, press **Revoke** 
 | Your deliberates | Two at once, working or waiting, all keys together |
 | Waiting for a turn | A deliberate that has waited 30 minutes is given up, with nothing sent |
 | Length of a run | Stopped after 30 minutes of work |
+
+On the Limits page you can set your own daily limits up to $100, or turn them off. With one off, a leaked key or a script that runs away can spend your whole balance in a day, and keep auto reload charging. The limit for one run is never off.
 
 All amounts are dollars of your balance: you get as much balance as you pay for, and each run has a price. Each run is rounded up to the next cent.
 

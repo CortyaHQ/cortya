@@ -19,9 +19,9 @@ How many rounds of revision there are: `quick`, `standard` or `thorough`. Withou
 
 ## What a run sets aside
 
-A run sets aside the most it could cost, and gives back what it does not use. This is not what it costs: the [Teams](https://cortya.com/docs/api/teams/) page has costs we measured, which are far lower. But a run is refused when your balance, or what is left of a daily limit, is below it, and no run may set aside more than $8.
+A run sets aside the most it could cost, and gives back what it does not use. This is not what it costs: the [Teams](https://cortya.com/docs/api/teams/) page has costs we measured, which are far lower. But a run is refused when your balance, or what is left of a daily limit, is below it, and no run may set aside more than your limit for one run. That is $8 unless you [raise it](https://console.cortya.com/account/limits), and at most $25.
 
-Based on what `dry_run` answered for `deliberate` on 2026-12-29, converted to the prices of 2026-12-30, for a question of 30 characters and for one of 30,000 (plain ASCII). Without a team and without a chair role:
+Based on what `dry_run` answered for `deliberate` on 2026-12-29, converted to the prices of 2026-12-30, for a question of 30 characters and for one of 30,000 (plain ASCII). Without a team and without a chair role, at the $8 limit:
 
 | Seats | `quick` | `standard` | `thorough` |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Based on what `dry_run` answered for `deliberate` on 2026-12-29, converted to th
 | `product` (4) | $1.03 to $1.52 | $4.85 to $6.09 | Refused |
 | `exec` (4) | $1.03 to $1.54 | $4.88 to $6.11 | Refused |
 
-So `thorough` does not fit teams of four or five. Refused means `run_too_large`, before anything is sent or charged. Prices can change: use [`dry_run`](https://cortya.com/docs/api/rest/#see-what-a-run-would-set-aside) for your own question.
+So `thorough` does not fit teams of four or five at that limit. Refused means `run_too_large`, before anything is sent or charged. Prices can change: use [`dry_run`](https://cortya.com/docs/api/rest/#see-what-a-run-would-set-aside) for your own question.
 
 ## Text that is not plain ASCII
 

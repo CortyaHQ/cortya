@@ -232,7 +232,19 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 .example-q{margin:4px 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line);color:var(--muted);font-size:15px}.example-q b{color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px dashed var(--line2);border-radius:999px;padding:5px 14px;font-size:14.5px;color:var(--muted);background:var(--surface-veil)}
 .cards.after,.meta.after{margin-top:16px}.meta.center{text-align:center}
-.soon-card.team p{color:var(--muted)}.soon-card.team p b{color:var(--text)}.soon-card.team .caution{margin-top:8px;font-size:13.5px}</style>
+.soon-card.team p{color:var(--muted)}.soon-card.team p b{color:var(--text)}.soon-card.team .caution{margin-top:8px;font-size:13.5px}
+/* the API pages: a menu beside the text, or folded above it on a narrow screen */
+.docs{display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px;align-items:start;margin-top:36px}.docs>.block{margin:0;min-width:0}.docs .doc>h2:first-child{margin-top:0}
+.docnav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:6px}.docmenu{display:none}
+.docnav-g{margin:18px 0 6px;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.docnav-g:first-child{margin-top:0}
+.docnav ul,.docmenu ul{list-style:none;margin:0;padding:0}.docnav ul ul,.docmenu ul ul{margin:2px 0 8px 10px;border-left:1px solid var(--line2)}
+.docnav a,.docmenu a{display:block;padding:5px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:15px;line-height:1.35}.docnav ul ul a,.docmenu ul ul a{font-size:13.5px}
+.docnav a:hover,.docmenu a:hover{color:var(--text);background:rgba(var(--ink-rgb),.06)}.docnav a[aria-current],.docmenu a[aria-current]{color:var(--text);font-weight:700;background:rgba(var(--accent-rgb),.10)}
+.docmenu{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:0 14px}.docmenu summary{cursor:pointer;padding:13px 2px;font-weight:700}.docmenu[open]{padding-bottom:14px}
+.doc h2,.doc h3{scroll-margin-top:16px}.doc h3{margin-top:24px}.doc .codeblock pre{word-break:normal;overflow-wrap:anywhere}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px}.pager a{flex:0 1 48%;padding:12px 16px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--text);font-weight:700}.pager a:hover{border-color:var(--signal)}.pager small{display:block;font-weight:400;color:var(--muted)}.pager .next{text-align:right;margin-left:auto}
+@media (max-width:900px){.docs{display:block;margin-top:20px}.docnav{display:none}.docmenu{display:block;margin-bottom:28px}.docmenu a{padding:9px 10px}.docs table.ref td:first-child{white-space:normal}.docs table.ref td{min-width:110px}}
+@media print{.docnav,.docmenu,.pager{display:none}.docs{display:block}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -260,6 +272,7 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
   </header>
   <main id="main">
 <section class="hero" style="padding-bottom:8px"><h1>The Career team</h1><p class="meta"><a href="/docs/api/">API</a> &middot; <a href="/docs/api/teams/">Teams</a> &middot; <a href="/docs/">All guides</a> &middot; private testing, approved accounts only &middot; <a href="/docs/api/teams/career.md">this page as plain text</a> &middot; <a href="/llms-full.txt">all API pages as one text</a></p><p class="meta"><button class="btn" type="button" id="copy-llm" hidden>Copy for LLM</button></p></section>
+<div class="docs"><nav class="docnav" aria-label="API documentation"><p class="docnav-g">Learn</p><ul><li><a href="/docs/api/start/">Start here</a></li><li><a href="/setup/">Setup by your assistant</a></li><li><a href="/docs/api/first-run/">Your first run</a></li><li><a href="/docs/api/concepts/">Ideas in plain words</a></li><li><a href="/docs/api/read-a-result/">Read a result</a></li><li><a href="/docs/api/choose-a-team/">Choose a team</a></li><li><a href="/docs/api/cost/">Cost and limits</a></li><li><a href="/docs/api/your-data/">Your data</a></li><li><a href="/docs/api/help/">Questions and problems</a></li></ul><p class="docnav-g">Reference</p><ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api/assistants/">From your assistant (MCP)</a></li><li><a href="/docs/api/rest/">REST</a></li><li><a href="/docs/api/teams/" aria-current="true">Teams</a></li><li><a href="/docs/api/your-own-team/">Your own teams and roles</a></li><li><a href="/docs/api/modes-and-depth/">Modes, rivalry and depth</a></li></ul></nav><details class="docmenu"><summary>Menu and sections</summary><nav aria-label="API documentation"><p class="docnav-g">Learn</p><ul><li><a href="/docs/api/start/">Start here</a></li><li><a href="/setup/">Setup by your assistant</a></li><li><a href="/docs/api/first-run/">Your first run</a></li><li><a href="/docs/api/concepts/">Ideas in plain words</a></li><li><a href="/docs/api/read-a-result/">Read a result</a></li><li><a href="/docs/api/choose-a-team/">Choose a team</a></li><li><a href="/docs/api/cost/">Cost and limits</a></li><li><a href="/docs/api/your-data/">Your data</a></li><li><a href="/docs/api/help/">Questions and problems</a></li></ul><p class="docnav-g">Reference</p><ul><li><a href="/docs/api/">API reference</a></li><li><a href="/docs/api/assistants/">From your assistant (MCP)</a></li><li><a href="/docs/api/rest/">REST</a></li><li><a href="/docs/api/teams/" aria-current="true">Teams</a></li><li><a href="/docs/api/your-own-team/">Your own teams and roles</a></li><li><a href="/docs/api/modes-and-depth/">Modes, rivalry and depth</a></li></ul></nav></details>
 <section class="block doc"><p>Helps with an offer, a job search, a review, or a hard conversation at work, from both sides of the table.</p>
 <p>Private testing: a key works only for an approved account. Id: <code>career</code>. Mode <code>deliberate</code>, rivalry <code>standard</code>, depth <code>standard</code>.</p>
 <p><strong>Every result says:</strong> This is AI opinion, not legal or HR advice. It promises no result in hiring, pay or promotion. For a contract, a complaint or a dismissal, ask a lawyer or your HR contact.</p>
@@ -286,7 +299,7 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;Idempotency-Key: my-career-question-1&quot; \
   -d &#39;{&quot;question&quot;:&quot;I have been offered the team lead role with a 6 percent raise. I like building things and dislike meetings. Do I take it, and what do I ask for?&quot;,&quot;team&quot;:&quot;career&quot;}&#39;</pre><button class="copy" type="button" data-copy-from="doc-code-3" aria-label="Copy sh command">Copy</button></div>
-</section>
+</section></div>
   </main>
   <footer class="site">
     <span>&copy; Cortya &middot; API: private testing &middot; app: early alpha</span>

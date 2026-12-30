@@ -4,7 +4,16 @@
 
 ## API
 
+- **Setting Cortya up for a person? Read this and follow it:** https://cortya.com/setup.md (as a web page: https://cortya.com/setup/)
 - Every API page in one file: https://cortya.com/llms-full.txt
+- What Cortya is, when a team is worth it and when one model is enough: https://cortya.com/docs/api/start.md
+- A first run in Claude Code or with curl: https://cortya.com/docs/api/first-run.md
+- Team, chair, seat, mode, rivalry, depth, verdict and dissent in plain words: https://cortya.com/docs/api/concepts.md
+- How to read a result, with an example: https://cortya.com/docs/api/read-a-result.md
+- Which team for which question, and how to ask: https://cortya.com/docs/api/choose-a-team.md
+- What runs cost, why they set aside more, and limits: https://cortya.com/docs/api/cost.md
+- What is sent, kept and deleted: https://cortya.com/docs/api/your-data.md
+- Questions and problems: https://cortya.com/docs/api/help.md
 - Overview, quickstart, keys, limits and data handling: https://cortya.com/docs/api.md (as a web page: https://cortya.com/docs/api/)
 - Using Cortya from an assistant: MCP tools, slash commands, hanging up: https://cortya.com/docs/api/assistants.md
 - REST calls and errors, with curl, Python and TypeScript examples: https://cortya.com/docs/api/rest.md

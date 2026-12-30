@@ -1,0 +1,63 @@
+# Cost and limits
+
+You pay for each run from a balance in dollars. This page has the parts most people need; [the reference](https://cortya.com/docs/api/#limits) has every limit.
+
+## What a run costs
+
+What we saw: in 23 runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. That is not a price or a promise. A long question, a long context or a higher depth costs more.
+
+- **`ask`** costs less than `deliberate`: there are fewer calls, and no votes or verdict.
+- **Free:** `status`, `list_teams`, `get_run`, `dry_run`, and saving teams and roles.
+- Each run is rounded up to the next cent, once.
+
+## Why a run needs more than it costs
+
+This surprises people, so here it is with numbers. Nobody knows beforehand how long the answers will be, so a run first **sets aside** the most it could cost. When it ends, it gives back what it did not use.
+
+An example, with made-up figures:
+
+| Moment | Balance you can use |
+|---|---|
+| Before | $10.00 |
+| While the run works, $5.00 is set aside | $5.00 |
+| After it ended and cost $0.31 | $9.69 |
+
+So a run can be refused although you have far more than it would cost. The Product and Exec teams set aside about $5 to $6. A key with a daily limit of $2 cannot start them.
+
+If that happens: wait for runs still working, choose a lower depth, shorten the context, or raise the key's limit. `dry_run` over REST tells you the figure for your own question, free. There are figures for other sizes under [what a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside).
+
+## The limits that protect you
+
+| Limit | Unless you change it | Where |
+|---|---|---|
+| One key, one day | What you choose when you make it | [API keys](https://console.cortya.com/account/keys) |
+| You, one day, all keys and the app | $25 | [Limits](https://console.cortya.com/account/limits) |
+| One run | $8, and never more than $25 | [Limits](https://console.cortya.com/account/limits) |
+| Teams at work | Two `deliberate` runs at once | Fixed |
+| Question and context | 30,000 characters together | Fixed |
+
+Days end at 00:00 UTC. A daily limit on each key is your best protection if a key leaks or a script runs away. You can turn your own daily limits off, but then nothing but your balance stops either.
+
+## What you pay for when something goes wrong
+
+| What happened | Charged? |
+|---|---|
+| The run was refused before it started | No |
+| You stopped waiting, or closed your assistant | Usually yes: the run may go on. See [hanging up](https://cortya.com/docs/api/assistants/#long-runs-and-hanging-up) |
+| The run was cancelled or stopped | For what had already been sent |
+| The models declined, or there was no verdict | For the calls that were made |
+| The question was asked again | Yes, as a new run |
+
+## Spend less
+
+- Use one model for easy questions. See [when one model is enough](https://cortya.com/docs/api/start/#when-one-model-is-enough).
+- Use `ask` when you do not need a verdict.
+- Send the part of the document that matters, not all of it.
+- Fetch a slow run by its id. Do not ask again.
+- Tell your assistant: "Always tell me the likely cost and ask before you use Cortya."
+
+## See what you spent
+
+[Runs](https://console.cortya.com/account/runs) in the console lists every run with its cost, and offers the list as a CSV file. It shows no questions or answers, because none are stored.
+
+You add balance under [Billing](https://console.cortya.com/account/billing). If you are offered auto reload there, the amounts are shown before you pay and you can turn it off. How long balance lasts, refunds and auto reload are in [the terms](https://cortya.com/terms/).

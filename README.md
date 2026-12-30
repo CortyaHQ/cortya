@@ -7,6 +7,8 @@ Bring a team of AI models into the tool you already use. The Cortya API lets Cla
 This repository is the public home of Cortya: releases, documentation, the roadmap and feedback. Development happens in a private repository.
 
 - Website: https://cortya.com
+- New here? What it is and when a team is worth it: https://cortya.com/docs/api/start/
+- Set it up with your assistant: tell Claude Code "Set up Cortya for me using https://cortya.com/setup.md"
 - API reference: https://cortya.com/docs/api/
 - OpenAPI description: https://cortya.com/docs/api/openapi.json
 - Teams (ten available in private testing, four more coming): https://cortya.com/teams/
