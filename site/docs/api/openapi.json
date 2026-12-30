@@ -146,6 +146,7 @@
                   "counterpoint": null,
                   "seats": [],
                   "failed_votes": [],
+                  "declined": null,
                   "stopped": null,
                   "note": "Starting it again would start, and charge, a second run. GET /v1/runs/{id} has its result.",
                   "error": null
@@ -255,6 +256,7 @@
                       "counterpoint": null,
                       "seats": [],
                       "failed_votes": [],
+                      "declined": null,
                       "stopped": null,
                       "note": null,
                       "error": null
@@ -331,6 +333,7 @@
                     }
                   ],
                   "failed_votes": [],
+                  "declined": null,
                   "stopped": null,
                   "note": null,
                   "error": null
@@ -392,6 +395,7 @@
                   "counterpoint": null,
                   "seats": [],
                   "failed_votes": [],
+                  "declined": null,
                   "stopped": null,
                   "note": null,
                   "error": null
@@ -1264,6 +1268,13 @@
               "$ref": "#/components/schemas/FailedVote"
             }
           },
+          "declined": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Plain words for the person when models declined the question, so that the run reached no conclusion. Null otherwise."
+          },
           "stopped": {
             "type": [
               "string",
@@ -1308,6 +1319,7 @@
           "counterpoint",
           "seats",
           "failed_votes",
+          "declined",
           "stopped",
           "note",
           "error"

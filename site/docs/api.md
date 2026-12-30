@@ -73,11 +73,12 @@ Do not put a key in a file you commit or share. To revoke one, press **Revoke** 
 | `status` | 6 times a minute, per person |
 | Failed sign-ins | Limited; after too many, wait and try again |
 | Your deliberates | Two at once, working or waiting, all keys together |
+| Waiting for a turn | A deliberate that has waited 30 minutes is given up, with nothing sent |
 | Length of a run | Stopped after 30 minutes of work |
 
 All amounts are dollars of your balance: you get as much balance as you pay for, and each run has a price.
 
-Days end at 00:00 UTC. The service has limits of its own: when it is busy or at capacity, a run is refused or waits, and the error says when to try again. Your plan balance also applies. When a run starts it sets aside the most it could cost and gives back what it does not use, so money held by a run that is still working counts as spent. If only held money is in the way of a new run, the error says so and `retry_after_seconds` is 60; if the day is really spent, it counts to 00:00 UTC. [What a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside) has figures.
+Days end at 00:00 UTC. Deliberates are long runs, and more than one can be at work at once. The service has limits of its own: when it is busy or at capacity, a run is refused or waits, and the error says when to try again. Your plan balance also applies. When a run starts it sets aside the most it could cost and gives back what it does not use, so money held by a run that is still working counts as spent. If only held money is in the way of a new run, the error says so and `retry_after_seconds` is 60; if the day is really spent, it counts to 00:00 UTC. [What a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside) has figures.
 
 ## Runs, spend and notices
 
@@ -87,7 +88,7 @@ The runs page, the keys page, the `status` tool and `GET /v1/status` warn when y
 
 ## Models
 
-The models come from Anthropic, OpenAI and xAI, and the service chooses which; over REST you can choose each seat's `lab`, not the model. Each result says which model answered. When a model refuses, another may stand in, even one that already has a seat. Answers can be wrong, and agreement between models is not proof.
+The models come from Anthropic, OpenAI and xAI, and the service chooses which; over REST you can choose each seat's `lab`, not the model. Each result says which model answered. If a model cannot be used for a call, another may stand in, even one that already has a seat. A model that answers by declining is not replaced. Answers can be wrong, and agreement between models is not proof.
 
 ## Data
 
@@ -108,12 +109,19 @@ There is no page that deletes an account: ask the operator. The teams and roles 
 
 The answers also land in your own client's conversation, which your client keeps and uses as it does any other tool result.
 
-Do not send secrets. Text that looks as if it holds one is refused before anything is sent. That check knows common shapes only and will miss some, and it sometimes refuses harmless text: replace the value with `<redacted>` and call again.
+Do not send secrets. By default, text that looks as if it holds one is refused before anything is sent (`secret_found`, with the kind of secret, the field and the line). That check knows common shapes only and will miss some, and it sometimes refuses harmless text: replace the value with `<redacted>` and call again.
+
+The owner of a key can turn the check off for that key in the console: on [API keys](https://console.cortya.com/account/keys), **Edit**, then **Secret check**. It needs a sign-in from the last 15 minutes, and no field of a request does it. With the check off, whatever is in the text goes to the models. Teams and roles you save are always checked.
+
+## When models decline
+
+If models decline a question, so that a run reaches no conclusion, the run is `done` and its `declined` field says so in plain words, with what to ask instead. Otherwise `declined` is `null`. The calls made are charged for what they used, and the rest of the money set aside is given back. Asking again in the same words will probably end the same way.
 
 ## Changelog
 
 | Date | Change |
 |---|---|
+| 2026-12-30 | The secret check says where it found something, and can be turned off for one API key in the console; it is on by default. A run that models decline says so, in the new `declined` field. More than one deliberate can be at work at once. |
 | 2026-12-30 | Balance is what you pay: $10 adds $10, and each run has a price. Earlier balances were raised to match. New limits: $8 a run, $25 a day for a person, up to $25 a day for a key (limits you already set stay). The low balance notice starts under $6.25. |
 | 2026-12-29 | Keys can expire and be replaced. A Connect page in the console. The secret check catches more. |
 | 2026-12-29 | MCP revision `2026-07-28`, where hanging up cancels the run. At most two deliberates at once for one person. A limit filled only by held money says to retry in 60 seconds. |

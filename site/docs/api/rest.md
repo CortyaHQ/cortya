@@ -46,7 +46,7 @@ while [ -n "$RUN_ID" ]; do
   RUN=$(curl -sS "$API/runs/$RUN_ID" -H "$AUTH")
   case $(jq -r '.status // "error"' <<<"$RUN") in waiting|working) sleep 5 ;; *) break ;; esac
 done
-jq '{status, cost_usd, answer: (.verdict.accepted // .verdict.raw), dissent: .verdict.dissent, error}' <<<"$RUN"
+jq '{status, cost_usd, declined, answer: (.verdict.accepted // .verdict.raw), dissent: .verdict.dissent, error}' <<<"$RUN"
 ```
 
 ### Python
@@ -102,7 +102,7 @@ while run["status"] in ("waiting", "working"):
 if run["error"]:
     raise SystemExit(run["error"]["message"])
 verdict = run["verdict"] or {}
-print(verdict.get("accepted") or verdict.get("raw") or run["note"])
+print(run["declined"] or verdict.get("accepted") or verdict.get("raw") or run["note"])
 print("Dissent:", verdict.get("dissent"))
 print("Cost in dollars:", run["cost_usd"])  # None means unknown, not free
 ```
@@ -119,6 +119,7 @@ type Run = {
   status: "waiting" | "working" | "done" | "failed" | "cancelled" | "lost";
   cost_usd: number | null; // null means unknown, not free
   verdict: { accepted: string | null; dissent: string | null; raw: string | null } | null;
+  declined: string | null; // models declined, so there is no conclusion
   note: string | null;
   error: { code: string; message: string } | null;
 };
@@ -156,7 +157,7 @@ while (run.status === "waiting" || run.status === "working") {
 }
 
 if (run.error) throw new Error(run.error.message);
-console.log(run.verdict?.accepted ?? run.verdict?.raw ?? run.note);
+console.log(run.declined ?? run.verdict?.accepted ?? run.verdict?.raw ?? run.note);
 console.log("Dissent:", run.verdict?.dissent);
 console.log("Cost in dollars:", run.cost_usd);
 ```
@@ -215,6 +216,7 @@ Example response (`202`, made up):
   "counterpoint": null,
   "seats": [],
   "failed_votes": [],
+  "declined": null,
   "stopped": null,
   "note": "Starting it again would start, and charge, a second run. GET /v1/runs/{id} has its result.",
   "error": null
@@ -359,6 +361,7 @@ Example response (a Product team run on an invented question, shortened: long te
     }
   ],
   "failed_votes": [],
+  "declined": null,
   "stopped": null,
   "note": null,
   "error": null
@@ -378,6 +381,7 @@ A field that does not apply is `null` or `[]`, never absent. The full schema is 
 | `held_usd` | The most that was set aside for it. |
 | `verdict`, `claims`, `changes`, `counterpoint` | What a deliberate run concluded, and how the seats voted. |
 | `seats`, `failed_votes` | Each seat's answer, and what failed. |
+| `declined` | Plain words for the person when models declined the question, so that the run reached no conclusion. The `status` is then `done`. `null` otherwise. |
 | `note` | Something to know before acting on the reply. |
 | `error` | Why a run failed or was lost, as an [error](#errors) object. |
 
@@ -486,3 +490,5 @@ Example response (made up):
 | `422` | `text_too_long`, `secret_found`, `run_too_large` |
 | `429` | `too_many_requests`, `busy`, `key_daily_limit`, `person_daily_limit`, `service_daily_limit` |
 | `503` | `service_off`, `unavailable`, `shutting_down`, `model_unavailable`, `key_retiring` |
+
+`secret_found` names the kind of secret, the field and the line. The check is on by default, and the owner of a key can [turn it off for that key](https://cortya.com/docs/api/#data) in the console. A run that models decline is not an error: see `declined` in [the run object](#the-run-object).
