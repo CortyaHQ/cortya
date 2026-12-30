@@ -75,17 +75,15 @@ Do not put a key in a file you commit or share. To revoke one, press **Revoke** 
 | One run | $5 |
 | One person, one day, app and API together | $15: past this no new run starts |
 | One key, one day | The limit you gave it, $0.10 to $15 |
-| The whole service, one day | $20 |
 | Keys | 10 that are not revoked |
 | Your own teams and roles | 50 of each |
 | Requests | 60 a minute and 6 calls under way, per person, all keys and MCP and REST together |
 | `status` | 6 times a minute, per person |
-| Failed sign-ins | 20 a minute from one address, then everyone at that address waits |
+| Failed sign-ins | Limited; after too many, wait and try again |
 | Your deliberates | Two at once, working or waiting, all keys together |
-| Deliberates for the whole service | One works at a time and five more wait, at most 30 minutes |
 | Length of a run | Stopped after 30 minutes of work |
 
-Days end at 00:00 UTC. Your plan balance also applies. When a run starts it sets aside the most it could cost and gives back what it does not use, so money held by a run that is still working counts as spent. If only held money is in the way of a new run, the error says so and `retry_after_seconds` is 60; if the day is really spent, it counts to 00:00 UTC. [What a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside) has figures.
+Days end at 00:00 UTC. The service has limits of its own: when it is busy or at capacity, a run is refused or waits, and the error says when to try again. Your plan balance also applies. When a run starts it sets aside the most it could cost and gives back what it does not use, so money held by a run that is still working counts as spent. If only held money is in the way of a new run, the error says so and `retry_after_seconds` is 60; if the day is really spent, it counts to 00:00 UTC. [What a run sets aside](https://cortya.com/docs/api/modes-and-depth/#what-a-run-sets-aside) has figures.
 
 ## Runs, spend and notices
 
