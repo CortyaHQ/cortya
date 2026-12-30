@@ -27,6 +27,8 @@ For an AI assistant: [llms-full.txt](https://cortya.com/llms-full.txt) holds all
 
 You need an approved account that has been set up for the API and has a plan.
 
+The console's [Connect](https://console.cortya.com/account/connect) page walks through these steps and shows when your first request has arrived.
+
 1. Make a key at [console.cortya.com/account/keys](https://console.cortya.com/account/keys).
 2. Add the server to Claude Code, with your key in place of `<key>`.
 3. Ask Claude Code to check your Cortya status (this costs nothing), then ask it to put a question to the Cortya team.
@@ -44,10 +46,14 @@ From a program, start with [the first run over REST](https://cortya.com/docs/api
 Every request carries one header: `Authorization: Bearer <key>`. A key starts with `ctya_`.
 
 1. Sign in at the console and open `/account/keys`. If you signed in more than 15 minutes ago, you are asked to sign in again.
-2. Give the key a name and a daily spending limit from $0.10 to $15.
+2. Give the key a name, a daily spending limit from $0.10 to $15, and, if you want one, an expiry of 7, 30, 90 or 365 days. Without an expiry it works until you revoke it.
 3. Copy the key. It is shown once. You may have 10 keys that are not revoked. Only a hash of it and its first six characters after `ctya_` are kept, so if you lose it, revoke it and make another.
 
 On the same page, **Edit** changes a key's name and daily limit (it needs a sign-in from the last 15 minutes); the new limit counts from the next run. A revoked key can be taken off the list with **Remove from list**: it is only hidden, and what it spent stays in your history.
+
+An expired key is refused like a revoked one and cannot be brought back. No reminder is sent; the keys page warns you when an expiry is near.
+
+**Replace** gives you a new key with the same name, daily limit and expiry. The old key goes on working for 24 hours at most, so you can move your programs over, or you can revoke it sooner. Both share one daily limit. An expired key can be replaced, and stays expired.
 
 Do not put a key in a file you commit or share. To revoke one, press **Revoke** next to it on the same page. New requests with it are refused at once. Runs it started send nothing further; a model that is already answering is read to the end and charged. **Sign out everywhere** on your account page revokes all your keys.
 
@@ -93,7 +99,7 @@ They pass through Cortya's server to models that other companies host, and may b
 
 - for each model call, when it was made, which model, how many tokens, what it cost, and which run and key, kept for 13 months;
 - for each run, when it started and ended, the team's id and whether it is your own, mode, rivalry, depth, number of seats, how it ended and the money set aside, kept for 13 months;
-- for each key, its name, daily limit, the date it was made, revoked or removed from your list, when it was last used, a hash of it, and its first six characters after `ctya_`;
+- for each key, its name, daily limit, the date it was made, revoked or removed from your list, when it expires or was replaced, when it was last used, a hash of it, and its first six characters after `ctya_`;
 - your own teams and roles, with all their text, until you delete them. No other account can see them. Database backups can hold deleted text for up to 14 days;
 - for a run started with an `Idempotency-Key`, keyed hashes of that key and of the request, which cannot be tested against guesses without the service's own key;
 - audit entries, which are not deleted, when a key is made, changed, revoked or removed, or making or changing one is refused, and when a team or role of yours is saved or deleted. An entry about a key has a keyed hash of the network address the request came from.
@@ -108,6 +114,7 @@ Do not send secrets. Text that looks as if it holds one is refused before anythi
 
 | Date | Change |
 |---|---|
+| 2026-12-29 | Keys can expire and be replaced. A Connect page in the console. The secret check catches more. |
 | 2026-12-29 | MCP revision `2026-07-28`, where hanging up cancels the run. At most two deliberates at once for one person. A limit filled only by held money says to retry in 60 seconds. |
 | 2026-12-29 | Your own teams and roles over REST; the runs and spend page with CSV; key editing; low balance notice. |
 | 2026-12-29 | REST under `/v1` with [openapi.json](https://cortya.com/docs/api/openapi.json), the `product` and `exec` teams, and `list_teams`. |
