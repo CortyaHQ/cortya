@@ -764,11 +764,11 @@ From a program, start with [the first run over REST](https://cortya.com/docs/api
 
 Every request carries one header: `Authorization: Bearer <key>`. A key starts with `ctya_`.
 
-1. Sign in at the console and open `/account/keys`. If you signed in more than 15 minutes ago, you are asked to sign in again.
+1. Sign in at the console and open `/account/keys`. If you signed in more than 15 minutes ago, the console first emails you a code to confirm it is you.
 2. Give the key a name, a daily spending limit from $0.10 to $25 (more if you raise that on the [Limits](https://console.cortya.com/account/limits) page), and, if you want one, an expiry of 7, 30, 90 or 365 days. Without an expiry it works until you revoke it.
 3. Copy the key. It is shown once. You may have 10 keys that work, neither revoked nor expired. Only a hash of it and its first six characters after `ctya_` are kept, so if you lose it, revoke it and make another.
 
-On the same page, **Edit** changes a key's name, daily limit and expiry (it needs a sign-in from the last 15 minutes); the new limit counts from the next run, and a new expiry from when you save. A revoked key can be taken off the list with **Remove from list**: it is only hidden, and what it spent stays in your history.
+On the same page, **Edit** changes a key's name, daily limit and expiry (more than 15 minutes after signing in, it first asks for a code sent by email); the new limit counts from the next run, and a new expiry from when you save. A revoked key can be taken off the list with **Remove from list**: it is only hidden, and what it spent stays in your history.
 
 An expired key is refused like a revoked one and cannot be brought back. No reminder is sent; the keys page warns you when an expiry is near.
 
@@ -853,7 +853,7 @@ The answers also land in your own client's conversation, which your client keeps
 
 Do not send secrets. By default, text that looks as if it holds one is refused before anything is sent (`secret_found`, with the kind of secret, the field and the line). That check knows common shapes only and will miss some, and it sometimes refuses harmless text: replace the value with `<redacted>` and call again.
 
-The owner of a key can turn the check off for that key in the console: on [API keys](https://console.cortya.com/account/keys), **Edit**, then **Secret check**. It needs a sign-in from the last 15 minutes, and no field of a request does it. With the check off, whatever is in the text goes to the models. Teams and roles you save are always checked.
+The owner of a key can turn the check off for that key in the console: on [API keys](https://console.cortya.com/account/keys), **Edit**, then **Secret check**. More than 15 minutes after signing in it first asks for a code sent by email, and no field of a request does it. With the check off, whatever is in the text goes to the models. Teams and roles you save are always checked.
 
 ## When models decline
 
