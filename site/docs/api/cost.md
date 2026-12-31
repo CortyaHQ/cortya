@@ -38,6 +38,8 @@ If that happens: wait for runs still working, choose a lower depth, shorten the 
 
 Days end at 00:00 UTC. A daily limit on each key is your best protection if a key leaks or a script runs away. You can turn your own daily limits off, but then nothing but your balance stops either.
 
+**New accounts** can spend at most $25 a day. They can set less, but not more, and cannot turn it off. They can also buy only so much: see [add balance](#add-balance).
+
 ## What you pay for when something goes wrong
 
 | What happened | Charged? |
@@ -65,3 +67,5 @@ To see which program and network used each key, open [Activity](https://console.
 ## Add balance
 
 You add balance under [Billing](https://console.cortya.com/account/billing): $10 adds $10. Your first purchase adds 10% on top, up to $10, once per person, as [the terms](https://cortya.com/terms/) describe. If you are offered auto reload there, the amounts are shown before you pay and you can turn it off. How long balance lasts, refunds and auto reload are in [the terms](https://cortya.com/terms/).
+
+A new account can buy at most $50 in any 24 hours, and $100 in its first 30 days, auto reload included. If you need more, write to hello@cortya.com. [All limits of new accounts](https://cortya.com/docs/api/#new-accounts)

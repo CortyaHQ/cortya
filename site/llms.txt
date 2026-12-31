@@ -1,6 +1,6 @@
 # Cortya
 
-> Cortya lets an AI assistant or a program put a question to several AI models through an API (MCP or REST) and get their answers side by side, or a verdict after a vote. Access is by invitation: write to hello@cortya.com. This file is an index for AI assistants.
+> Cortya lets an AI assistant or a program put a question to several AI models through an API (MCP or REST) and get their answers side by side, or a verdict after a vote. People sign up at https://console.cortya.com . This file is an index for AI assistants.
 
 ## API
 

@@ -4,7 +4,7 @@
 
 ### Can I use it now?
 
-Access is by invitation. To ask for one, write to hello@cortya.com.
+Yes. Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Then add balance under [Billing](https://console.cortya.com/account/billing): no run starts without it. [New accounts](https://cortya.com/docs/api/#new-accounts) have lower limits on what they buy and spend.
 
 ### Is a team right more often than one model?
 
@@ -55,9 +55,9 @@ Find what your assistant or program says. Nothing in this table was charged, unl
 | Your assistant does not know Cortya | It was added for another folder, or the session is older than the setup | Start a new session in the folder where you ran the command. `claude mcp list` there shows whether it is connected |
 | A valid API key is required (`invalid_key`, 401) | The key was not copied whole, or it has expired or been revoked | Run `claude mcp remove cortya`, then add it again with a working key |
 | Not set up (`not_set_up`) | Your account cannot use the API | Write to hello@cortya.com |
-| No plan (`no_plan`) | There is nothing to spend from | Write to hello@cortya.com |
+| No plan (`no_plan`) | There is nothing to spend from | Add balance under [Billing](https://console.cortya.com/account/billing) |
 | The balance has too little left (`balance_too_low`) | The run must [set aside](https://cortya.com/docs/api/cost/#why-a-run-needs-more-than-it-costs) more than you have | Add balance, or use a lower depth |
-| A daily limit has no room (`key_daily_limit`, `person_daily_limit`) | The most this run could cost does not fit in what is left today | Wait for other runs to end, choose a cheaper run, or raise the limit in the console |
+| A daily limit has no room (`key_daily_limit`, `person_daily_limit`) | The most this run could cost does not fit in what is left today | Wait for other runs to end, choose a cheaper run, or raise the limit in the console. A [new account](https://cortya.com/docs/api/#new-accounts) cannot go above $25 a day |
 | More than the limit for one run (`run_too_large`) | High depth, many seats or a long text | Lower the depth, or shorten the text |
 | Text over the limit (`text_too_long`) | Question and context are over 30,000 characters | Send only the parts that matter |
 | Looks like a secret (`secret_found`) | A password or key seems to be in the text | Replace it with `<redacted>` and send again |

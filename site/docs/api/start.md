@@ -2,7 +2,7 @@
 
 Cortya puts your question to a team of AI models. They answer separately, vote on each other's claims, and a chair, also an AI model, writes up what they concluded, including who disagreed and why. You ask from the AI tool you already use, or from a program of your own.
 
-Access is by invitation. To ask for one, write to hello@cortya.com. You can read all of this without an account.
+Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. You can read all of this without an account.
 
 ## What it looks like
 

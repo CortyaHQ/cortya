@@ -2,7 +2,7 @@
 
 Bring a team of AI models into the tool you already use. The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models and get their answers side by side, or one verdict after they have voted on each other's claims.
 
-**Access is by invitation. To ask for one, write to hello@cortya.com.** There are ten built-in teams with expert roles (`product`, `exec`, `debug`, `review`, `writing`, `research`, `sales`, `marketing`, `security`, `career`), and you can save your own teams and roles over REST.
+**Sign up at https://console.cortya.com with your email address or Google.** Runs are paid from a balance you buy, and [new accounts have lower limits](https://cortya.com/docs/api/#new-accounts). There are ten built-in teams with expert roles (`product`, `exec`, `debug`, `review`, `writing`, `research`, `sales`, `marketing`, `security`, `career`), and you can save your own teams and roles over REST.
 
 This repository is the public home of Cortya: releases, documentation, the roadmap and feedback. Development happens in a private repository.
 

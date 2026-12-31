@@ -1,6 +1,6 @@
 # Cortya API
 
-Access is by invitation. To ask for one, write to hello@cortya.com.
+Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Runs are paid from a balance you buy, and [new accounts have lower limits](#new-accounts).
 
 The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models. You get their answers side by side, or a verdict after they have voted on each other's claims. Runs spend money from your Cortya balance.
 
@@ -83,7 +83,19 @@ Do not put a key in a file you commit or share. To revoke one, press **Revoke** 
 | Waiting for a turn | A deliberate that has waited 30 minutes is given up, with nothing sent |
 | Length of a run | Stopped after 30 minutes of work |
 
-On the Limits page you can set your own daily limits up to $100, or turn them off. With one off, a leaked key or a script that runs away can spend your whole balance in a day, and keep auto reload charging. The limit for one run is never off.
+On the Limits page you can set your own daily limits up to $100, or turn them off, unless yours is a [new account](#new-accounts). With one off, a leaked key or a script that runs away can spend your whole balance in a day, and keep auto reload charging. The limit for one run is never off.
+
+### New accounts
+
+An account you signed up for yourself starts with lower limits, against stolen cards:
+
+| A new account | At most |
+|---|---|
+| Buys, in any 24 hours | $50 |
+| Buys, in its first 30 days | $100 |
+| Spends in a day, app and API together | $25. You can set less on the Limits page, but not more, and you cannot turn it off |
+
+Auto reload counts as buying, and so does a payment page that is still open. If you need more, write to hello@cortya.com. A new account is suspended if a payment is disputed or its bank reports fraud.
 
 All amounts are dollars of your balance: you get as much balance as you pay for, and each run has a price. Each run is rounded up to the next cent.
 
@@ -139,6 +151,7 @@ If models decline a question, so that a run reaches no conclusion, the run is `d
 
 | Date | Change |
 |---|---|
+| 2026-12-30 | You can sign up yourself. [New accounts](#new-accounts) have lower limits. |
 | 2026-12-30 | The console shows your [API activity](#api-activity), and has a [Limits](https://console.cortya.com/account/limits) page for your own daily limits and the most one run may cost. When a model's usual host is busy or unavailable, the same model may be asked at the company that makes it, at the same price ([privacy notice](https://cortya.com/privacy/)). |
 | 2026-12-30 | Eight more built-in teams: `debug`, `review`, `writing`, `marketing`, `career`, `security`, `research` and `sales`. Each has a slash command. |
 | 2026-12-30 | The secret check says where it found something, and can be turned off for one API key in the console; it is on by default. A run that models decline says so, in the new `declined` field. More than one deliberate can be at work at once. |

@@ -1,6 +1,6 @@
 # Cortya API: every page
 
-All of the Cortya API documentation in one file, for AI assistants. Access is by invitation. To ask for one, write to hello@cortya.com. The page for people is https://cortya.com/docs/api/ and the OpenAPI description is https://cortya.com/docs/api/openapi.json .
+All of the Cortya API documentation in one file, for AI assistants. Sign up at https://console.cortya.com . The page for people is https://cortya.com/docs/api/ and the OpenAPI description is https://cortya.com/docs/api/openapi.json .
 
 ---
 
@@ -10,7 +10,7 @@ Page: https://cortya.com/docs/api/start/
 
 Cortya puts your question to a team of AI models. They answer separately, vote on each other's claims, and a chair, also an AI model, writes up what they concluded, including who disagreed and why. You ask from the AI tool you already use, or from a program of your own.
 
-Access is by invitation. To ask for one, write to hello@cortya.com. You can read all of this without an account.
+Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. You can read all of this without an account.
 
 ## What it looks like
 
@@ -69,7 +69,7 @@ These instructions are for an AI assistant. A person gave you this page and aske
 
 Cortya puts a question to a team of AI models and returns their answers, or a verdict after a vote. Setting it up and checking it are free. **Every question after that spends the person's money.**
 
-**Access is by invitation.** Ask the person whether they have a Cortya account. If they do not, stop here and tell them that they can ask for an invitation at hello@cortya.com.
+**The person needs a Cortya account.** Ask whether they have one. If they do not, they can sign up at [console.cortya.com](https://console.cortya.com) with their email address or Google. They do that themselves: do not sign up or pay for them.
 
 ## Rules for the API key
 
@@ -85,8 +85,8 @@ The key can spend the person's money. It starts with `ctya_`.
 
 Ask the person to do this in their browser:
 
-1. Sign in at [console.cortya.com](https://console.cortya.com).
-2. Check the balance under [Billing](https://console.cortya.com/account/billing) and add to it if needed. While a run works it sets aside the most it could cost, about $5 to $6 for the Product or Exec team, and then gives back what it did not use. With less than that, such a run does not start.
+1. Sign up or sign in at [console.cortya.com](https://console.cortya.com).
+2. Check the balance under [Billing](https://console.cortya.com/account/billing) and add to it if needed. A new account starts with nothing, and can buy at most $50 in any 24 hours. While a run works it sets aside the most it could cost, about $5 to $6 for the Product or Exec team, and then gives back what it did not use. With less than that, such a run does not start.
 3. [Make a key](https://console.cortya.com/account/keys/new) and copy it. It is shown once. A daily limit of $10 leaves room for one team run at a time.
 
 ## Step 2: connect Claude Code
@@ -113,7 +113,8 @@ Call Cortya's `status` tool. It costs nothing. Tell the person their balance and
 
 - **There is no such tool:** the command was run in another folder, or this is still the old session.
 - **It says a valid API key is required:** the key was not copied whole, or it has expired or been revoked. Ask the person to run `claude mcp remove cortya`, and do step 2 again.
-- **It says the account is not set up, or has no plan:** stop. The person can write to hello@cortya.com.
+- **It says the account has no plan:** there is no balance. The person can add some under [Billing](https://console.cortya.com/account/billing).
+- **It says the account is not set up:** stop. The person can write to hello@cortya.com.
 
 Setup is done. Tell the person so, and do not ask Cortya a question just to try it.
 
@@ -195,14 +196,14 @@ Page: https://cortya.com/docs/api/first-run/
 
 # Your first run
 
-From a key to a team's answer. The setup and the test are free; the first question is not. You need an account; access is by invitation, and you can ask for one at hello@cortya.com.
+From a key to a team's answer. The setup and the test are free; the first question is not. You need an account with balance.
 
 We have tested two ways in: **Claude Code**, and **curl** for programs. If you would rather be guided, [give your assistant one link](https://cortya.com/setup/) and it takes you through the same steps. If the console shows you a **Setup guide**, that does too.
 
 ## Before you start
 
-1. **Sign in** at [console.cortya.com](https://console.cortya.com).
-2. **Check your balance** under [Billing](https://console.cortya.com/account/billing). A run sets aside more than it usually costs while it works: about $5 to $6 for the Product or Exec team. With less than that, it does not start.
+1. **Sign up or sign in** at [console.cortya.com](https://console.cortya.com), with your email address or Google.
+2. **Add balance** under [Billing](https://console.cortya.com/account/billing). A new account can buy at most $50 in any 24 hours. A run sets aside more than it usually costs while it works: about $5 to $6 for the Product or Exec team. With less than that, it does not start.
 3. **Make a key** under [API keys](https://console.cortya.com/account/keys/new). Give it a name and a daily limit. $10 leaves room for one team run at a time.
 4. **Copy the key.** It is shown once. Treat it like a bank card: do not paste it into a chat, a shared file or a commit.
 
@@ -530,6 +531,8 @@ If that happens: wait for runs still working, choose a lower depth, shorten the 
 
 Days end at 00:00 UTC. A daily limit on each key is your best protection if a key leaks or a script runs away. You can turn your own daily limits off, but then nothing but your balance stops either.
 
+**New accounts** can spend at most $25 a day. They can set less, but not more, and cannot turn it off. They can also buy only so much: see [add balance](#add-balance).
+
 ## What you pay for when something goes wrong
 
 | What happened | Charged? |
@@ -557,6 +560,8 @@ To see which program and network used each key, open [Activity](https://console.
 ## Add balance
 
 You add balance under [Billing](https://console.cortya.com/account/billing): $10 adds $10. Your first purchase adds 10% on top, up to $10, once per person, as [the terms](https://cortya.com/terms/) describe. If you are offered auto reload there, the amounts are shown before you pay and you can turn it off. How long balance lasts, refunds and auto reload are in [the terms](https://cortya.com/terms/).
+
+A new account can buy at most $50 in any 24 hours, and $100 in its first 30 days, auto reload included. If you need more, write to hello@cortya.com. [All limits of new accounts](https://cortya.com/docs/api/#new-accounts)
 
 ---
 
@@ -617,7 +622,7 @@ Page: https://cortya.com/docs/api/help/
 
 ### Can I use it now?
 
-Access is by invitation. To ask for one, write to hello@cortya.com.
+Yes. Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Then add balance under [Billing](https://console.cortya.com/account/billing): no run starts without it. [New accounts](https://cortya.com/docs/api/#new-accounts) have lower limits on what they buy and spend.
 
 ### Is a team right more often than one model?
 
@@ -668,9 +673,9 @@ Find what your assistant or program says. Nothing in this table was charged, unl
 | Your assistant does not know Cortya | It was added for another folder, or the session is older than the setup | Start a new session in the folder where you ran the command. `claude mcp list` there shows whether it is connected |
 | A valid API key is required (`invalid_key`, 401) | The key was not copied whole, or it has expired or been revoked | Run `claude mcp remove cortya`, then add it again with a working key |
 | Not set up (`not_set_up`) | Your account cannot use the API | Write to hello@cortya.com |
-| No plan (`no_plan`) | There is nothing to spend from | Write to hello@cortya.com |
+| No plan (`no_plan`) | There is nothing to spend from | Add balance under [Billing](https://console.cortya.com/account/billing) |
 | The balance has too little left (`balance_too_low`) | The run must [set aside](https://cortya.com/docs/api/cost/#why-a-run-needs-more-than-it-costs) more than you have | Add balance, or use a lower depth |
-| A daily limit has no room (`key_daily_limit`, `person_daily_limit`) | The most this run could cost does not fit in what is left today | Wait for other runs to end, choose a cheaper run, or raise the limit in the console |
+| A daily limit has no room (`key_daily_limit`, `person_daily_limit`) | The most this run could cost does not fit in what is left today | Wait for other runs to end, choose a cheaper run, or raise the limit in the console. A [new account](https://cortya.com/docs/api/#new-accounts) cannot go above $25 a day |
 | More than the limit for one run (`run_too_large`) | High depth, many seats or a long text | Lower the depth, or shorten the text |
 | Text over the limit (`text_too_long`) | Question and context are over 30,000 characters | Send only the parts that matter |
 | Looks like a secret (`secret_found`) | A password or key seems to be in the text | Replace it with `<redacted>` and send again |
@@ -700,7 +705,7 @@ Page: https://cortya.com/docs/api/
 
 # Cortya API
 
-Access is by invitation. To ask for one, write to hello@cortya.com.
+Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Runs are paid from a balance you buy, and [new accounts have lower limits](#new-accounts).
 
 The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models. You get their answers side by side, or a verdict after they have voted on each other's claims. Runs spend money from your Cortya balance.
 
@@ -783,7 +788,19 @@ Do not put a key in a file you commit or share. To revoke one, press **Revoke** 
 | Waiting for a turn | A deliberate that has waited 30 minutes is given up, with nothing sent |
 | Length of a run | Stopped after 30 minutes of work |
 
-On the Limits page you can set your own daily limits up to $100, or turn them off. With one off, a leaked key or a script that runs away can spend your whole balance in a day, and keep auto reload charging. The limit for one run is never off.
+On the Limits page you can set your own daily limits up to $100, or turn them off, unless yours is a [new account](#new-accounts). With one off, a leaked key or a script that runs away can spend your whole balance in a day, and keep auto reload charging. The limit for one run is never off.
+
+### New accounts
+
+An account you signed up for yourself starts with lower limits, against stolen cards:
+
+| A new account | At most |
+|---|---|
+| Buys, in any 24 hours | $50 |
+| Buys, in its first 30 days | $100 |
+| Spends in a day, app and API together | $25. You can set less on the Limits page, but not more, and you cannot turn it off |
+
+Auto reload counts as buying, and so does a payment page that is still open. If you need more, write to hello@cortya.com. A new account is suspended if a payment is disputed or its bank reports fraud.
 
 All amounts are dollars of your balance: you get as much balance as you pay for, and each run has a price. Each run is rounded up to the next cent.
 
@@ -839,6 +856,7 @@ If models decline a question, so that a run reaches no conclusion, the run is `d
 
 | Date | Change |
 |---|---|
+| 2026-12-30 | You can sign up yourself. [New accounts](#new-accounts) have lower limits. |
 | 2026-12-30 | The console shows your [API activity](#api-activity), and has a [Limits](https://console.cortya.com/account/limits) page for your own daily limits and the most one run may cost. When a model's usual host is busy or unavailable, the same model may be asked at the company that makes it, at the same price ([privacy notice](https://cortya.com/privacy/)). |
 | 2026-12-30 | Eight more built-in teams: `debug`, `review`, `writing`, `marketing`, `career`, `security`, `research` and `sales`. Each has a slash command. |
 | 2026-12-30 | The secret check says where it found something, and can be turned off for one API key in the console; it is on by default. A run that models decline says so, in the new `declined` field. More than one deliberate can be at work at once. |

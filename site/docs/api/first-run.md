@@ -1,13 +1,13 @@
 # Your first run
 
-From a key to a team's answer. The setup and the test are free; the first question is not. You need an account; access is by invitation, and you can ask for one at hello@cortya.com.
+From a key to a team's answer. The setup and the test are free; the first question is not. You need an account with balance.
 
 We have tested two ways in: **Claude Code**, and **curl** for programs. If you would rather be guided, [give your assistant one link](https://cortya.com/setup/) and it takes you through the same steps. If the console shows you a **Setup guide**, that does too.
 
 ## Before you start
 
-1. **Sign in** at [console.cortya.com](https://console.cortya.com).
-2. **Check your balance** under [Billing](https://console.cortya.com/account/billing). A run sets aside more than it usually costs while it works: about $5 to $6 for the Product or Exec team. With less than that, it does not start.
+1. **Sign up or sign in** at [console.cortya.com](https://console.cortya.com), with your email address or Google.
+2. **Add balance** under [Billing](https://console.cortya.com/account/billing). A new account can buy at most $50 in any 24 hours. A run sets aside more than it usually costs while it works: about $5 to $6 for the Product or Exec team. With less than that, it does not start.
 3. **Make a key** under [API keys](https://console.cortya.com/account/keys/new). Give it a name and a daily limit. $10 leaves room for one team run at a time.
 4. **Copy the key.** It is shown once. Treat it like a bank card: do not paste it into a chat, a shared file or a commit.
 

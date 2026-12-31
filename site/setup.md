@@ -4,7 +4,7 @@ These instructions are for an AI assistant. A person gave you this page and aske
 
 Cortya puts a question to a team of AI models and returns their answers, or a verdict after a vote. Setting it up and checking it are free. **Every question after that spends the person's money.**
 
-**Access is by invitation.** Ask the person whether they have a Cortya account. If they do not, stop here and tell them that they can ask for an invitation at hello@cortya.com.
+**The person needs a Cortya account.** Ask whether they have one. If they do not, they can sign up at [console.cortya.com](https://console.cortya.com) with their email address or Google. They do that themselves: do not sign up or pay for them.
 
 ## Rules for the API key
 
@@ -20,8 +20,8 @@ The key can spend the person's money. It starts with `ctya_`.
 
 Ask the person to do this in their browser:
 
-1. Sign in at [console.cortya.com](https://console.cortya.com).
-2. Check the balance under [Billing](https://console.cortya.com/account/billing) and add to it if needed. While a run works it sets aside the most it could cost, about $5 to $6 for the Product or Exec team, and then gives back what it did not use. With less than that, such a run does not start.
+1. Sign up or sign in at [console.cortya.com](https://console.cortya.com).
+2. Check the balance under [Billing](https://console.cortya.com/account/billing) and add to it if needed. A new account starts with nothing, and can buy at most $50 in any 24 hours. While a run works it sets aside the most it could cost, about $5 to $6 for the Product or Exec team, and then gives back what it did not use. With less than that, such a run does not start.
 3. [Make a key](https://console.cortya.com/account/keys/new) and copy it. It is shown once. A daily limit of $10 leaves room for one team run at a time.
 
 ## Step 2: connect Claude Code
@@ -48,7 +48,8 @@ Call Cortya's `status` tool. It costs nothing. Tell the person their balance and
 
 - **There is no such tool:** the command was run in another folder, or this is still the old session.
 - **It says a valid API key is required:** the key was not copied whole, or it has expired or been revoked. Ask the person to run `claude mcp remove cortya`, and do step 2 again.
-- **It says the account is not set up, or has no plan:** stop. The person can write to hello@cortya.com.
+- **It says the account has no plan:** there is no balance. The person can add some under [Billing](https://console.cortya.com/account/billing).
+- **It says the account is not set up:** stop. The person can write to hello@cortya.com.
 
 Setup is done. Tell the person so, and do not ask Cortya a question just to try it.
 
