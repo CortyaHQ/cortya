@@ -70,7 +70,7 @@ To see which program and network used each key, open [Activity](https://console.
 
 Signing up is free. You add balance under [Billing](https://console.cortya.com/account/billing): $10 to $500 at a time, in whole US dollars, paid by card or Link on Stripe's page. $10 adds $10. Your first purchase adds 10% on top, up to $10, once per person, as [the terms](https://cortya.com/terms/) describe.
 
-Before your first payment you are asked about auto reload, and it is already selected: it adds $20 each time your balance falls below $5, at most $200 a month. You can choose not to have it, or turn it off later under Billing.
+Before your first payment you are asked about auto reload, and it is already selected: it adds $20 each time your balance falls below $8, at most $200 a month. You can choose not to have it, or turn it off later under Billing.
 
 Balance you buy can be spent for 12 months from the day you pay. If you ask for a refund, we can return what you paid for the part you have not used: write to hello@cortya.com. [The terms](https://cortya.com/terms/) have the details.
 
