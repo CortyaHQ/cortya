@@ -36,7 +36,7 @@ Each `ask`, `deliberate` and REST run spends money from your Cortya balance. Cor
 
 ## The desktop app
 
-A terminal with an Ensemble of AI models built in. **It is no longer developed or maintained.** The last releases, in early alpha, are for Windows x64, macOS (Apple silicon) and Linux (x86-64). The Windows build is not code-signed, so SmartScreen warns; the macOS app is signed with a Developer ID and notarized by Apple; Linux packages are checked with the signed checksum list.
+A terminal with an Ensemble of AI models built in. **It is no longer developed or maintained.** The last releases are for Windows x64, macOS (Apple silicon) and Linux (x86-64). The Windows build is not code-signed, so SmartScreen warns; the macOS app is signed with a Developer ID and notarized by Apple; Linux packages are checked with the signed checksum list.
 
 <details>
 <summary>What the app does</summary>
