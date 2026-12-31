@@ -19,9 +19,7 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [The desktop app](#t
 - **A general release.** The API will open to everyone when it is ready.
 
 ## The desktop app
-The [app](https://cortya.com/app/) (early alpha, for Windows, macOS and Linux) is no longer developed. It gets security and serious-bug fixes only, and no new features are planned for it. You can still [download it](https://cortya.com/download/). Windows builds are not code-signed yet ([#11](https://github.com/CortyaHQ/cortya/issues/11)). The [release criteria](release-criteria.md) say what early alpha, beta and 1.0.0 mean for the app.
-
-An open issue that asks for a new app feature is a record of the request, not a plan.
+The app, a terminal for Windows, macOS and Linux, is no longer developed or maintained. An open issue that asks for a new app feature is a record of the request, not a plan.
 
 ## Already built (newest first)
 - Cortya API, private testing opened (2026-12-29): `ask`, `deliberate`, `get_run` and `status` over MCP, with API keys and daily spending limits in the console.

@@ -7,7 +7,7 @@ body:
       value: |
         Thanks for helping shape Cortya. Please check the [roadmap](https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md) and the [open ideas](https://github.com/CortyaHQ/cortya/discussions/categories/ideas) first; if yours is there, add a 👍 or a comment instead of a new request.
         **This request is public.** Do not include passwords, API keys or private code. For anything private, write to hello@cortya.com instead.
-        The desktop app is no longer developed, so requests for new app features are not planned.
+        The desktop app is no longer developed or maintained.
   - type: textarea
     id: problem
     attributes:

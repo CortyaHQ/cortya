@@ -7,7 +7,7 @@ body:
       value: |
         Thanks for reporting. If this could be a security problem, please do not post it here: use [private vulnerability reporting](https://github.com/CortyaHQ/cortya/security/advisories/new).
         **This report is public.** Do not include passwords, API keys, private code, or a question or answer you want to keep private. For anything private, write to hello@cortya.com instead.
-        Say first whether it is the API, the console or the desktop app. For the app, the output of `cortya doctor` helps a lot.
+        Say first whether it is the API, the console or the website. The desktop app is no longer developed or maintained.
   - type: textarea
     id: what
     attributes:

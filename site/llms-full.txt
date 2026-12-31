@@ -625,7 +625,7 @@ We do not claim that. What a team gives you is several answers, a vote on each c
 
 ### Do I need the desktop app?
 
-No. The API and the app are separate. There is nothing to install for the API.
+No. The API and the app are separate, and the app is no longer developed or maintained. There is nothing to install for the API.
 
 ### Which tools does it work with?
 

@@ -12,7 +12,6 @@ This repository is the public home of Cortya: releases, documentation, the roadm
 - API reference: https://cortya.com/docs/api/
 - OpenAPI description: https://cortya.com/docs/api/openapi.json
 - Teams (ten available in private testing, four more coming): https://cortya.com/teams/
-- Desktop app: https://cortya.com/app/
 - Roadmap: [docs/roadmap.md](docs/roadmap.md)
 - Feedback and bug reports: https://cortya.com/feedback/ (issues here are public; for anything private, write to hello@cortya.com)
 - Privacy notice: https://cortya.com/privacy/ and terms: https://cortya.com/terms/
@@ -37,11 +36,10 @@ Each `ask`, `deliberate` and REST run spends money from your Cortya balance. Cor
 
 ## The desktop app
 
-A terminal with an Ensemble of AI models built in. **It is no longer developed and gets security and serious-bug fixes only.**
+A terminal with an Ensemble of AI models built in. **It is no longer developed or maintained.** The last releases, in early alpha, are for Windows x64, macOS (Apple silicon) and Linux (x86-64). The Windows build is not code-signed, so SmartScreen warns; the macOS app is signed with a Developer ID and notarized by Apple; Linux packages are checked with the signed checksum list.
 
-**Status: early alpha, released publicly for Windows x64, macOS (Apple silicon) and Linux (x86-64)** at [cortya.com/download](https://cortya.com/download/). The Windows build is unsigned (SmartScreen will warn); the macOS app is signed with a Developer ID and notarized by Apple; Linux packages are checked with the signed checksum list. macOS and Linux are new and have had the least real-world testing.
-
-### What the app does
+<details>
+<summary>What the app does</summary>
 
 - A terminal built on the Ghostty engine (libghostty-vt) with real keyboard, mouse, selection across scrollback and clipboard handling.
 - Several sessions per window, with a sidebar showing live agent status, cost and limits.
@@ -180,7 +178,7 @@ A terminal with an Ensemble of AI models built in. **It is no longer developed a
 
 - Settings: in the Keys tab, Enter on a binding records the key combination you press (it needs Ctrl, Alt or Win and must not already be used; Backspace restores the default). Font family is a picker over your installed fonts and font changes apply at once.
 
-Not built: Windows code signing, a signed apt and dnf repository (the .deb and .rpm are updated by installing the newer package). The app gets security and serious-bug fixes only; see the [roadmap](docs/roadmap.md).
+</details>
 
 ## Install and verify the app
 

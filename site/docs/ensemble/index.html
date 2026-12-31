@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ensemble: ask several AI models and compare: Cortya</title>
 <meta name="description" content="How to use Ensemble: connections and roles, asking several AI models, Quorum cross-review, Conduct discussions, costs, safety and every related setting.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -257,7 +258,7 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 <div class="wrap frame">
   <header class="site">
     <a class="brand" href="/"><span class="tick" aria-hidden="true"></span>cortya</a>
-    <nav class="site" aria-label="Main"><a class="nav-cta" href="/docs/api/">API</a><a class="nav-main" href="/teams/">Teams</a><a href="/docs/" aria-current="page">Docs</a><a href="/security/">Security</a><a href="/feedback/">Feedback</a><details class="more"><summary>More</summary><div><a href="/app/">Desktop app</a><a href="/prompts/">App prompts</a><a href="/integrations/">App integrations</a><a href="/docs/scripting/">App scripting</a><a href="/changelog/">App changelog</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya" target="_blank" rel="noopener noreferrer">GitHub</a></div></details></nav>
+    <nav class="site" aria-label="Main"><a class="nav-cta" href="/docs/api/">API</a><a class="nav-main" href="/teams/">Teams</a><a href="/docs/" aria-current="page">Docs</a><a href="/security/">Security</a><a href="/feedback/">Feedback</a><details class="more"><summary>More</summary><div><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya" target="_blank" rel="noopener noreferrer">GitHub</a></div></details></nav>
             <div class="modeset" role="group" aria-label="Color theme">
               <button type="button" class="modeset__b" data-mode="light" aria-pressed="false" aria-label="Light theme">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.6" y="5.6" width="4.8" height="4.8" transform="rotate(45 8 8)"/><g stroke-linecap="round"><line x1="8" y1="0.5" x2="8" y2="2.5"/><line x1="8" y1="13.5" x2="8" y2="15.5"/><line x1="0.5" y1="8" x2="2.5" y2="8"/><line x1="13.5" y1="8" x2="15.5" y2="8"/></g></svg>
@@ -271,7 +272,7 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
             </div>
   </header>
   <main id="main">
-<section class="hero" style="padding-bottom:8px"><h1>Ensemble: ask several AI models and compare</h1><p class="meta">For the <a href="/app/">desktop app</a>, which is no longer developed &middot; <a href="/docs/">All guides</a> &middot; <a href="/docs/ensemble.md">this page as plain text</a></p></section>
+<section class="hero" style="padding-bottom:8px"><h1>Ensemble: ask several AI models and compare</h1><p class="meta">For the <a href="/app/">desktop app</a>, which is no longer developed or maintained &middot; <a href="/app/#guides">App guides</a> &middot; <a href="/docs/ensemble.md">this page as plain text</a></p></section>
 <section class="block doc"><p>Ensemble lets you put one question to several AI services you already pay for, then compare, cross-check and summarise what they say. You can use it in the window or from the command line. It is a second opinion, not proof: models can all be wrong together, so check what matters before acting.</p>
 <p>The app has no AI of its own and needs no account. With your own key, every call goes straight from your computer to the service you chose.</p>
 <h2 id="your-connections-and-keys">Your connections and keys</h2>
@@ -353,8 +354,8 @@ cortya quorum claude,openai --persona claude=cto --persona openai=security-engin
 </section>
   </main>
   <footer class="site">
-    <span>&copy; Cortya &middot; API: private testing &middot; app: early alpha</span>
-    <nav aria-label="Footer"><a href="/docs/api/">API</a><a href="/teams/">Teams</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/feedback/">Feedback</a><a href="/app/">Desktop app</a><a href="/download/">Download the app</a><a href="/changelog/">App changelog</a><a href="/prompts/">App prompts</a><a href="/integrations/">App integrations</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya/security/policy" target="_blank" rel="noopener noreferrer">Report a vulnerability</a></nav>
+    <span>&copy; Cortya &middot; API: private testing</span>
+    <nav aria-label="Footer"><a href="/docs/api/">API</a><a href="/teams/">Teams</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/feedback/">Feedback</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya/security/policy" target="_blank" rel="noopener noreferrer">Report a vulnerability</a></nav>
     <span class="footer__controls"><button class="field-mode" id="field-mode" type="button" aria-label="Shuffle background field"></button><span aria-hidden="true">&middot;</span><button class="scheme-mode" id="scheme-mode" type="button" aria-label="Cycle color scheme"></button></span>
   </footer>
 </div>
