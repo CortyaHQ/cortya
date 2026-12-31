@@ -2,7 +2,7 @@
 
 Reviews a change or a design before it is merged: what breaks, what is exposed, and what could be simpler.
 
-Private testing: a key works only for an approved account. Id: `review`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `review`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 **Every result says:** This is AI opinion on the text you gave. It is not an audit, a penetration test, a certification or a sign-off, and nothing was run. A person must still review the change before it is merged.
 

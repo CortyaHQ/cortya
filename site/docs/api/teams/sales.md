@@ -2,7 +2,7 @@
 
 Works through a deal, a renewal or a complaint: what to offer, what to say, and which line would lose the customer.
 
-Private testing: a key works only for an approved account. Id: `sales`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `sales`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 ## Who is in it
 

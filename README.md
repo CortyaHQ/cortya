@@ -2,7 +2,7 @@
 
 Bring a team of AI models into the tool you already use. The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models and get their answers side by side, or one verdict after they have voted on each other's claims.
 
-**The API is in private testing and works only for approved accounts.** It will open to everyone when it is ready. Ten built-in teams with expert roles are available (`product`, `exec`, `debug`, `review`, `writing`, `research`, `sales`, `marketing`, `security`, `career`), and you can save your own teams and roles over REST; other built-in teams are coming.
+**Access is by invitation. To ask for one, write to hello@cortya.com.** There are ten built-in teams with expert roles (`product`, `exec`, `debug`, `review`, `writing`, `research`, `sales`, `marketing`, `security`, `career`), and you can save your own teams and roles over REST.
 
 This repository is the public home of Cortya: releases, documentation, the roadmap and feedback. Development happens in a private repository.
 
@@ -11,7 +11,7 @@ This repository is the public home of Cortya: releases, documentation, the roadm
 - Set it up with your assistant: tell Claude Code "Set up Cortya for me using https://cortya.com/setup.md"
 - API reference: https://cortya.com/docs/api/
 - OpenAPI description: https://cortya.com/docs/api/openapi.json
-- Teams (ten available in private testing, four more coming): https://cortya.com/teams/
+- Teams, and when to use each: https://cortya.com/teams/
 - Roadmap: [docs/roadmap.md](docs/roadmap.md)
 - Feedback and bug reports: https://cortya.com/feedback/ (issues here are public; for anything private, write to hello@cortya.com)
 - Privacy notice: https://cortya.com/privacy/ and terms: https://cortya.com/terms/
@@ -20,7 +20,7 @@ Binaries published here are built by Cortya's release pipeline and are the only 
 
 ## The API
 
-With an approved account and a key from the console:
+With an account and a key from the console:
 
 ```sh
 claude mcp add --transport http cortya https://api.cortya.com/mcp --header "Authorization: Bearer <key>"

@@ -2,7 +2,7 @@
 
 Tests your own design for how it could be misused, what data it should not hold, and what to fix first.
 
-Private testing: a key works only for an approved account. Id: `security`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `security`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 **Every result says:** This is AI opinion on what you described. It is not an audit, a penetration test, a certification or a sign-off, and no system was tested. Ask only about systems that are yours or that you may test.
 

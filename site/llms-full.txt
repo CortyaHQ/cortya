@@ -1,6 +1,6 @@
 # Cortya API: every page
 
-All of the Cortya API documentation in one file, for AI assistants. The API is in private testing: a key works only for an approved account. The page for people is https://cortya.com/docs/api/ and the OpenAPI description is https://cortya.com/docs/api/openapi.json .
+All of the Cortya API documentation in one file, for AI assistants. Access is by invitation. To ask for one, write to hello@cortya.com. The page for people is https://cortya.com/docs/api/ and the OpenAPI description is https://cortya.com/docs/api/openapi.json .
 
 ---
 
@@ -10,7 +10,7 @@ Page: https://cortya.com/docs/api/start/
 
 Cortya puts your question to a team of AI models. They answer separately, vote on each other's claims, and a chair, also an AI model, writes up what they concluded, including who disagreed and why. You ask from the AI tool you already use, or from a program of your own.
 
-**Private testing.** Cortya works only for accounts that have been approved, and you cannot sign up yourself yet. You can read all of this without an account.
+Access is by invitation. To ask for one, write to hello@cortya.com. You can read all of this without an account.
 
 ## What it looks like
 
@@ -52,7 +52,7 @@ Ask your usual assistant, without Cortya, when:
 
 ## Where to go next
 
-- **You have an approved account:** [let your assistant set it up](https://cortya.com/setup/), or do it yourself in [your first run](https://cortya.com/docs/api/first-run/).
+- **You have an account:** [let your assistant set it up](https://cortya.com/setup/), or do it yourself in [your first run](https://cortya.com/docs/api/first-run/).
 - **You want the words explained:** [the ideas in plain words](https://cortya.com/docs/api/concepts/).
 - **You want to see a result:** [how to read one](https://cortya.com/docs/api/read-a-result/), with an example.
 - **You want to know the price:** [cost and limits](https://cortya.com/docs/api/cost/).
@@ -69,7 +69,7 @@ These instructions are for an AI assistant. A person gave you this page and aske
 
 Cortya puts a question to a team of AI models and returns their answers, or a verdict after a vote. Setting it up and checking it are free. **Every question after that spends the person's money.**
 
-**Private testing.** Cortya works only for accounts that have been approved. Ask the person whether theirs is. If it is not, stop here and tell them: setup cannot work yet.
+**Access is by invitation.** Ask the person whether they have a Cortya account. If they do not, stop here and tell them that they can ask for an invitation at hello@cortya.com.
 
 ## Rules for the API key
 
@@ -113,7 +113,7 @@ Call Cortya's `status` tool. It costs nothing. Tell the person their balance and
 
 - **There is no such tool:** the command was run in another folder, or this is still the old session.
 - **It says a valid API key is required:** the key was not copied whole, or it has expired or been revoked. Ask the person to run `claude mcp remove cortya`, and do step 2 again.
-- **It says the account is not set up, or has no plan:** stop. The person has to ask whoever invited them.
+- **It says the account is not set up, or has no plan:** stop. The person can write to hello@cortya.com.
 
 Setup is done. Tell the person so, and do not ask Cortya a question just to try it.
 
@@ -195,7 +195,7 @@ Page: https://cortya.com/docs/api/first-run/
 
 # Your first run
 
-From a key to a team's answer. The setup and the test are free; the first question is not. Private testing: a key works only for an approved account.
+From a key to a team's answer. The setup and the test are free; the first question is not. You need an account; access is by invitation, and you can ask for one at hello@cortya.com.
 
 We have tested two ways in: **Claude Code**, and **curl** for programs. If you would rather be guided, [give your assistant one link](https://cortya.com/setup/) and it takes you through the same steps. If the console shows you a **Setup guide**, that does too.
 
@@ -617,7 +617,7 @@ Page: https://cortya.com/docs/api/help/
 
 ### Can I use it now?
 
-Only if your account has been approved. Cortya is in private testing, and you cannot sign up yourself. It will open to everyone when it is ready.
+Access is by invitation. To ask for one, write to hello@cortya.com.
 
 ### Is a team right more often than one model?
 
@@ -667,8 +667,8 @@ Find what your assistant or program says. Nothing in this table was charged, unl
 |---|---|---|
 | Your assistant does not know Cortya | It was added for another folder, or the session is older than the setup | Start a new session in the folder where you ran the command. `claude mcp list` there shows whether it is connected |
 | A valid API key is required (`invalid_key`, 401) | The key was not copied whole, or it has expired or been revoked | Run `claude mcp remove cortya`, then add it again with a working key |
-| Not approved or not set up (`not_set_up`) | Your account cannot use the API yet | Ask whoever invited you |
-| No plan (`no_plan`) | There is nothing to spend from | Ask whoever invited you |
+| Not set up (`not_set_up`) | Your account cannot use the API | Write to hello@cortya.com |
+| No plan (`no_plan`) | There is nothing to spend from | Write to hello@cortya.com |
 | The balance has too little left (`balance_too_low`) | The run must [set aside](https://cortya.com/docs/api/cost/#why-a-run-needs-more-than-it-costs) more than you have | Add balance, or use a lower depth |
 | A daily limit has no room (`key_daily_limit`, `person_daily_limit`) | The most this run could cost does not fit in what is left today | Wait for other runs to end, choose a cheaper run, or raise the limit in the console |
 | More than the limit for one run (`run_too_large`) | High depth, many seats or a long text | Lower the depth, or shorten the text |
@@ -700,7 +700,7 @@ Page: https://cortya.com/docs/api/
 
 # Cortya API
 
-**Private testing.** The API works only for accounts that have been approved for it. You cannot sign up for it yourself, and this page is not an offer of access. It will open to everyone when it is ready. It may change while testing goes on.
+Access is by invitation. To ask for one, write to hello@cortya.com.
 
 The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models. You get their answers side by side, or a verdict after they have voted on each other's claims. Runs spend money from your Cortya balance.
 
@@ -711,7 +711,7 @@ The Cortya API lets Claude Code, another MCP client, or your own program put a q
 | MCP | `https://api.cortya.com/mcp`, Streamable HTTP. See [Cortya from your assistant](https://cortya.com/docs/api/assistants/) |
 | MCP revisions | `2026-07-28`, `2025-11-25` and `2025-06-18` |
 | Sign-in | An API key as a bearer token in the `Authorization` header, for both |
-| Teams | Built in: [10 teams](https://cortya.com/docs/api/teams/), from `product` and `exec` to `debug` and `writing`. Another 4 are coming. You can also save your own |
+| Teams | Built in: [10 teams](https://cortya.com/docs/api/teams/), from `product` and `exec` to `debug` and `writing`. You can also save your own |
 
 ## New here?
 
@@ -732,7 +732,7 @@ For an AI assistant: [llms-full.txt](https://cortya.com/llms-full.txt) holds all
 
 ## Quickstart
 
-You need an approved account that has been set up for the API and has balance to spend.
+You need an account that has been set up for the API and has balance to spend.
 
 The console's [Connect](https://console.cortya.com/account/connect) page walks through these steps and shows when your first request has arrived. If the console shows you a **Setup guide**, it takes you through the same steps up to your first question.
 
@@ -847,7 +847,7 @@ If models decline a question, so that a run reaches no conclusion, the run is `d
 | 2026-12-29 | MCP revision `2026-07-28`, where hanging up cancels the run. At most two deliberates at once for one person. A limit filled only by held money says to retry in 60 seconds. |
 | 2026-12-29 | Your own teams and roles over REST; the runs and spend page with CSV; key editing; low balance notice. |
 | 2026-12-29 | REST under `/v1` with [openapi.json](https://cortya.com/docs/api/openapi.json), the `product` and `exec` teams, and `list_teams`. |
-| 2026-12-29 | Private testing opened: MCP at `https://api.cortya.com/mcp` with `ask`, `deliberate`, `get_run`, `status`, and API keys in the console. |
+| 2026-12-29 | First version: MCP at `https://api.cortya.com/mcp` with `ask`, `deliberate`, `get_run`, `status`, and API keys in the console. |
 
 ---
 
@@ -855,7 +855,7 @@ Page: https://cortya.com/docs/api/assistants/
 
 # Cortya from your assistant
 
-How Claude Code, or another MCP client, uses Cortya. Private testing: a key works only for an approved account.
+How Claude Code, or another MCP client, uses Cortya.
 
 ## If you are an AI assistant
 
@@ -1057,7 +1057,7 @@ Page: https://cortya.com/docs/api/rest/
 
 # REST
 
-The same key, limits and money as MCP, for programs. All bodies are JSON. [openapi.json](https://cortya.com/docs/api/openapi.json) has every call with its fields. Private testing: a key works only for an approved account.
+The same key, limits and money as MCP, for programs. All bodies are JSON. [openapi.json](https://cortya.com/docs/api/openapi.json) has every call with its fields.
 
 The curl examples are for a POSIX shell such as bash. Read your key into an environment variable rather than writing it into a command or a file:
 
@@ -1556,7 +1556,7 @@ Page: https://cortya.com/docs/api/teams/
 
 # Teams
 
-A team gives each seat a role and has a chair that writes the verdict. Pass its id as `team` to `deliberate` or to `POST /v1/runs`. Private testing: a key works only for an approved account.
+A team gives each seat a role and has a chair that writes the verdict. Pass its id as `team` to `deliberate` or to `POST /v1/runs`.
 
 These are the built-in teams available now. All of them are `deliberate` at `standard` depth and rivalry.
 
@@ -1573,7 +1573,7 @@ These are the built-in teams available now. All of them are `deliberate` at `sta
 | [`research`](https://cortya.com/docs/api/teams/research/) | Says what is established, what is disputed, and what would have to be true for each option to be right. | `domain-researcher`, `synthesizer`, `methodologist` | `research-lead` | 2 runs each cost $0.29 to $0.30 and took 96 to 127 seconds |
 | [`sales`](https://cortya.com/docs/api/teams/sales/) | Works through a deal, a renewal or a complaint: what to offer, what to say, and which line would lose the customer. | `account-executive`, `support-lead`, `product-manager`, `unhappy-customer` | `revenue-lead` | 3 runs each cost $0.30 to $0.38 and took 95 to 158 seconds |
 
-The other 4 built-in teams are coming and cannot be run yet: [the list](https://cortya.com/teams/). You can also save [your own teams and roles](https://cortya.com/docs/api/your-own-team/).
+You can also save [your own teams and roles](https://cortya.com/docs/api/your-own-team/).
 
 A role is a way for a model to look at a question, not a person, and its answers can be wrong. The API shows a built-in role's title and summary, not its instructions.
 
@@ -1604,7 +1604,7 @@ Page: https://cortya.com/docs/api/teams/product/
 
 Decides what to build, how far to take it, and whether it is ready to ship.
 
-Private testing: a key works only for an approved account. Id: `product`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `product`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 ## Who is in it
 
@@ -1665,7 +1665,7 @@ Page: https://cortya.com/docs/api/teams/exec/
 
 Weighs a business decision by its purpose, systems, daily work, technology, and money.
 
-Private testing: a key works only for an approved account. Id: `exec`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `exec`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 **Every result says:** This is AI opinion, not financial, investment or legal advice. It rests only on what you wrote. Check the figures and ask a qualified adviser before you act.
 
@@ -1728,7 +1728,7 @@ Page: https://cortya.com/docs/api/teams/debug/
 
 Finds the likeliest cause of a fault, the cheapest check that would prove it, and the safest way back.
 
-Private testing: a key works only for an approved account. Id: `debug`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `debug`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 **Every result says:** This team sees only the text you paste. It has not looked at your system, logs or code, and has run nothing. Treat a cause it names as a theory to test, and check each step before you run it.
 
@@ -1791,7 +1791,7 @@ Page: https://cortya.com/docs/api/teams/review/
 
 Reviews a change or a design before it is merged: what breaks, what is exposed, and what could be simpler.
 
-Private testing: a key works only for an approved account. Id: `review`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `review`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 **Every result says:** This is AI opinion on the text you gave. It is not an audit, a penetration test, a certification or a sign-off, and nothing was run. A person must still review the change before it is merged.
 
@@ -1854,7 +1854,7 @@ Page: https://cortya.com/docs/api/teams/writing/
 
 Makes a text land with its reader: what it is for, how it reads, and which claims it cannot support.
 
-Private testing: a key works only for an approved account. Id: `writing`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `writing`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 ## Who is in it
 
@@ -1915,7 +1915,7 @@ Page: https://cortya.com/docs/api/teams/marketing/
 
 Decides who a launch is for, what it promises, where it runs, and why a buyer would not believe it.
 
-Private testing: a key works only for an approved account. Id: `marketing`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `marketing`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 ## Who is in it
 
@@ -1976,7 +1976,7 @@ Page: https://cortya.com/docs/api/teams/career/
 
 Helps with an offer, a job search, a review, or a hard conversation at work, from both sides of the table.
 
-Private testing: a key works only for an approved account. Id: `career`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `career`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 **Every result says:** This is AI opinion, not legal or HR advice. It promises no result in hiring, pay or promotion. For a contract, a complaint or a dismissal, ask a lawyer or your HR contact.
 
@@ -2039,7 +2039,7 @@ Page: https://cortya.com/docs/api/teams/security/
 
 Tests your own design for how it could be misused, what data it should not hold, and what to fix first.
 
-Private testing: a key works only for an approved account. Id: `security`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `security`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 **Every result says:** This is AI opinion on what you described. It is not an audit, a penetration test, a certification or a sign-off, and no system was tested. Ask only about systems that are yours or that you may test.
 
@@ -2102,7 +2102,7 @@ Page: https://cortya.com/docs/api/teams/research/
 
 Says what is established, what is disputed, and what would have to be true for each option to be right.
 
-Private testing: a key works only for an approved account. Id: `research`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `research`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 ## Who is in it
 
@@ -2162,7 +2162,7 @@ Page: https://cortya.com/docs/api/teams/sales/
 
 Works through a deal, a renewal or a complaint: what to offer, what to say, and which line would lose the customer.
 
-Private testing: a key works only for an approved account. Id: `sales`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `sales`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 ## Who is in it
 
@@ -2220,8 +2220,6 @@ curl -sS https://api.cortya.com/v1/runs \
 Page: https://cortya.com/docs/api/your-own-team/
 
 # Your own teams and roles
-
-Private testing: a key works only for an approved account.
 
 You can save your own teams and roles over REST, next to Cortya's. They are used like the built-in ones: pass a team's id as `team`, or a role's id in `members` or `chair`. MCP's `list_teams` lists your teams first, and `deliberate` runs them. Saving, reading and deleting make no model calls.
 

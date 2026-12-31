@@ -1,6 +1,6 @@
 # Cortya API
 
-**Private testing.** The API works only for accounts that have been approved for it. You cannot sign up for it yourself, and this page is not an offer of access. It will open to everyone when it is ready. It may change while testing goes on.
+Access is by invitation. To ask for one, write to hello@cortya.com.
 
 The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models. You get their answers side by side, or a verdict after they have voted on each other's claims. Runs spend money from your Cortya balance.
 
@@ -11,7 +11,7 @@ The Cortya API lets Claude Code, another MCP client, or your own program put a q
 | MCP | `https://api.cortya.com/mcp`, Streamable HTTP. See [Cortya from your assistant](https://cortya.com/docs/api/assistants/) |
 | MCP revisions | `2026-07-28`, `2025-11-25` and `2025-06-18` |
 | Sign-in | An API key as a bearer token in the `Authorization` header, for both |
-| Teams | Built in: [10 teams](https://cortya.com/docs/api/teams/), from `product` and `exec` to `debug` and `writing`. Another 4 are coming. You can also save your own |
+| Teams | Built in: [10 teams](https://cortya.com/docs/api/teams/), from `product` and `exec` to `debug` and `writing`. You can also save your own |
 
 ## New here?
 
@@ -32,7 +32,7 @@ For an AI assistant: [llms-full.txt](https://cortya.com/llms-full.txt) holds all
 
 ## Quickstart
 
-You need an approved account that has been set up for the API and has balance to spend.
+You need an account that has been set up for the API and has balance to spend.
 
 The console's [Connect](https://console.cortya.com/account/connect) page walks through these steps and shows when your first request has arrived. If the console shows you a **Setup guide**, it takes you through the same steps up to your first question.
 
@@ -147,4 +147,4 @@ If models decline a question, so that a run reaches no conclusion, the run is `d
 | 2026-12-29 | MCP revision `2026-07-28`, where hanging up cancels the run. At most two deliberates at once for one person. A limit filled only by held money says to retry in 60 seconds. |
 | 2026-12-29 | Your own teams and roles over REST; the runs and spend page with CSV; key editing; low balance notice. |
 | 2026-12-29 | REST under `/v1` with [openapi.json](https://cortya.com/docs/api/openapi.json), the `product` and `exec` teams, and `list_teams`. |
-| 2026-12-29 | Private testing opened: MCP at `https://api.cortya.com/mcp` with `ask`, `deliberate`, `get_run`, `status`, and API keys in the console. |
+| 2026-12-29 | First version: MCP at `https://api.cortya.com/mcp` with `ask`, `deliberate`, `get_run`, `status`, and API keys in the console. |

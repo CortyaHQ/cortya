@@ -2,7 +2,7 @@
 
 Decides what to build, how far to take it, and whether it is ready to ship.
 
-Private testing: a key works only for an approved account. Id: `product`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `product`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 ## Who is in it
 

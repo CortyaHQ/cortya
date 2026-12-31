@@ -2,7 +2,7 @@
 
 Says what is established, what is disputed, and what would have to be true for each option to be right.
 
-Private testing: a key works only for an approved account. Id: `research`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `research`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 ## Who is in it
 

@@ -1,7 +1,5 @@
 # Your own teams and roles
 
-Private testing: a key works only for an approved account.
-
 You can save your own teams and roles over REST, next to Cortya's. They are used like the built-in ones: pass a team's id as `team`, or a role's id in `members` or `chair`. MCP's `list_teams` lists your teams first, and `deliberate` runs them. Saving, reading and deleting make no model calls.
 
 | Call | What it does |

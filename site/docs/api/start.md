@@ -2,7 +2,7 @@
 
 Cortya puts your question to a team of AI models. They answer separately, vote on each other's claims, and a chair, also an AI model, writes up what they concluded, including who disagreed and why. You ask from the AI tool you already use, or from a program of your own.
 
-**Private testing.** Cortya works only for accounts that have been approved, and you cannot sign up yourself yet. You can read all of this without an account.
+Access is by invitation. To ask for one, write to hello@cortya.com. You can read all of this without an account.
 
 ## What it looks like
 
@@ -44,7 +44,7 @@ Ask your usual assistant, without Cortya, when:
 
 ## Where to go next
 
-- **You have an approved account:** [let your assistant set it up](https://cortya.com/setup/), or do it yourself in [your first run](https://cortya.com/docs/api/first-run/).
+- **You have an account:** [let your assistant set it up](https://cortya.com/setup/), or do it yourself in [your first run](https://cortya.com/docs/api/first-run/).
 - **You want the words explained:** [the ideas in plain words](https://cortya.com/docs/api/concepts/).
 - **You want to see a result:** [how to read one](https://cortya.com/docs/api/read-a-result/), with an example.
 - **You want to know the price:** [cost and limits](https://cortya.com/docs/api/cost/).

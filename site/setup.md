@@ -4,7 +4,7 @@ These instructions are for an AI assistant. A person gave you this page and aske
 
 Cortya puts a question to a team of AI models and returns their answers, or a verdict after a vote. Setting it up and checking it are free. **Every question after that spends the person's money.**
 
-**Private testing.** Cortya works only for accounts that have been approved. Ask the person whether theirs is. If it is not, stop here and tell them: setup cannot work yet.
+**Access is by invitation.** Ask the person whether they have a Cortya account. If they do not, stop here and tell them that they can ask for an invitation at hello@cortya.com.
 
 ## Rules for the API key
 
@@ -48,7 +48,7 @@ Call Cortya's `status` tool. It costs nothing. Tell the person their balance and
 
 - **There is no such tool:** the command was run in another folder, or this is still the old session.
 - **It says a valid API key is required:** the key was not copied whole, or it has expired or been revoked. Ask the person to run `claude mcp remove cortya`, and do step 2 again.
-- **It says the account is not set up, or has no plan:** stop. The person has to ask whoever invited them.
+- **It says the account is not set up, or has no plan:** stop. The person can write to hello@cortya.com.
 
 Setup is done. Tell the person so, and do not ask Cortya a question just to try it.
 

@@ -2,27 +2,25 @@
 
 Cortya's focus is its API: a team of AI models you ask from Claude Code or another MCP client. This page tracks direction, not dates, and the order can change.
 
-Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [The desktop app](#the-desktop-app) · [Already built](#already-built-newest-first)
+Jump to: [Now](#now) · [Later](#later) · [The desktop app](#the-desktop-app) · [Already built](#already-built-newest-first)
 
 ## Now
-- **The API is live in private testing, for approved accounts only.** It works over MCP at `https://api.cortya.com/mcp`:
+- **The API is live. Access is by invitation: write to hello@cortya.com.** It works over MCP at `https://api.cortya.com/mcp`:
   - `ask` gets 2 to 5 answers to the same question, side by side.
   - `deliberate` has three seats answer and vote on each other's claims, then a chair writes a verdict that keeps the disagreement.
   - `list_teams`, `get_run` and `status` list the teams, fetch a slow run and show what you can still spend. They are free.
 - The [API reference](https://cortya.com/docs/api/) covers connecting, keys, limits, errors and data handling.
-
-## Next
-- **Teams**: groups of expert roles for one kind of question. The [Teams page](https://cortya.com/teams/) shows them: 10 are available in private testing, and 4 more are coming. You can also save your own teams and roles over REST.
-- **REST**: the same runs from any program, without an MCP client. Available in private testing.
+- **Teams**: groups of expert roles for one kind of question. The [Teams page](https://cortya.com/teams/) shows the 10 built-in ones. You can also save your own teams and roles over REST.
+- **REST**: the same runs from any program, without an MCP client.
 
 ## Later
-- **A general release.** The API will open to everyone when it is ready.
+- Sign-up without an invitation.
 
 ## The desktop app
 The app, a terminal for Windows, macOS and Linux, is no longer developed or maintained. An open issue that asks for a new app feature is a record of the request, not a plan.
 
 ## Already built (newest first)
-- Cortya API, private testing opened (2026-12-29): `ask`, `deliberate`, `get_run` and `status` over MCP, with API keys and daily spending limits in the console.
+- Cortya API, first version (2026-12-29): `ask`, `deliberate`, `get_run` and `status` over MCP, with API keys and daily spending limits in the console.
 - Cortya console, the web service for accounts and keys: sign-in and accounts (console 0.1.0), organisations and roles (0.2.0), managed AI connections with a spending limit (0.3.0), usage reports (0.4.0) and sign-in from the app (0.5.0).
 
 The desktop app:

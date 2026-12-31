@@ -4,7 +4,7 @@
 
 ### Can I use it now?
 
-Only if your account has been approved. Cortya is in private testing, and you cannot sign up yourself. It will open to everyone when it is ready.
+Access is by invitation. To ask for one, write to hello@cortya.com.
 
 ### Is a team right more often than one model?
 
@@ -54,8 +54,8 @@ Find what your assistant or program says. Nothing in this table was charged, unl
 |---|---|---|
 | Your assistant does not know Cortya | It was added for another folder, or the session is older than the setup | Start a new session in the folder where you ran the command. `claude mcp list` there shows whether it is connected |
 | A valid API key is required (`invalid_key`, 401) | The key was not copied whole, or it has expired or been revoked | Run `claude mcp remove cortya`, then add it again with a working key |
-| Not approved or not set up (`not_set_up`) | Your account cannot use the API yet | Ask whoever invited you |
-| No plan (`no_plan`) | There is nothing to spend from | Ask whoever invited you |
+| Not set up (`not_set_up`) | Your account cannot use the API | Write to hello@cortya.com |
+| No plan (`no_plan`) | There is nothing to spend from | Write to hello@cortya.com |
 | The balance has too little left (`balance_too_low`) | The run must [set aside](https://cortya.com/docs/api/cost/#why-a-run-needs-more-than-it-costs) more than you have | Add balance, or use a lower depth |
 | A daily limit has no room (`key_daily_limit`, `person_daily_limit`) | The most this run could cost does not fit in what is left today | Wait for other runs to end, choose a cheaper run, or raise the limit in the console |
 | More than the limit for one run (`run_too_large`) | High depth, many seats or a long text | Lower the depth, or shorten the text |

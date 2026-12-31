@@ -2,7 +2,7 @@
 
 Helps with an offer, a job search, a review, or a hard conversation at work, from both sides of the table.
 
-Private testing: a key works only for an approved account. Id: `career`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `career`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 **Every result says:** This is AI opinion, not legal or HR advice. It promises no result in hiring, pay or promotion. For a contract, a complaint or a dismissal, ask a lawyer or your HR contact.
 

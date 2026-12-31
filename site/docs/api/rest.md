@@ -1,6 +1,6 @@
 # REST
 
-The same key, limits and money as MCP, for programs. All bodies are JSON. [openapi.json](https://cortya.com/docs/api/openapi.json) has every call with its fields. Private testing: a key works only for an approved account.
+The same key, limits and money as MCP, for programs. All bodies are JSON. [openapi.json](https://cortya.com/docs/api/openapi.json) has every call with its fields.
 
 The curl examples are for a POSIX shell such as bash. Read your key into an environment variable rather than writing it into a command or a file:
 

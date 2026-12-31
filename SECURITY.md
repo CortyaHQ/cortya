@@ -11,7 +11,7 @@ We will confirm the report, work on a fix, and credit you in the release notes i
 
 ## Supported versions
 
-The API and the console are services in private testing: there is one version, the one that runs.
+The API and the console are services: there is one version, the one that runs.
 
 The desktop app is no longer developed or maintained.
 

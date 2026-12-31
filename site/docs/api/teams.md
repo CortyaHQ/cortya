@@ -1,6 +1,6 @@
 # Teams
 
-A team gives each seat a role and has a chair that writes the verdict. Pass its id as `team` to `deliberate` or to `POST /v1/runs`. Private testing: a key works only for an approved account.
+A team gives each seat a role and has a chair that writes the verdict. Pass its id as `team` to `deliberate` or to `POST /v1/runs`.
 
 These are the built-in teams available now. All of them are `deliberate` at `standard` depth and rivalry.
 
@@ -17,7 +17,7 @@ These are the built-in teams available now. All of them are `deliberate` at `sta
 | [`research`](https://cortya.com/docs/api/teams/research/) | Says what is established, what is disputed, and what would have to be true for each option to be right. | `domain-researcher`, `synthesizer`, `methodologist` | `research-lead` | 2 runs each cost $0.29 to $0.30 and took 96 to 127 seconds |
 | [`sales`](https://cortya.com/docs/api/teams/sales/) | Works through a deal, a renewal or a complaint: what to offer, what to say, and which line would lose the customer. | `account-executive`, `support-lead`, `product-manager`, `unhappy-customer` | `revenue-lead` | 3 runs each cost $0.30 to $0.38 and took 95 to 158 seconds |
 
-The other 4 built-in teams are coming and cannot be run yet: [the list](https://cortya.com/teams/). You can also save [your own teams and roles](https://cortya.com/docs/api/your-own-team/).
+You can also save [your own teams and roles](https://cortya.com/docs/api/your-own-team/).
 
 A role is a way for a model to look at a question, not a person, and its answers can be wrong. The API shows a built-in role's title and summary, not its instructions.
 

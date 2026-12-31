@@ -2,7 +2,7 @@
 
 Weighs a business decision by its purpose, systems, daily work, technology, and money.
 
-Private testing: a key works only for an approved account. Id: `exec`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `exec`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 **Every result says:** This is AI opinion, not financial, investment or legal advice. It rests only on what you wrote. Check the figures and ask a qualified adviser before you act.
 

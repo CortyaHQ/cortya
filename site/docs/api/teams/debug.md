@@ -2,7 +2,7 @@
 
 Finds the likeliest cause of a fault, the cheapest check that would prove it, and the safest way back.
 
-Private testing: a key works only for an approved account. Id: `debug`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `debug`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 **Every result says:** This team sees only the text you paste. It has not looked at your system, logs or code, and has run nothing. Treat a cause it names as a theory to test, and check each step before you run it.
 

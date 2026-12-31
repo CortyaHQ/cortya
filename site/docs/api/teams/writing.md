@@ -2,7 +2,7 @@
 
 Makes a text land with its reader: what it is for, how it reads, and which claims it cannot support.
 
-Private testing: a key works only for an approved account. Id: `writing`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `writing`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 ## Who is in it
 

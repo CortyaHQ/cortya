@@ -2,7 +2,7 @@
 
 Decides who a launch is for, what it promises, where it runs, and why a buyer would not believe it.
 
-Private testing: a key works only for an approved account. Id: `marketing`. Mode `deliberate`, rivalry `standard`, depth `standard`.
+Id: `marketing`. Mode `deliberate`, rivalry `standard`, depth `standard`.
 
 ## Who is in it
 

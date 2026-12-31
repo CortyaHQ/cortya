@@ -1,6 +1,6 @@
 # Your first run
 
-From a key to a team's answer. The setup and the test are free; the first question is not. Private testing: a key works only for an approved account.
+From a key to a team's answer. The setup and the test are free; the first question is not. You need an account; access is by invitation, and you can ask for one at hello@cortya.com.
 
 We have tested two ways in: **Claude Code**, and **curl** for programs. If you would rather be guided, [give your assistant one link](https://cortya.com/setup/) and it takes you through the same steps. If the console shows you a **Setup guide**, that does too.
 

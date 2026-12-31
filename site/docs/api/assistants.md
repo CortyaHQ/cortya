@@ -1,6 +1,6 @@
 # Cortya from your assistant
 
-How Claude Code, or another MCP client, uses Cortya. Private testing: a key works only for an approved account.
+How Claude Code, or another MCP client, uses Cortya.
 
 ## If you are an AI assistant
 
