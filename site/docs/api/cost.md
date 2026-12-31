@@ -60,4 +60,8 @@ Days end at 00:00 UTC. A daily limit on each key is your best protection if a ke
 
 [Runs](https://console.cortya.com/account/runs) in the console lists every run with its cost, and offers the list as a CSV file. It shows no questions or answers, because none are stored.
 
-You add balance under [Billing](https://console.cortya.com/account/billing). If you are offered auto reload there, the amounts are shown before you pay and you can turn it off. How long balance lasts, refunds and auto reload are in [the terms](https://cortya.com/terms/).
+To see which program and network used each key, open [Activity](https://console.cortya.com/account/activity).
+
+## Add balance
+
+You add balance under [Billing](https://console.cortya.com/account/billing): $10 adds $10. Your first purchase adds 10% on top, up to $10, once per person, as [the terms](https://cortya.com/terms/) describe. If you are offered auto reload there, the amounts are shown before you pay and you can turn it off. How long balance lasts, refunds and auto reload are in [the terms](https://cortya.com/terms/).

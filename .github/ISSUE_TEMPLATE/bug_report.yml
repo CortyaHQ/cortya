@@ -6,7 +6,8 @@ body:
     attributes:
       value: |
         Thanks for reporting. If this could be a security problem, please do not post it here: use [private vulnerability reporting](https://github.com/CortyaHQ/cortya/security/advisories/new).
-        Do not include passwords, API keys or private code. Running `cortya doctor` and pasting its output helps a lot.
+        **This report is public.** Do not include passwords, API keys, private code, or a question or answer you want to keep private. For anything private, write to hello@cortya.com instead.
+        Say first whether it is the API, the console or the desktop app. For the app, the output of `cortya doctor` helps a lot.
   - type: textarea
     id: what
     attributes:
@@ -25,7 +26,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Cortya version
+      label: Desktop app version (app only)
       description: Filled in for you when you open this from the app. Run `cortya --version` to find it.
   - type: dropdown
     id: os
@@ -35,5 +36,5 @@ body:
   - type: textarea
     id: doctor
     attributes:
-      label: Output of `cortya doctor` (optional)
+      label: Output of `cortya doctor` (app only, optional)
       render: text

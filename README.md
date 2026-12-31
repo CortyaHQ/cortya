@@ -2,7 +2,7 @@
 
 Bring a team of AI models into the tool you already use. The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models and get their answers side by side, or one verdict after they have voted on each other's claims.
 
-**The API is in private testing and works only for approved accounts; at present only the owner has access.** It will open to everyone when it is ready. Ten built-in teams with expert roles are available (`product`, `exec`, `debug`, `review`, `writing`, `research`, `sales`, `marketing`, `security`, `career`), and you can save your own teams and roles over REST; other built-in teams are coming.
+**The API is in private testing and works only for approved accounts.** It will open to everyone when it is ready. Ten built-in teams with expert roles are available (`product`, `exec`, `debug`, `review`, `writing`, `research`, `sales`, `marketing`, `security`, `career`), and you can save your own teams and roles over REST; other built-in teams are coming.
 
 This repository is the public home of Cortya: releases, documentation, the roadmap and feedback. Development happens in a private repository.
 
@@ -14,7 +14,8 @@ This repository is the public home of Cortya: releases, documentation, the roadm
 - Teams (ten available in private testing, four more coming): https://cortya.com/teams/
 - Desktop app: https://cortya.com/app/
 - Roadmap: [docs/roadmap.md](docs/roadmap.md)
-- Feedback and bug reports: [Issues](../../issues)
+- Feedback and bug reports: https://cortya.com/feedback/ (issues here are public; for anything private, write to hello@cortya.com)
+- Privacy notice: https://cortya.com/privacy/ and terms: https://cortya.com/terms/
 
 Binaries published here are built by Cortya's release pipeline and are the only supported way to get the app. Nothing in this repository is hand-edited source code.
 
@@ -32,11 +33,11 @@ claude mcp add --transport http cortya https://api.cortya.com/mcp --header "Auth
 
 Programs can use REST at `https://api.cortya.com/v1` with the same key: start, read, list and cancel runs, check status, and save your own teams and roles. Your runs and spend, with a CSV file, are at https://console.cortya.com/account/runs. See the [REST reference](https://cortya.com/docs/api/rest/), with examples in curl, Python and TypeScript.
 
-Each `ask`, `deliberate` and REST run spends money from your Cortya plan. Cortya does not store or log your questions or the answers; [data handling](https://cortya.com/docs/api/#data) says what is kept and where the content goes.
+Each `ask`, `deliberate` and REST run spends money from your Cortya balance. Cortya does not store or log your questions or the answers; [data handling](https://cortya.com/docs/api/#data) says what is kept and where the content goes.
 
 ## The desktop app
 
-A terminal with an Ensemble of AI models built in. **It is no longer the main focus of Cortya and gets security and serious-bug fixes only.**
+A terminal with an Ensemble of AI models built in. **It is no longer developed and gets security and serious-bug fixes only.**
 
 **Status: early alpha, released publicly for Windows x64, macOS (Apple silicon) and Linux (x86-64)** at [cortya.com/download](https://cortya.com/download/). The Windows build is unsigned (SmartScreen will warn); the macOS app is signed with a Developer ID and notarized by Apple; Linux packages are checked with the signed checksum list. macOS and Linux are new and have had the least real-world testing.
 

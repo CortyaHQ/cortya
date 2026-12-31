@@ -23,10 +23,13 @@
 - OpenAPI description of the REST API: https://cortya.com/docs/api/openapi.json
 - Built-in teams available now: product, exec, debug, review, writing, marketing, career, security, research and sales. You can also save your own teams and roles over REST. The other 4 built-in teams are coming: https://cortya.com/teams/
 - Security, data handling and reporting: https://cortya.com/security/
+- Privacy notice: https://cortya.com/privacy/
+- Terms of use: https://cortya.com/terms/
+- Feedback, in public on GitHub or privately by email: https://cortya.com/feedback/
 
 ## Desktop app
 
-A terminal with several AI models built in (early alpha; Windows, macOS and Linux). No longer the main focus: it gets security and serious-bug fixes only.
+A terminal with several AI models built in (early alpha; Windows, macOS and Linux). No longer developed: it gets security and serious-bug fixes only.
 
 - About the app: https://cortya.com/app/
 - All guides: https://cortya.com/docs/

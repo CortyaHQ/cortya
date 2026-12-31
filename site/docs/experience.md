@@ -21,7 +21,7 @@ Cortya is a terminal first. For people who mostly want to ask the AI something, 
 - Cortya chooses which AI connections answer from the ones you have set up; you do not pick a model for each question.
 
 ## Projects
-- A project is a folder: `memory/` (plain notes, the same kind as in the memory guide), `items/` (what the AI creates for you, once you save it; coming in a later release) and `sessions/`.
+- A project is a folder: `memory/` (plain notes, the same kind as in the memory guide), `items/` (what the AI creates for you, once you save it) and `sessions/`.
 - They live in `Cortya/Projects` in your home folder, or in `projects.folder` (an absolute path).
 - Create and switch from the palette ("Project: open or create") or the command line: `cortya project new NAME`, `list`, `open NAME`, `path [NAME]`, `close`.
 - Opening a project from the palette starts a session in its folder and makes it the current project (`projects.current`).

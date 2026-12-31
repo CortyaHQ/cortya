@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feedback: Cortya</title>
-<meta name="description" content="Ask for a feature, vote on ideas or report a bug in Cortya, and see what happens to your request.">
+<meta name="description" content="Ask for a feature or report a bug in public on GitHub, or write to Cortya privately by email, and see what happens to your request.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#141009">
 <meta name="color-scheme" content="dark light">
 <meta property="og:title" content="Feedback: Cortya">
-<meta property="og:description" content="Ask for a feature, vote on ideas or report a bug in Cortya, and see what happens to your request.">
+<meta property="og:description" content="Ask for a feature or report a bug in public on GitHub, or write to Cortya privately by email, and see what happens to your request.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cortya">
 <meta property="og:image" content="https://cortya.com/assets/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Cortya: a team of AI models in the tool you already use">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Feedback: Cortya">
-<meta name="twitter:description" content="Ask for a feature, vote on ideas or report a bug in Cortya, and see what happens to your request.">
+<meta name="twitter:description" content="Ask for a feature or report a bug in public on GitHub, or write to Cortya privately by email, and see what happens to your request.">
 <meta name="twitter:image" content="https://cortya.com/assets/og-image.png">
 <script>(function(){var d=document.documentElement,S=["ember","graphite","obsidian","signal","slate","observatory"];
 try{var pin=localStorage.getItem("cortya-scheme-pin"),last=localStorage.getItem("cortya-scheme-last"),s=pin&&S.indexOf(pin)>-1?pin:S.filter(function(x){return x!==last})[Math.floor(Math.random()*5)];
@@ -106,7 +106,7 @@ h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
 .dl{display:flex;gap:14px;align-items:center}
 .hashrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .hashrow .lab{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
-code,.mono{font-family:var(--mono);font-size:13px}
+code,.mono{font-family:var(--mono);font-size:13px}p code,li code{overflow-wrap:anywhere}
 code.hash{flex:1 1 380px;min-width:0;word-break:break-all;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:7px 11px;user-select:all}
 .fname{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-top:8px;word-break:break-all}
 .copy{display:none;font:600 12.5px/1 inherit;font-family:inherit;color:var(--muted);background:transparent;border:1px solid var(--line2);border-radius:8px;padding:8px 12px;cursor:pointer}
@@ -232,7 +232,19 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 .example-q{margin:4px 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line);color:var(--muted);font-size:15px}.example-q b{color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px dashed var(--line2);border-radius:999px;padding:5px 14px;font-size:14.5px;color:var(--muted);background:var(--surface-veil)}
 .cards.after,.meta.after{margin-top:16px}.meta.center{text-align:center}
-.soon-card.team p{color:var(--muted)}.soon-card.team p b{color:var(--text)}.soon-card.team .caution{margin-top:8px;font-size:13.5px}</style>
+.soon-card.team p{color:var(--muted)}.soon-card.team p b{color:var(--text)}.soon-card.team .caution{margin-top:8px;font-size:13.5px}
+/* the API pages: a menu beside the text, or folded above it on a narrow screen */
+.docs{display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px;align-items:start;margin-top:36px}.docs>.block{margin:0;min-width:0}.docs .doc>h2:first-child{margin-top:0}
+.docnav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:6px}.docmenu{display:none}
+.docnav-g{margin:18px 0 6px;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.docnav-g:first-child{margin-top:0}
+.docnav ul,.docmenu ul{list-style:none;margin:0;padding:0}.docnav ul ul,.docmenu ul ul{margin:2px 0 8px 10px;border-left:1px solid var(--line2)}
+.docnav a,.docmenu a{display:block;padding:5px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:15px;line-height:1.35}.docnav ul ul a,.docmenu ul ul a{font-size:13.5px}
+.docnav a:hover,.docmenu a:hover{color:var(--text);background:rgba(var(--ink-rgb),.06)}.docnav a[aria-current],.docmenu a[aria-current]{color:var(--text);font-weight:700;background:rgba(var(--accent-rgb),.10)}
+.docmenu{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:0 14px}.docmenu summary{cursor:pointer;padding:13px 2px;font-weight:700}.docmenu[open]{padding-bottom:14px}
+.doc h2,.doc h3{scroll-margin-top:16px}.doc h3{margin-top:24px}.doc .codeblock pre{word-break:normal;overflow-wrap:anywhere}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px}.pager a{flex:0 1 48%;padding:12px 16px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--text);font-weight:700}.pager a:hover{border-color:var(--signal)}.pager small{display:block;font-weight:400;color:var(--muted)}.pager .next{text-align:right;margin-left:auto}
+@media (max-width:900px){.docs{display:block;margin-top:20px}.docnav{display:none}.docmenu{display:block;margin-bottom:28px}.docmenu a{padding:9px 10px}.docs table.ref td:first-child{white-space:normal}.docs table.ref td{min-width:110px}}
+@media print{.docnav,.docmenu,.pager{display:none}.docs{display:block}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -245,7 +257,7 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 <div class="wrap frame">
   <header class="site">
     <a class="brand" href="/"><span class="tick" aria-hidden="true"></span>cortya</a>
-    <nav class="site" aria-label="Main"><a class="nav-cta" href="/docs/api/">API</a><a class="nav-main" href="/teams/">Teams</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="/feedback/" aria-current="page">Feedback</a><details class="more"><summary>More</summary><div><a href="/app/">Desktop app</a><a href="/prompts/">Prompts</a><a href="/integrations/">Integrations</a><a href="/docs/scripting/">Scripting</a><a href="/changelog/">App changelog</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya" target="_blank" rel="noopener noreferrer">GitHub</a></div></details></nav>
+    <nav class="site" aria-label="Main"><a class="nav-cta" href="/docs/api/">API</a><a class="nav-main" href="/teams/">Teams</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="/feedback/" aria-current="page">Feedback</a><details class="more"><summary>More</summary><div><a href="/app/">Desktop app</a><a href="/prompts/">App prompts</a><a href="/integrations/">App integrations</a><a href="/docs/scripting/">App scripting</a><a href="/changelog/">App changelog</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya" target="_blank" rel="noopener noreferrer">GitHub</a></div></details></nav>
             <div class="modeset" role="group" aria-label="Color theme">
               <button type="button" class="modeset__b" data-mode="light" aria-pressed="false" aria-label="Light theme">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.6" y="5.6" width="4.8" height="4.8" transform="rotate(45 8 8)"/><g stroke-linecap="round"><line x1="8" y1="0.5" x2="8" y2="2.5"/><line x1="8" y1="13.5" x2="8" y2="15.5"/><line x1="0.5" y1="8" x2="2.5" y2="8"/><line x1="13.5" y1="8" x2="15.5" y2="8"/></g></svg>
@@ -259,16 +271,17 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
             </div>
   </header>
   <main id="main">
-<section class="hero" style="padding-bottom:8px"><h1>Ask for a feature or <em>report a bug</em></h1><p class="lead">Cortya is shaped by the people who use it. Here is where to tell us, and what happens next. The same forms are for the API: say so in the first line, and never paste your API key or a private question.</p></section>
-<section class="block"><div class="cards"><div class="card"><h3>Request a feature</h3><p>Describe what you are trying to do and what gets in the way. Real situations help us more than finished designs.</p><p><a class="btn" data-prefill href="https://github.com/CortyaHQ/cortya/issues/new?template=feature_request.yml" target="_blank" rel="noopener noreferrer">Request a feature</a></p></div><div class="card"><h3>Vote on ideas</h3><p>See what others have asked for. A thumbs-up on an idea you want tells us how many people it would help.</p><p><a class="btn" href="https://github.com/CortyaHQ/cortya/discussions/categories/ideas" target="_blank" rel="noopener noreferrer">Browse and vote on ideas</a></p></div><div class="card"><h3>Report a bug</h3><p>Something did not work? Tell us the steps and what you expected. Pasting the output of <code>cortya doctor</code> helps a lot.</p><p><a class="btn" data-prefill href="https://github.com/CortyaHQ/cortya/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">Report a bug</a></p></div></div></section>
+<section class="hero" style="padding-bottom:28px"><h1>Ask for a feature or <em>report a bug</em></h1><p class="lead">Cortya is shaped by the people who use it. Here is where to tell us, and what happens next.</p></section>
+<div class="banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Everything posted on GitHub is public.</b> Anyone can read issues and discussions, with your GitHub name on them. Never post an API key, a run's question or answers, or anything about your account or payments. For those, or if you have no GitHub account, write to <a href="mailto:hello@cortya.com">hello@cortya.com</a>.</div></div>
+<section class="block"><div class="cards two"><div class="card"><h3>Write to us privately</h3><p>For your account, a payment, a run, or anything you would not say in public. A run id helps us find a run. Leave out your API key.</p><p><a class="btn" href="mailto:hello@cortya.com">hello@cortya.com</a></p></div><div class="card"><h3>Request a feature</h3><p>Describe what you are trying to do and what gets in the way. Real situations help us more than finished designs.</p><p><a class="btn" data-prefill href="https://github.com/CortyaHQ/cortya/issues/new?template=feature_request.yml" target="_blank" rel="noopener noreferrer">Request a feature (public)</a></p></div><div class="card"><h3>Vote on ideas</h3><p>See what others have asked for. A thumbs-up on an idea you want tells us how many people it would help.</p><p><a class="btn" href="https://github.com/CortyaHQ/cortya/discussions/categories/ideas" target="_blank" rel="noopener noreferrer">Browse and vote on ideas (public)</a></p></div><div class="card"><h3>Report a bug</h3><p>Something did not work? Tell us the steps and what you expected, and say first whether it is the API, the console or the desktop app. For the app, the output of <code>cortya doctor</code> helps a lot.</p><p><a class="btn" data-prefill href="https://github.com/CortyaHQ/cortya/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">Report a bug (public)</a></p></div></div></section>
 <section class="block"><h2>What happens to your request</h2><p class="sub">Accepted ideas become public issues with a status label, and the <a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">roadmap</a> shows where they stand.</p><ul class="checks"><li><strong>considering</strong>: we have read it and are thinking about it.</li><li><strong>planned</strong>: it is on the roadmap.</li><li><strong>building</strong>: someone is working on it now.</li><li><strong>shipped</strong>: it is in a release, and the issue says which one.</li></ul><p class="sub">Not every idea will be built, and we will say so plainly when we decide not to.</p></section>
-<section class="block"><h2>Your privacy</h2><p class="sub">Cortya sends nothing about you when you use these links. If you open the form from inside the app, the link carries your Cortya version and operating system so you do not have to look them up; you see and can edit everything before you submit. Please never include passwords, API keys or private code in a request.</p><p class="sub"><strong>Security problems:</strong> do not post them publicly. Use <a href="https://github.com/CortyaHQ/cortya/security/advisories/new" target="_blank" rel="noopener noreferrer">private vulnerability reporting</a>.</p></section>
+<section class="block"><h2>Your privacy</h2><p class="sub">This page sends nothing about you. GitHub and your email service handle what you send through them under their own terms. If you open the form from inside the desktop app, the link carries your Cortya version and operating system so you do not have to look them up; you see and can edit everything before you submit. Please never include passwords, API keys or private code in a request.</p><p class="sub"><strong>Security problems:</strong> do not post them publicly. Use <a href="https://github.com/CortyaHQ/cortya/security/advisories/new" target="_blank" rel="noopener noreferrer">private vulnerability reporting</a>.</p></section>
 <script>(function(){var q=new URLSearchParams(location.search),v=q.get('v')||'',o=q.get('os')||'';if(!/^[0-9][0-9A-Za-z.+-]{0,24}$/.test(v))v='';var m={windows:'Windows',macos:'macOS',linux:'Linux'};o=m[o.toLowerCase()]||'';if(!v&&!o)return;document.querySelectorAll('a[data-prefill]').forEach(function(a){var u=new URL(a.href);if(v)u.searchParams.set('version',v);if(o)u.searchParams.set('os',o);a.href=u.toString();});})();</script>
 
   </main>
   <footer class="site">
     <span>&copy; Cortya &middot; API: private testing &middot; app: early alpha</span>
-    <nav aria-label="Footer"><a href="/docs/api/">API</a><a href="/teams/">Teams</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="/feedback/">Feedback</a><a href="/app/">Desktop app</a><a href="/download/">Download the app</a><a href="/changelog/">App changelog</a><a href="/prompts/">Prompts</a><a href="/integrations/">Integrations</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya/security/policy" target="_blank" rel="noopener noreferrer">Report a vulnerability</a></nav>
+    <nav aria-label="Footer"><a href="/docs/api/">API</a><a href="/teams/">Teams</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/feedback/">Feedback</a><a href="/app/">Desktop app</a><a href="/download/">Download the app</a><a href="/changelog/">App changelog</a><a href="/prompts/">App prompts</a><a href="/integrations/">App integrations</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya/security/policy" target="_blank" rel="noopener noreferrer">Report a vulnerability</a></nav>
     <span class="footer__controls"><button class="field-mode" id="field-mode" type="button" aria-label="Shuffle background field"></button><span aria-hidden="true">&middot;</span><button class="scheme-mode" id="scheme-mode" type="button" aria-label="Cycle color scheme"></button></span>
   </footer>
 </div>

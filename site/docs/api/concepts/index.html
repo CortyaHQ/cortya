@@ -106,7 +106,7 @@ h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
 .dl{display:flex;gap:14px;align-items:center}
 .hashrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .hashrow .lab{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
-code,.mono{font-family:var(--mono);font-size:13px}
+code,.mono{font-family:var(--mono);font-size:13px}p code,li code{overflow-wrap:anywhere}
 code.hash{flex:1 1 380px;min-width:0;word-break:break-all;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:7px 11px;user-select:all}
 .fname{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-top:8px;word-break:break-all}
 .copy{display:none;font:600 12.5px/1 inherit;font-family:inherit;color:var(--muted);background:transparent;border:1px solid var(--line2);border-radius:8px;padding:8px 12px;cursor:pointer}
@@ -257,7 +257,7 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 <div class="wrap frame">
   <header class="site">
     <a class="brand" href="/"><span class="tick" aria-hidden="true"></span>cortya</a>
-    <nav class="site" aria-label="Main"><a class="nav-cta" href="/docs/api/" aria-current="page">API</a><a class="nav-main" href="/teams/">Teams</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="/feedback/">Feedback</a><details class="more"><summary>More</summary><div><a href="/app/">Desktop app</a><a href="/prompts/">Prompts</a><a href="/integrations/">Integrations</a><a href="/docs/scripting/">Scripting</a><a href="/changelog/">App changelog</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya" target="_blank" rel="noopener noreferrer">GitHub</a></div></details></nav>
+    <nav class="site" aria-label="Main"><a class="nav-cta" href="/docs/api/" aria-current="page">API</a><a class="nav-main" href="/teams/">Teams</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="/feedback/">Feedback</a><details class="more"><summary>More</summary><div><a href="/app/">Desktop app</a><a href="/prompts/">App prompts</a><a href="/integrations/">App integrations</a><a href="/docs/scripting/">App scripting</a><a href="/changelog/">App changelog</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya" target="_blank" rel="noopener noreferrer">GitHub</a></div></details></nav>
             <div class="modeset" role="group" aria-label="Color theme">
               <button type="button" class="modeset__b" data-mode="light" aria-pressed="false" aria-label="Light theme">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.6" y="5.6" width="4.8" height="4.8" transform="rotate(45 8 8)"/><g stroke-linecap="round"><line x1="8" y1="0.5" x2="8" y2="2.5"/><line x1="8" y1="13.5" x2="8" y2="15.5"/><line x1="0.5" y1="8" x2="2.5" y2="8"/><line x1="13.5" y1="8" x2="15.5" y2="8"/></g></svg>
@@ -293,7 +293,7 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
   </main>
   <footer class="site">
     <span>&copy; Cortya &middot; API: private testing &middot; app: early alpha</span>
-    <nav aria-label="Footer"><a href="/docs/api/">API</a><a href="/teams/">Teams</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/feedback/">Feedback</a><a href="/app/">Desktop app</a><a href="/download/">Download the app</a><a href="/changelog/">App changelog</a><a href="/prompts/">Prompts</a><a href="/integrations/">Integrations</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya/security/policy" target="_blank" rel="noopener noreferrer">Report a vulnerability</a></nav>
+    <nav aria-label="Footer"><a href="/docs/api/">API</a><a href="/teams/">Teams</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/feedback/">Feedback</a><a href="/app/">Desktop app</a><a href="/download/">Download the app</a><a href="/changelog/">App changelog</a><a href="/prompts/">App prompts</a><a href="/integrations/">App integrations</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya/security/policy" target="_blank" rel="noopener noreferrer">Report a vulnerability</a></nav>
     <span class="footer__controls"><button class="field-mode" id="field-mode" type="button" aria-label="Shuffle background field"></button><span aria-hidden="true">&middot;</span><button class="scheme-mode" id="scheme-mode" type="button" aria-label="Cycle color scheme"></button></span>
   </footer>
 </div>

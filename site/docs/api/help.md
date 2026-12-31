@@ -71,7 +71,7 @@ Programs get the same as codes: [every error](https://cortya.com/docs/api/rest/#
 
 ### I think my key leaked
 
-Open [API keys](https://console.cortya.com/account/keys) and press **Revoke** next to it. New requests with it are refused at once. Then make a new key, and look at [Runs](https://console.cortya.com/account/runs) for any that are not yours.
+Open [API keys](https://console.cortya.com/account/keys) and press **Revoke** next to it. New requests with it are refused at once. Then make a new key, and look at [Runs](https://console.cortya.com/account/runs) for any that are not yours. [Activity](https://console.cortya.com/account/activity) shows which programs and networks used each key.
 
 ### I am afraid I paid twice
 
@@ -79,4 +79,4 @@ Look at [Runs](https://console.cortya.com/account/runs): each run is listed once
 
 ### It is something else
 
-[The feedback page](https://cortya.com/feedback/) says how to report a problem. Leave out your key and anything private: reports there are public. A security problem goes through [private reporting](https://cortya.com/security/).
+Write to hello@cortya.com if it is about your account, a payment or anything private. You can also [report it on GitHub](https://cortya.com/feedback/), but those reports are public. Leave out your key in both. A security problem goes through [private reporting](https://cortya.com/security/).

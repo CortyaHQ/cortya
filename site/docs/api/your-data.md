@@ -23,6 +23,7 @@ It may be processed outside your country.
 | Your question and context | Not stored and not logged. In memory while the run works |
 | The answers and the verdict | Not stored and not logged. In memory for one hour after the run, so that you can fetch them |
 | Facts about each run: when, which team, which model, how much text, what it cost | Yes, for 13 months |
+| What used your keys: the day, the program and a shortened network address | Yes, for 30 days. You see it under [Activity](https://console.cortya.com/account/activity) |
 | Teams and roles you save | Yes, until you delete them. Backups can hold them for up to 14 days more |
 | Your key | Not the key itself: a hash of it, its first characters after `ctya_`, its name, limit and dates |
 

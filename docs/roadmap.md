@@ -8,18 +8,18 @@ Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [The desktop app](#t
 - **The API is live in private testing, for approved accounts only.** It works over MCP at `https://api.cortya.com/mcp`:
   - `ask` gets 2 to 5 answers to the same question, side by side.
   - `deliberate` has three seats answer and vote on each other's claims, then a chair writes a verdict that keeps the disagreement.
-  - `get_run` and `status` fetch a slow run and show what you can still spend.
+  - `list_teams`, `get_run` and `status` list the teams, fetch a slow run and show what you can still spend. They are free.
 - The [API reference](https://cortya.com/docs/api/) covers connecting, keys, limits, errors and data handling.
 
 ## Next
-- **Teams**: groups of expert roles for one kind of question. The [Teams page](https://cortya.com/teams/) shows them: Product and Exec are available in private testing, the other 12 are coming. You can also save your own teams and roles over REST.
+- **Teams**: groups of expert roles for one kind of question. The [Teams page](https://cortya.com/teams/) shows them: 10 are available in private testing, and 4 more are coming. You can also save your own teams and roles over REST.
 - **REST**: the same runs from any program, without an MCP client. Available in private testing.
 
 ## Later
 - **A general release.** The API will open to everyone when it is ready.
 
 ## The desktop app
-The [app](https://cortya.com/app/) (early alpha, for Windows, macOS and Linux) is no longer the main focus. It gets security and serious-bug fixes only, and no new features are planned for it. You can still [download it](https://cortya.com/download/). Windows builds are not code-signed yet ([#11](https://github.com/CortyaHQ/cortya/issues/11)). The [release criteria](release-criteria.md) say what early alpha, beta and 1.0.0 mean for the app.
+The [app](https://cortya.com/app/) (early alpha, for Windows, macOS and Linux) is no longer developed. It gets security and serious-bug fixes only, and no new features are planned for it. You can still [download it](https://cortya.com/download/). Windows builds are not code-signed yet ([#11](https://github.com/CortyaHQ/cortya/issues/11)). The [release criteria](release-criteria.md) say what early alpha, beta and 1.0.0 mean for the app.
 
 An open issue that asks for a new app feature is a record of the request, not a plan.
 

@@ -208,7 +208,7 @@ Example response (`202`, made up):
   "created_at": "2026-12-29T12:00:00.000000000Z",
   "finished_at": null,
   "cost_usd": 0.0,
-  "held_usd": 4.848284,
+  "held_usd": 4.85,
   "result_available": false,
   "verdict": null,
   "claims": [],
@@ -248,7 +248,7 @@ Example response (made up and shortened to one seat):
 
 ```json
 {
-  "max_hold_usd": 4.848284,
+  "max_hold_usd": 4.85,
   "would_start": true,
   "error": null,
   "seats": [
@@ -291,8 +291,8 @@ Example response (a Product team run on an invented question, shortened: long te
   "depth": "standard",
   "created_at": "2026-12-29T12:00:00.000000000Z",
   "finished_at": "2026-12-29T12:01:08.000000000Z",
-  "cost_usd": 0.266939,
-  "held_usd": 4.848284,
+  "cost_usd": 0.27,
+  "held_usd": 4.85,
   "result_available": true,
   "verdict": {
     "accepted": "Use a hosted identity service and do not build login in-house. Choose a mainstream ...",

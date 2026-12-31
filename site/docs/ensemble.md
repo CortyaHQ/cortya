@@ -1,8 +1,8 @@
 # Ensemble: ask several AI models and compare
 
-Ensemble lets you put one question to several AI services you already pay for, then compare, cross-check and summarise what they say. It is new and used from the command line (the in-window version comes later). It is a second opinion, not proof: models can all be wrong together, so check what matters before acting.
+Ensemble lets you put one question to several AI services you already pay for, then compare, cross-check and summarise what they say. You can use it in the window or from the command line. It is a second opinion, not proof: models can all be wrong together, so check what matters before acting.
 
-Cortya has no AI of its own and no account. Every call goes straight from your computer to the service you chose, with your own key.
+The app has no AI of its own and needs no account. With your own key, every call goes straight from your computer to the service you chose.
 
 ## Your connections and keys
 
