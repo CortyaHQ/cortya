@@ -2,7 +2,7 @@
 
 Bring a team of AI models into the tool you already use. The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models and get their answers side by side, or one verdict after they have voted on each other's claims.
 
-**Sign up at https://console.cortya.com with your email address or Google.** Runs are paid from a balance you buy, and [new accounts have lower limits](https://cortya.com/docs/api/#new-accounts). There are ten built-in teams with expert roles (`product`, `exec`, `debug`, `review`, `writing`, `research`, `sales`, `marketing`, `security`, `career`), and you can save your own teams and roles over REST.
+**Sign up at https://console.cortya.com with your email address or Google.** Runs are paid from a balance you buy, and [accounts you sign up yourself have lower limits](https://cortya.com/docs/api/#new-accounts). There are ten built-in teams with expert roles (`product`, `exec`, `debug`, `review`, `writing`, `research`, `sales`, `marketing`, `security`, `career`), and you can save your own teams and roles over REST.
 
 This repository is the public home of Cortya: releases, documentation, the roadmap and feedback. Development happens in a private repository.
 
@@ -27,7 +27,7 @@ claude mcp add --transport http cortya https://api.cortya.com/mcp --header "Auth
 ```
 
 - `ask`: 2 to 5 answers to the same question, side by side.
-- `deliberate`: three seats answer and vote on each other's claims, then a chair writes a verdict that keeps the disagreement. With `team`, a team's roles fill the seats; `list_teams` lists the teams.
+- `deliberate`: several seats (three without a team, three or four in a built-in team, up to five in your own) answer and vote on each other's claims, then a chair writes a verdict that keeps the disagreement. With `team`, a team's roles fill the seats; `list_teams` lists the teams.
 - `get_run` fetches a run that is still working; `status` shows what you can still spend.
 
 Programs can use REST at `https://api.cortya.com/v1` with the same key: start, read, list and cancel runs, check status, and save your own teams and roles. Your runs and spend, with a CSV file, are at https://console.cortya.com/account/runs. See the [REST reference](https://cortya.com/docs/api/rest/), with examples in curl, Python and TypeScript.

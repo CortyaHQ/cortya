@@ -1,6 +1,6 @@
 # Cortya API
 
-Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Runs are paid from a balance you buy, and [new accounts have lower limits](#new-accounts).
+Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Runs are paid from a balance you buy, and [accounts you sign up yourself have lower limits](#new-accounts).
 
 The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models. You get their answers side by side, or a verdict after they have voted on each other's claims. Runs spend money from your Cortya balance.
 
@@ -32,7 +32,7 @@ For an AI assistant: [llms-full.txt](https://cortya.com/llms-full.txt) holds all
 
 ## Quickstart
 
-You need an account that has been set up for the API and has balance to spend.
+You need an account with balance. Sign up at [console.cortya.com](https://console.cortya.com), then add balance under [Billing](https://console.cortya.com/account/billing).
 
 The console's [Connect](https://console.cortya.com/account/connect) page walks through these steps and shows when your first request has arrived. If the console shows you a **Setup guide**, it takes you through the same steps up to your first question.
 
@@ -83,19 +83,19 @@ Do not put a key in a file you commit or share. To revoke one, press **Revoke** 
 | Waiting for a turn | A deliberate that has waited 30 minutes is given up, with nothing sent |
 | Length of a run | Stopped after 30 minutes of work |
 
-On the Limits page you can set your own daily limits up to $100, or turn them off, unless yours is a [new account](#new-accounts). With one off, a leaked key or a script that runs away can spend your whole balance in a day, and keep auto reload charging. The limit for one run is never off.
+On the Limits page you can set your own daily limits up to $100, or turn them off, unless you [signed up yourself](#new-accounts). With one off, a leaked key or a script that runs away can spend your whole balance in a day, and keep auto reload charging. The limit for one run is never off.
 
 ### New accounts
 
-An account you signed up for yourself starts with lower limits, against stolen cards:
+An account you signed up for yourself has these limits, against stolen cards. Only the $100 limit ends: it is for the first 30 days. The $50 limit on buying in 24 hours and the $25 limit on spending in a day stay until we raise them when you ask: write to hello@cortya.com.
 
-| A new account | At most |
+| Your account | At most |
 |---|---|
 | Buys, in any 24 hours | $50 |
 | Buys, in its first 30 days | $100 |
 | Spends in a day, app and API together | $25. You can set less on the Limits page, but not more, and you cannot turn it off |
 
-Auto reload counts as buying, and so does a payment page that is still open. If you need more, write to hello@cortya.com. A new account is suspended if a payment is disputed or its bank reports fraud.
+Auto reload counts as buying, and so does a payment page that is still open. Such an account is suspended if a payment is disputed or its bank reports fraud.
 
 All amounts are dollars of your balance: you get as much balance as you pay for, and each run has a price. Each run is rounded up to the next cent.
 

@@ -287,17 +287,28 @@ API=https://api.cortya.com/v1
 AUTH=&quot;Authorization: Bearer $CORTYA_API_KEY&quot;
 JSON=&quot;Content-Type: application/json&quot;
 
-# Free: what would it set aside?
-curl -sS &quot;$API/runs&quot; -H &quot;$AUTH&quot; -H &quot;$JSON&quot; -d &quot;$(jq -c &#39;. + {dry_run: true}&#39; &lt;&lt;&lt;&quot;$BODY&quot;)&quot; | jq &#39;{max_hold_usd, would_start, error}&#39;
+# Free: what would it set aside? If it would not start, the reply says why.
+QUOTE=$(curl -sS &quot;$API/runs&quot; -H &quot;$AUTH&quot; -H &quot;$JSON&quot; -d &quot;$(jq -c &#39;. + {dry_run: true}&#39; &lt;&lt;&lt;&quot;$BODY&quot;)&quot;)
+if [ &quot;$(jq -r &#39;.would_start&#39; &lt;&lt;&lt;&quot;$QUOTE&quot;)&quot; != true ]; then
+  printf &#39;Not started:\n%s\n&#39; &quot;$QUOTE&quot;
+else
+  jq &#39;{max_hold_usd, would_start}&#39; &lt;&lt;&lt;&quot;$QUOTE&quot;
 
-# Spends money.
-RUN_ID=$(curl -sS &quot;$API/runs&quot; -H &quot;$AUTH&quot; -H &quot;$JSON&quot; -H &quot;Idempotency-Key: login-$(date +%s)-$RANDOM&quot; -d &quot;$BODY&quot; | jq -r &#39;.run_id // empty&#39;)
+  # Spends money.
+  RUN=$(curl -sS &quot;$API/runs&quot; -H &quot;$AUTH&quot; -H &quot;$JSON&quot; -H &quot;Idempotency-Key: login-$(date +%s)-$RANDOM&quot; -d &quot;$BODY&quot;)
+  RUN_ID=$(jq -r &#39;.run_id // empty&#39; &lt;&lt;&lt;&quot;$RUN&quot;)
 
-while [ -n &quot;$RUN_ID&quot; ]; do
-  RUN=$(curl -sS &quot;$API/runs/$RUN_ID&quot; -H &quot;$AUTH&quot;)
-  case $(jq -r &#39;.status // &quot;error&quot;&#39; &lt;&lt;&lt;&quot;$RUN&quot;) in waiting|working) sleep 5 ;; *) break ;; esac
-done
-jq &#39;{status, cost_usd, declined, answer: (.verdict.accepted // .verdict.raw), dissent: .verdict.dissent, error}&#39; &lt;&lt;&lt;&quot;$RUN&quot;</pre><button class="copy" type="button" data-copy-from="doc-code-2" aria-label="Copy sh command">Copy</button></div>
+  if [ -z &quot;$RUN_ID&quot; ]; then
+    printf &#39;No run id in the reply:\n%s\n&#39; &quot;$RUN&quot;
+  else
+    echo &quot;run_id: $RUN_ID&quot;
+    while :; do
+      RUN=$(curl -sS &quot;$API/runs/$RUN_ID&quot; -H &quot;$AUTH&quot;)
+      case $(jq -r &#39;.status // &quot;error&quot;&#39; &lt;&lt;&lt;&quot;$RUN&quot;) in waiting|working) sleep 5 ;; *) break ;; esac
+    done
+    jq &#39;{status, cost_usd, declined, answer: (.verdict.accepted // .verdict.raw), dissent: .verdict.dissent, error}&#39; &lt;&lt;&lt;&quot;$RUN&quot;
+  fi
+fi</pre><button class="copy" type="button" data-copy-from="doc-code-2" aria-label="Copy sh command">Copy</button></div>
 <h3 id="python">Python</h3>
 <p>Python 3.9 or later, no packages. Save it as <code>first_run.py</code>.</p>
 <div class="codeblock"><span class="cap">python</span><pre id="doc-code-3">import json
@@ -565,7 +576,7 @@ console.log(&quot;Cost in dollars:&quot;, run.cost_usd);</pre><button class="cop
 <h2 id="the-run-object">The run object</h2>
 <p>A field that does not apply is <code>null</code> or <code>[]</code>, never absent. The full schema is in <a href="/docs/api/openapi.json">openapi.json</a>.</p>
 <div class="ref"><table class="ref"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>waiting</code>, <code>working</code>, <code>done</code>, <code>failed</code>, <code>cancelled</code> or <code>lost</code>.</td></tr><tr><td><code>cost_usd</code></td><td>What the run cost so far. <code>null</code> means unknown, not free.</td></tr><tr><td><code>held_usd</code></td><td>The most that was set aside for it.</td></tr><tr><td><code>verdict</code>, <code>claims</code>, <code>changes</code>, <code>counterpoint</code></td><td>What a deliberate run concluded, and how the seats voted.</td></tr><tr><td><code>seats</code>, <code>failed_votes</code></td><td>Each seat&#39;s answer, and what failed.</td></tr><tr><td><code>declined</code></td><td>Plain words for the person when models declined the question, so that the run reached no conclusion. The <code>status</code> is then <code>done</code>. <code>null</code> otherwise.</td></tr><tr><td><code>note</code></td><td>Something to know before acting on the reply.</td></tr><tr><td><code>error</code></td><td>Why a run failed or was lost, as an <a href="#errors">error</a> object.</td></tr></tbody></table></div>
-<p>A run whose ending was not recorded says so in <code>error</code> and <code>note</code>, has status <code>lost</code> and is not marked retryable: it may have finished. It is charged for what it had sent.</p>
+<p>A run whose ending was not recorded says so in <code>error</code> and <code>note</code>, has status <code>lost</code> and is not marked retryable: it may have finished. It may be charged for what it had sent.</p>
 <h2 id="list-runs">List runs</h2>
 <p>Newest first, without their content: <code>verdict</code>, <code>claims</code>, <code>changes</code>, <code>counterpoint</code>, <code>seats</code> and <code>failed_votes</code> are empty. <code>limit</code> is 1 to 100 (default 20). Pass <code>next_cursor</code> back as <code>cursor</code> for the next page.</p>
 <div class="codeblock"><span class="cap">sh</span><pre id="doc-code-11">curl -sS &quot;https://api.cortya.com/v1/runs?limit=5&quot; \

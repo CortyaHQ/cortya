@@ -86,7 +86,7 @@ The key can spend the person's money. It starts with `ctya_`.
 Ask the person to do this in their browser:
 
 1. Sign up or sign in at [console.cortya.com](https://console.cortya.com).
-2. Check the balance under [Billing](https://console.cortya.com/account/billing) and add to it if needed. A new account starts with nothing, and can buy at most $50 in any 24 hours. While a run works it sets aside the most it could cost, about $5 to $6 for the Product or Exec team, and then gives back what it did not use. With less than that, such a run does not start.
+2. Check the balance under [Billing](https://console.cortya.com/account/billing) and add to it if needed. A new account starts with nothing. If they signed up themselves, they can buy at most $50 in any 24 hours, until Cortya raises that on request (hello@cortya.com). While a run works it sets aside the most it could cost, about $5 to $6 for the Product or Exec team, and then gives back what it did not use. With less than that, such a run does not start.
 3. [Make a key](https://console.cortya.com/account/keys/new) and copy it. It is shown once. A daily limit of $10 leaves room for one team run at a time.
 
 ## Step 2: connect Claude Code
@@ -113,7 +113,8 @@ Call Cortya's `status` tool. It costs nothing. Tell the person their balance and
 
 - **There is no such tool:** the command was run in another folder, or this is still the old session.
 - **It says a valid API key is required:** the key was not copied whole, or it has expired or been revoked. Ask the person to run `claude mcp remove cortya`, and do step 2 again.
-- **It says the account has no plan:** there is no balance. The person can add some under [Billing](https://console.cortya.com/account/billing).
+- **The balance is $0.00:** setup works, but no question can run. `status` shows a notice that there is no money. The person adds money under [Billing](https://console.cortya.com/account/billing).
+- **Later, a run is refused because there is no plan or the balance is too low:** both mean that the person needs to add money under Billing.
 - **It says the account is not set up:** stop. The person can write to hello@cortya.com.
 
 Setup is done. Tell the person so, and do not ask Cortya a question just to try it.
@@ -137,7 +138,7 @@ Ask the person what they want to decide. Pick the team that fits:
 
 If none fits, use `deliberate` without a team. For a few opinions without a verdict, use `ask`, which costs less. `list_teams` is free and also shows the person's own teams.
 
-**Before you spend, ask.** Say which team you would use, exactly what you would send, and what it may cost. What we saw: in 23 runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. That is not a promise. Wait for a clear yes, for this question and for each one after it.
+**Before you spend, ask.** Say which team you would use, exactly what you would send, and what it may cost. What we saw: in 23 deliberate runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. That is not a promise. Wait for a clear yes, for this question and for each one after it.
 
 Then call `deliberate` once, with `team`, the whole question in `question`, and the facts, code and limits it needs in `context`. The team sees nothing else. Leave out secrets, and anything the person did not agree to send.
 
@@ -497,7 +498,7 @@ You pay for each run from a balance in dollars. This page has the parts most peo
 
 ## What a run costs
 
-What we saw: in 23 runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. That is not a price or a promise. A long question, a long context or a higher depth costs more.
+What we saw: in 23 deliberate runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. That is not a price or a promise. A long question, a long context or a higher depth costs more.
 
 - **`ask`** costs less than `deliberate`: there are fewer calls, and no votes or verdict.
 - **Free:** `status`, `list_teams`, `get_run`, `dry_run`, and saving teams and roles.
@@ -531,7 +532,7 @@ If that happens: wait for runs still working, choose a lower depth, shorten the 
 
 Days end at 00:00 UTC. A daily limit on each key is your best protection if a key leaks or a script runs away. You can turn your own daily limits off, but then nothing but your balance stops either.
 
-**New accounts** can spend at most $25 a day. They can set less, but not more, and cannot turn it off. They can also buy only so much: see [add balance](#add-balance).
+**An account you signed up for yourself** can spend at most $25 a day. You can set less, but not more, and cannot turn it off. This limit stays until we raise it when you ask: write to hello@cortya.com. There are limits on buying too: see [add balance](#add-balance).
 
 ## What you pay for when something goes wrong
 
@@ -539,7 +540,9 @@ Days end at 00:00 UTC. A daily limit on each key is your best protection if a ke
 |---|---|
 | The run was refused before it started | No |
 | You stopped waiting, or closed your assistant | Usually yes: the run may go on. See [hanging up](https://cortya.com/docs/api/assistants/#long-runs-and-hanging-up) |
-| The run was cancelled or stopped | For what had already been sent |
+| You cancelled the run or revoked its key, or it ran out of time | For what had already been sent |
+| A deploy of ours stopped it, or you could not collect its result because of one | No |
+| It was lost in an unexpected failure | It may be charged for what it had already sent |
 | The models declined, or there was no verdict | For the calls that were made |
 | The question was asked again | Yes, as a new run |
 
@@ -559,9 +562,13 @@ To see which program and network used each key, open [Activity](https://console.
 
 ## Add balance
 
-You add balance under [Billing](https://console.cortya.com/account/billing): $10 adds $10. Your first purchase adds 10% on top, up to $10, once per person, as [the terms](https://cortya.com/terms/) describe. If you are offered auto reload there, the amounts are shown before you pay and you can turn it off. How long balance lasts, refunds and auto reload are in [the terms](https://cortya.com/terms/).
+Signing up is free. You add balance under [Billing](https://console.cortya.com/account/billing): $10 to $500 at a time, in whole US dollars, paid by card or Link on Stripe's page. $10 adds $10. Your first purchase adds 10% on top, up to $10, once per person, as [the terms](https://cortya.com/terms/) describe.
 
-A new account can buy at most $50 in any 24 hours, and $100 in its first 30 days, auto reload included. If you need more, write to hello@cortya.com. [All limits of new accounts](https://cortya.com/docs/api/#new-accounts)
+Before your first payment you are asked about auto reload, and it is already selected: it adds $20 each time your balance falls below $5, at most $200 a month. You can choose not to have it, or turn it off later under Billing.
+
+Balance you buy can be spent for 12 months from the day you pay. If you ask for a refund, we can return what you paid for the part you have not used: write to hello@cortya.com. [The terms](https://cortya.com/terms/) have the details.
+
+An account you signed up for yourself can buy at most $50 in any 24 hours, and $100 in its first 30 days, auto reload included. Only the $100 limit ends after those 30 days. The $50 limit on buying, and the $25 a day limit on spending, stay until we raise them when you ask: write to hello@cortya.com. [All limits of these accounts](https://cortya.com/docs/api/#new-accounts)
 
 ---
 
@@ -622,7 +629,7 @@ Page: https://cortya.com/docs/api/help/
 
 ### Can I use it now?
 
-Yes. Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Then add balance under [Billing](https://console.cortya.com/account/billing): no run starts without it. [New accounts](https://cortya.com/docs/api/#new-accounts) have lower limits on what they buy and spend.
+Yes. Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Then add balance under [Billing](https://console.cortya.com/account/billing): no run starts without it. [Accounts you sign up yourself](https://cortya.com/docs/api/#new-accounts) have lower limits on what they buy and spend.
 
 ### Is a team right more often than one model?
 
@@ -654,7 +661,7 @@ Not the model. Over REST you can choose which company's model fills a seat. See 
 
 ### How long does it take?
 
-What we saw: in 23 runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. When many people ask at once, a run may wait its turn first.
+What we saw: in 23 deliberate runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. When many people ask at once, a run may wait its turn first.
 
 ### Can I ask in another language?
 
@@ -675,7 +682,7 @@ Find what your assistant or program says. Nothing in this table was charged, unl
 | Not set up (`not_set_up`) | Your account cannot use the API | Write to hello@cortya.com |
 | No plan (`no_plan`) | There is nothing to spend from | Add balance under [Billing](https://console.cortya.com/account/billing) |
 | The balance has too little left (`balance_too_low`) | The run must [set aside](https://cortya.com/docs/api/cost/#why-a-run-needs-more-than-it-costs) more than you have | Add balance, or use a lower depth |
-| A daily limit has no room (`key_daily_limit`, `person_daily_limit`) | The most this run could cost does not fit in what is left today | Wait for other runs to end, choose a cheaper run, or raise the limit in the console. A [new account](https://cortya.com/docs/api/#new-accounts) cannot go above $25 a day |
+| A daily limit has no room (`key_daily_limit`, `person_daily_limit`) | The most this run could cost does not fit in what is left today | Wait for other runs to end, choose a cheaper run, or raise the limit in the console. An [account you signed up for yourself](https://cortya.com/docs/api/#new-accounts) cannot go above $25 a day until we raise it (hello@cortya.com) |
 | More than the limit for one run (`run_too_large`) | High depth, many seats or a long text | Lower the depth, or shorten the text |
 | Text over the limit (`text_too_long`) | Question and context are over 30,000 characters | Send only the parts that matter |
 | Looks like a secret (`secret_found`) | A password or key seems to be in the text | Replace it with `<redacted>` and send again |
@@ -683,7 +690,7 @@ Find what your assistant or program says. Nothing in this table was charged, unl
 | Still working, with a run id | Nothing is wrong. Teams take a minute or more | Have your assistant fetch it with `get_run`. Do not ask again |
 | The models declined | They would not answer the question as it was put. **Charged for what was used** | Read what the result suggests, and ask in another way |
 | No verdict | A step failed or did not fit. **Charged for what was used** | The answers are still in the result. Try a shorter question |
-| No such run | It ended more than an hour ago, was started with another key, or the service restarted | See how it ended under [Runs](https://console.cortya.com/account/runs) |
+| No such run | The service has no record of it for this key, for example because it was started with another key. A run lost in an unexpected failure may have been charged | See how it ended under [Runs](https://console.cortya.com/account/runs) |
 
 Programs get the same as codes: [every error](https://cortya.com/docs/api/rest/#errors).
 
@@ -705,7 +712,7 @@ Page: https://cortya.com/docs/api/
 
 # Cortya API
 
-Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Runs are paid from a balance you buy, and [new accounts have lower limits](#new-accounts).
+Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Runs are paid from a balance you buy, and [accounts you sign up yourself have lower limits](#new-accounts).
 
 The Cortya API lets Claude Code, another MCP client, or your own program put a question to several AI models. You get their answers side by side, or a verdict after they have voted on each other's claims. Runs spend money from your Cortya balance.
 
@@ -737,7 +744,7 @@ For an AI assistant: [llms-full.txt](https://cortya.com/llms-full.txt) holds all
 
 ## Quickstart
 
-You need an account that has been set up for the API and has balance to spend.
+You need an account with balance. Sign up at [console.cortya.com](https://console.cortya.com), then add balance under [Billing](https://console.cortya.com/account/billing).
 
 The console's [Connect](https://console.cortya.com/account/connect) page walks through these steps and shows when your first request has arrived. If the console shows you a **Setup guide**, it takes you through the same steps up to your first question.
 
@@ -788,19 +795,19 @@ Do not put a key in a file you commit or share. To revoke one, press **Revoke** 
 | Waiting for a turn | A deliberate that has waited 30 minutes is given up, with nothing sent |
 | Length of a run | Stopped after 30 minutes of work |
 
-On the Limits page you can set your own daily limits up to $100, or turn them off, unless yours is a [new account](#new-accounts). With one off, a leaked key or a script that runs away can spend your whole balance in a day, and keep auto reload charging. The limit for one run is never off.
+On the Limits page you can set your own daily limits up to $100, or turn them off, unless you [signed up yourself](#new-accounts). With one off, a leaked key or a script that runs away can spend your whole balance in a day, and keep auto reload charging. The limit for one run is never off.
 
 ### New accounts
 
-An account you signed up for yourself starts with lower limits, against stolen cards:
+An account you signed up for yourself has these limits, against stolen cards. Only the $100 limit ends: it is for the first 30 days. The $50 limit on buying in 24 hours and the $25 limit on spending in a day stay until we raise them when you ask: write to hello@cortya.com.
 
-| A new account | At most |
+| Your account | At most |
 |---|---|
 | Buys, in any 24 hours | $50 |
 | Buys, in its first 30 days | $100 |
 | Spends in a day, app and API together | $25. You can set less on the Limits page, but not more, and you cannot turn it off |
 
-Auto reload counts as buying, and so does a payment page that is still open. If you need more, write to hello@cortya.com. A new account is suspended if a payment is disputed or its bank reports fraud.
+Auto reload counts as buying, and so does a payment page that is still open. Such an account is suspended if a payment is disputed or its bank reports fraud.
 
 All amounts are dollars of your balance: you get as much balance as you pay for, and each run has a price. Each run is rounded up to the next cent.
 
@@ -913,7 +920,7 @@ Gets 2 to 5 answers to the same question, side by side. Up to three come from di
 
 ### deliberate
 
-Three seats answer, vote on each other's claims, and a chair writes a verdict that keeps the disagreement. It takes minutes and costs more than `ask`.
+Several seats (three without a team, three or four in a built-in team, up to five in your own) answer, vote on each other's claims, and a chair writes a verdict that keeps the disagreement. It takes minutes and costs more than `ask`.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -976,7 +983,7 @@ A call waits up to 50 seconds, then returns a `run_id` for `get_run`. **From the
 
 Breaking off `get_run` ends only the wait, not the run. Once you have a run id, an MCP client cannot cancel the run except by revoking its key; over REST there is a [cancel call](https://cortya.com/docs/api/rest/#cancel-a-run). Do not ask again to get a result: that starts, and charges, a second run.
 
-Results are kept in memory for one hour. A restart or a new deployment of the service stops runs under way and forgets results. A lost run is charged for what it had already sent. After that, `get_run` still says how the run ended and what it cost, without the answers.
+Results are kept in memory for one hour. When we deploy a new version, runs under way are given time to finish. A run the deploy stops, or whose result you could not collect because of it, is not charged. If the service fails unexpectedly, a lost run may be charged for what it had already sent. After the hour, or a restart, `get_run` still says how the run ended and what it cost, without the answers.
 
 ## MCP by hand
 
@@ -1067,7 +1074,7 @@ What a tool refuses comes back as a normal response with `isError` set to `true`
 - **Not sent:** a bad argument, text over the length limit, or text that looks as if it holds a secret. The secret check is on by default; the owner of a key can [turn it off for that key](https://cortya.com/docs/api/#data) in the console.
 - **Not started, and nothing was charged:** a spending limit or the plan balance would be passed, you already have two deliberates going, the queue is full, the account is not set up, a model is not available, or the service is off or restarting.
 - **Starting is taking too long:** the run may still start and be charged. Call `status` before asking again.
-- **No such run:** it never existed for this key, finished more than an hour ago, or was lost in a restart.
+- **No such run:** the service has no record of it for this key. It never existed, was started with another key, or was lost. A run one of our deploys stops is not charged; one lost in an unexpected failure may be charged for what it had sent.
 
 ---
 
@@ -1111,17 +1118,28 @@ API=https://api.cortya.com/v1
 AUTH="Authorization: Bearer $CORTYA_API_KEY"
 JSON="Content-Type: application/json"
 
-# Free: what would it set aside?
-curl -sS "$API/runs" -H "$AUTH" -H "$JSON" -d "$(jq -c '. + {dry_run: true}' <<<"$BODY")" | jq '{max_hold_usd, would_start, error}'
+# Free: what would it set aside? If it would not start, the reply says why.
+QUOTE=$(curl -sS "$API/runs" -H "$AUTH" -H "$JSON" -d "$(jq -c '. + {dry_run: true}' <<<"$BODY")")
+if [ "$(jq -r '.would_start' <<<"$QUOTE")" != true ]; then
+  printf 'Not started:\n%s\n' "$QUOTE"
+else
+  jq '{max_hold_usd, would_start}' <<<"$QUOTE"
 
-# Spends money.
-RUN_ID=$(curl -sS "$API/runs" -H "$AUTH" -H "$JSON" -H "Idempotency-Key: login-$(date +%s)-$RANDOM" -d "$BODY" | jq -r '.run_id // empty')
+  # Spends money.
+  RUN=$(curl -sS "$API/runs" -H "$AUTH" -H "$JSON" -H "Idempotency-Key: login-$(date +%s)-$RANDOM" -d "$BODY")
+  RUN_ID=$(jq -r '.run_id // empty' <<<"$RUN")
 
-while [ -n "$RUN_ID" ]; do
-  RUN=$(curl -sS "$API/runs/$RUN_ID" -H "$AUTH")
-  case $(jq -r '.status // "error"' <<<"$RUN") in waiting|working) sleep 5 ;; *) break ;; esac
-done
-jq '{status, cost_usd, declined, answer: (.verdict.accepted // .verdict.raw), dissent: .verdict.dissent, error}' <<<"$RUN"
+  if [ -z "$RUN_ID" ]; then
+    printf 'No run id in the reply:\n%s\n' "$RUN"
+  else
+    echo "run_id: $RUN_ID"
+    while :; do
+      RUN=$(curl -sS "$API/runs/$RUN_ID" -H "$AUTH")
+      case $(jq -r '.status // "error"' <<<"$RUN") in waiting|working) sleep 5 ;; *) break ;; esac
+    done
+    jq '{status, cost_usd, declined, answer: (.verdict.accepted // .verdict.raw), dissent: .verdict.dissent, error}' <<<"$RUN"
+  fi
+fi
 ```
 
 ### Python
@@ -1460,7 +1478,7 @@ A field that does not apply is `null` or `[]`, never absent. The full schema is 
 | `note` | Something to know before acting on the reply. |
 | `error` | Why a run failed or was lost, as an [error](#errors) object. |
 
-A run whose ending was not recorded says so in `error` and `note`, has status `lost` and is not marked retryable: it may have finished. It is charged for what it had sent.
+A run whose ending was not recorded says so in `error` and `note`, has status `lost` and is not marked retryable: it may have finished. It may be charged for what it had sent.
 
 ## List runs
 

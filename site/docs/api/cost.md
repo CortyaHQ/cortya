@@ -4,7 +4,7 @@ You pay for each run from a balance in dollars. This page has the parts most peo
 
 ## What a run costs
 
-What we saw: in 23 runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. That is not a price or a promise. A long question, a long context or a higher depth costs more.
+What we saw: in 23 deliberate runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. That is not a price or a promise. A long question, a long context or a higher depth costs more.
 
 - **`ask`** costs less than `deliberate`: there are fewer calls, and no votes or verdict.
 - **Free:** `status`, `list_teams`, `get_run`, `dry_run`, and saving teams and roles.
@@ -38,7 +38,7 @@ If that happens: wait for runs still working, choose a lower depth, shorten the 
 
 Days end at 00:00 UTC. A daily limit on each key is your best protection if a key leaks or a script runs away. You can turn your own daily limits off, but then nothing but your balance stops either.
 
-**New accounts** can spend at most $25 a day. They can set less, but not more, and cannot turn it off. They can also buy only so much: see [add balance](#add-balance).
+**An account you signed up for yourself** can spend at most $25 a day. You can set less, but not more, and cannot turn it off. This limit stays until we raise it when you ask: write to hello@cortya.com. There are limits on buying too: see [add balance](#add-balance).
 
 ## What you pay for when something goes wrong
 
@@ -46,7 +46,9 @@ Days end at 00:00 UTC. A daily limit on each key is your best protection if a ke
 |---|---|
 | The run was refused before it started | No |
 | You stopped waiting, or closed your assistant | Usually yes: the run may go on. See [hanging up](https://cortya.com/docs/api/assistants/#long-runs-and-hanging-up) |
-| The run was cancelled or stopped | For what had already been sent |
+| You cancelled the run or revoked its key, or it ran out of time | For what had already been sent |
+| A deploy of ours stopped it, or you could not collect its result because of one | No |
+| It was lost in an unexpected failure | It may be charged for what it had already sent |
 | The models declined, or there was no verdict | For the calls that were made |
 | The question was asked again | Yes, as a new run |
 
@@ -66,6 +68,10 @@ To see which program and network used each key, open [Activity](https://console.
 
 ## Add balance
 
-You add balance under [Billing](https://console.cortya.com/account/billing): $10 adds $10. Your first purchase adds 10% on top, up to $10, once per person, as [the terms](https://cortya.com/terms/) describe. If you are offered auto reload there, the amounts are shown before you pay and you can turn it off. How long balance lasts, refunds and auto reload are in [the terms](https://cortya.com/terms/).
+Signing up is free. You add balance under [Billing](https://console.cortya.com/account/billing): $10 to $500 at a time, in whole US dollars, paid by card or Link on Stripe's page. $10 adds $10. Your first purchase adds 10% on top, up to $10, once per person, as [the terms](https://cortya.com/terms/) describe.
 
-A new account can buy at most $50 in any 24 hours, and $100 in its first 30 days, auto reload included. If you need more, write to hello@cortya.com. [All limits of new accounts](https://cortya.com/docs/api/#new-accounts)
+Before your first payment you are asked about auto reload, and it is already selected: it adds $20 each time your balance falls below $5, at most $200 a month. You can choose not to have it, or turn it off later under Billing.
+
+Balance you buy can be spent for 12 months from the day you pay. If you ask for a refund, we can return what you paid for the part you have not used: write to hello@cortya.com. [The terms](https://cortya.com/terms/) have the details.
+
+An account you signed up for yourself can buy at most $50 in any 24 hours, and $100 in its first 30 days, auto reload included. Only the $100 limit ends after those 30 days. The $50 limit on buying, and the $25 a day limit on spending, stay until we raise them when you ask: write to hello@cortya.com. [All limits of these accounts](https://cortya.com/docs/api/#new-accounts)

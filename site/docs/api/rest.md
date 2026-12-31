@@ -36,17 +36,28 @@ API=https://api.cortya.com/v1
 AUTH="Authorization: Bearer $CORTYA_API_KEY"
 JSON="Content-Type: application/json"
 
-# Free: what would it set aside?
-curl -sS "$API/runs" -H "$AUTH" -H "$JSON" -d "$(jq -c '. + {dry_run: true}' <<<"$BODY")" | jq '{max_hold_usd, would_start, error}'
+# Free: what would it set aside? If it would not start, the reply says why.
+QUOTE=$(curl -sS "$API/runs" -H "$AUTH" -H "$JSON" -d "$(jq -c '. + {dry_run: true}' <<<"$BODY")")
+if [ "$(jq -r '.would_start' <<<"$QUOTE")" != true ]; then
+  printf 'Not started:\n%s\n' "$QUOTE"
+else
+  jq '{max_hold_usd, would_start}' <<<"$QUOTE"
 
-# Spends money.
-RUN_ID=$(curl -sS "$API/runs" -H "$AUTH" -H "$JSON" -H "Idempotency-Key: login-$(date +%s)-$RANDOM" -d "$BODY" | jq -r '.run_id // empty')
+  # Spends money.
+  RUN=$(curl -sS "$API/runs" -H "$AUTH" -H "$JSON" -H "Idempotency-Key: login-$(date +%s)-$RANDOM" -d "$BODY")
+  RUN_ID=$(jq -r '.run_id // empty' <<<"$RUN")
 
-while [ -n "$RUN_ID" ]; do
-  RUN=$(curl -sS "$API/runs/$RUN_ID" -H "$AUTH")
-  case $(jq -r '.status // "error"' <<<"$RUN") in waiting|working) sleep 5 ;; *) break ;; esac
-done
-jq '{status, cost_usd, declined, answer: (.verdict.accepted // .verdict.raw), dissent: .verdict.dissent, error}' <<<"$RUN"
+  if [ -z "$RUN_ID" ]; then
+    printf 'No run id in the reply:\n%s\n' "$RUN"
+  else
+    echo "run_id: $RUN_ID"
+    while :; do
+      RUN=$(curl -sS "$API/runs/$RUN_ID" -H "$AUTH")
+      case $(jq -r '.status // "error"' <<<"$RUN") in waiting|working) sleep 5 ;; *) break ;; esac
+    done
+    jq '{status, cost_usd, declined, answer: (.verdict.accepted // .verdict.raw), dissent: .verdict.dissent, error}' <<<"$RUN"
+  fi
+fi
 ```
 
 ### Python
@@ -385,7 +396,7 @@ A field that does not apply is `null` or `[]`, never absent. The full schema is 
 | `note` | Something to know before acting on the reply. |
 | `error` | Why a run failed or was lost, as an [error](#errors) object. |
 
-A run whose ending was not recorded says so in `error` and `note`, has status `lost` and is not marked retryable: it may have finished. It is charged for what it had sent.
+A run whose ending was not recorded says so in `error` and `note`, has status `lost` and is not marked retryable: it may have finished. It may be charged for what it had sent.
 
 ## List runs
 

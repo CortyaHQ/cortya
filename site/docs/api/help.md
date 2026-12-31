@@ -4,7 +4,7 @@
 
 ### Can I use it now?
 
-Yes. Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Then add balance under [Billing](https://console.cortya.com/account/billing): no run starts without it. [New accounts](https://cortya.com/docs/api/#new-accounts) have lower limits on what they buy and spend.
+Yes. Sign up at [console.cortya.com](https://console.cortya.com) with your email address or Google. Then add balance under [Billing](https://console.cortya.com/account/billing): no run starts without it. [Accounts you sign up yourself](https://cortya.com/docs/api/#new-accounts) have lower limits on what they buy and spend.
 
 ### Is a team right more often than one model?
 
@@ -36,7 +36,7 @@ Not the model. Over REST you can choose which company's model fills a seat. See 
 
 ### How long does it take?
 
-What we saw: in 23 runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. When many people ask at once, a run may wait its turn first.
+What we saw: in 23 deliberate runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. When many people ask at once, a run may wait its turn first.
 
 ### Can I ask in another language?
 
@@ -57,7 +57,7 @@ Find what your assistant or program says. Nothing in this table was charged, unl
 | Not set up (`not_set_up`) | Your account cannot use the API | Write to hello@cortya.com |
 | No plan (`no_plan`) | There is nothing to spend from | Add balance under [Billing](https://console.cortya.com/account/billing) |
 | The balance has too little left (`balance_too_low`) | The run must [set aside](https://cortya.com/docs/api/cost/#why-a-run-needs-more-than-it-costs) more than you have | Add balance, or use a lower depth |
-| A daily limit has no room (`key_daily_limit`, `person_daily_limit`) | The most this run could cost does not fit in what is left today | Wait for other runs to end, choose a cheaper run, or raise the limit in the console. A [new account](https://cortya.com/docs/api/#new-accounts) cannot go above $25 a day |
+| A daily limit has no room (`key_daily_limit`, `person_daily_limit`) | The most this run could cost does not fit in what is left today | Wait for other runs to end, choose a cheaper run, or raise the limit in the console. An [account you signed up for yourself](https://cortya.com/docs/api/#new-accounts) cannot go above $25 a day until we raise it (hello@cortya.com) |
 | More than the limit for one run (`run_too_large`) | High depth, many seats or a long text | Lower the depth, or shorten the text |
 | Text over the limit (`text_too_long`) | Question and context are over 30,000 characters | Send only the parts that matter |
 | Looks like a secret (`secret_found`) | A password or key seems to be in the text | Replace it with `<redacted>` and send again |
@@ -65,7 +65,7 @@ Find what your assistant or program says. Nothing in this table was charged, unl
 | Still working, with a run id | Nothing is wrong. Teams take a minute or more | Have your assistant fetch it with `get_run`. Do not ask again |
 | The models declined | They would not answer the question as it was put. **Charged for what was used** | Read what the result suggests, and ask in another way |
 | No verdict | A step failed or did not fit. **Charged for what was used** | The answers are still in the result. Try a shorter question |
-| No such run | It ended more than an hour ago, was started with another key, or the service restarted | See how it ended under [Runs](https://console.cortya.com/account/runs) |
+| No such run | The service has no record of it for this key, for example because it was started with another key. A run lost in an unexpected failure may have been charged | See how it ended under [Runs](https://console.cortya.com/account/runs) |
 
 Programs get the same as codes: [every error](https://cortya.com/docs/api/rest/#errors).
 

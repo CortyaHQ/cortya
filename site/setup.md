@@ -21,7 +21,7 @@ The key can spend the person's money. It starts with `ctya_`.
 Ask the person to do this in their browser:
 
 1. Sign up or sign in at [console.cortya.com](https://console.cortya.com).
-2. Check the balance under [Billing](https://console.cortya.com/account/billing) and add to it if needed. A new account starts with nothing, and can buy at most $50 in any 24 hours. While a run works it sets aside the most it could cost, about $5 to $6 for the Product or Exec team, and then gives back what it did not use. With less than that, such a run does not start.
+2. Check the balance under [Billing](https://console.cortya.com/account/billing) and add to it if needed. A new account starts with nothing. If they signed up themselves, they can buy at most $50 in any 24 hours, until Cortya raises that on request (hello@cortya.com). While a run works it sets aside the most it could cost, about $5 to $6 for the Product or Exec team, and then gives back what it did not use. With less than that, such a run does not start.
 3. [Make a key](https://console.cortya.com/account/keys/new) and copy it. It is shown once. A daily limit of $10 leaves room for one team run at a time.
 
 ## Step 2: connect Claude Code
@@ -48,7 +48,8 @@ Call Cortya's `status` tool. It costs nothing. Tell the person their balance and
 
 - **There is no such tool:** the command was run in another folder, or this is still the old session.
 - **It says a valid API key is required:** the key was not copied whole, or it has expired or been revoked. Ask the person to run `claude mcp remove cortya`, and do step 2 again.
-- **It says the account has no plan:** there is no balance. The person can add some under [Billing](https://console.cortya.com/account/billing).
+- **The balance is $0.00:** setup works, but no question can run. `status` shows a notice that there is no money. The person adds money under [Billing](https://console.cortya.com/account/billing).
+- **Later, a run is refused because there is no plan or the balance is too low:** both mean that the person needs to add money under Billing.
 - **It says the account is not set up:** stop. The person can write to hello@cortya.com.
 
 Setup is done. Tell the person so, and do not ask Cortya a question just to try it.
@@ -72,7 +73,7 @@ Ask the person what they want to decide. Pick the team that fits:
 
 If none fits, use `deliberate` without a team. For a few opinions without a verdict, use `ask`, which costs less. `list_teams` is free and also shows the person's own teams.
 
-**Before you spend, ask.** Say which team you would use, exactly what you would send, and what it may cost. What we saw: in 23 runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. That is not a promise. Wait for a clear yes, for this question and for each one after it.
+**Before you spend, ask.** Say which team you would use, exactly what you would send, and what it may cost. What we saw: in 23 deliberate runs with built-in teams on 2026-12-30, each cost $0.21 to $0.42 and took 46 to 174 seconds. That is not a promise. Wait for a clear yes, for this question and for each one after it.
 
 Then call `deliberate` once, with `team`, the whole question in `question`, and the facts, code and limits it needs in `context`. The team sees nothing else. Leave out secrets, and anything the person did not agree to send.
 

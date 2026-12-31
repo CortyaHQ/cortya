@@ -7,7 +7,7 @@ Jump to: [Now](#now) · [The desktop app](#the-desktop-app) · [Already built](#
 ## Now
 - **The API is live: sign up at https://console.cortya.com.** It works over MCP at `https://api.cortya.com/mcp`:
   - `ask` gets 2 to 5 answers to the same question, side by side.
-  - `deliberate` has three seats answer and vote on each other's claims, then a chair writes a verdict that keeps the disagreement.
+  - `deliberate` has several seats (three without a team, three or four in a built-in team, up to five in your own) answer and vote on each other's claims, then a chair writes a verdict that keeps the disagreement.
   - `list_teams`, `get_run` and `status` list the teams, fetch a slow run and show what you can still spend. They are free.
 - The [API reference](https://cortya.com/docs/api/) covers connecting, keys, limits, errors and data handling.
 - **Teams**: groups of expert roles for one kind of question. The [Teams page](https://cortya.com/teams/) shows the 10 built-in ones. You can also save your own teams and roles over REST.
