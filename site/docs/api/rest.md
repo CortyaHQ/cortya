@@ -379,7 +379,7 @@ Example response (a Product team run on an invented question, shortened: long te
 }
 ```
 
-Results are kept for one hour. After that, or after a restart of the service, you get how the run ended and what it cost, with `result_available` set to `false`.
+Results are kept for one hour. After that you get how the run ended and what it cost, with `result_available` set to `false`. When we release an update, finished results are normally carried over, and runs still working after a few minutes are stopped and not charged. Just after an update a run may show as `failed` for a moment: get it again before you start it again. A crash can still lose results.
 
 ## The run object
 

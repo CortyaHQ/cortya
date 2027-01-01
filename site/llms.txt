@@ -11,7 +11,7 @@
 - Team, chair, seat, mode, rivalry, depth, verdict and dissent in plain words: https://cortya.com/docs/api/concepts.md
 - How to read a result, with an example: https://cortya.com/docs/api/read-a-result.md
 - Which team for which question, and how to ask: https://cortya.com/docs/api/choose-a-team.md
-- What runs cost, why they set aside more, and limits: https://cortya.com/docs/api/cost.md
+- What runs cost, why they set aside more, limits and organisation balance: https://cortya.com/docs/api/cost.md
 - What is sent, kept and deleted: https://cortya.com/docs/api/your-data.md
 - Questions and problems: https://cortya.com/docs/api/help.md
 - Overview, quickstart, keys, limits and data handling: https://cortya.com/docs/api.md (as a web page: https://cortya.com/docs/api/)

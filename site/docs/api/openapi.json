@@ -275,7 +275,7 @@
     },
     "/v1/runs/{id}": {
       "get": {
-        "summary": "A run. Its result is kept for one hour; after that, or a restart, only the ledger's facts are told and result_available is false.",
+        "summary": "A run. Its result is kept for one hour; after that, or when a crash or release lost it (finished results are normally carried over at a release), only the ledger's facts are told and result_available is false.",
         "parameters": [
           {
             "name": "id",

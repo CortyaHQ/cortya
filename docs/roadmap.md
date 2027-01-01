@@ -13,7 +13,7 @@ Jump to: [Now](#now) · [The desktop app](#the-desktop-app) · [Already built](#
 - **Teams**: groups of expert roles for one kind of question. The [Teams page](https://cortya.com/teams/) shows the 10 built-in ones. You can also save your own teams and roles over REST.
 - **REST**: the same runs from any program, without an MCP client.
 - **Payments**: you buy a balance by card or Link, and can have auto reload top it up.
-- **Organisations**: anyone signed in can create one in the console and invite people. API runs are paid from each person's own balance.
+- **Organisations**: anyone signed in can create one in the console and invite people. An organisation can have its own balance, which its members spend with organisation keys under daily limits the owner sets.
 
 ## The desktop app
 The app, a terminal for Windows, macOS and Linux, is no longer developed or maintained. An open issue that asks for a new app feature is a record of the request, not a plan.

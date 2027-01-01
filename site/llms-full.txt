@@ -541,7 +541,7 @@ Days end at 00:00 UTC. A daily limit on each key is your best protection if a ke
 | The run was refused before it started | No |
 | You stopped waiting, or closed your assistant | Usually yes: the run may go on. See [hanging up](https://cortya.com/docs/api/assistants/#long-runs-and-hanging-up) |
 | You cancelled the run or revoked its key, or it ran out of time | For what had already been sent |
-| A deploy of ours stopped it, or you could not collect its result because of one | No |
+| A release of ours stopped it, or you could not collect its result because of one | No |
 | It was lost in an unexpected failure | It may be charged for what it had already sent |
 | The models declined, or there was no verdict | For the calls that were made |
 | The question was asked again | Yes, as a new run |
@@ -569,6 +569,18 @@ Before your first payment you are asked about auto reload, and it is already sel
 Balance you buy can be spent for 12 months from the day you pay. If you ask for a refund, we can return what you paid for the part you have not used: write to hello@cortya.com. [The terms](https://cortya.com/terms/) have the details.
 
 An account you signed up for yourself can buy at most $50 in any 24 hours, and $100 in its first 30 days, auto reload included. Only the $100 limit ends after those 30 days. The $50 limit on buying, and the $25 a day limit on spending, stay until we raise them when you ask: write to hello@cortya.com. [All limits of these accounts](https://cortya.com/docs/api/#new-accounts)
+
+## Balance of an organisation
+
+An organisation in the console can have a balance of its own, separate from anybody's personal balance. Money cannot be moved between them.
+
+- **Owners and admins add to it** on the organisation's **Billing** tab, on Stripe's page, and see its purchases, receipts and what each person spent. Auto reload is offered there too. It charges the card of whoever agreed to it, and stops if that person is no longer an owner or admin, leaves, or is paused.
+- **The owner turns on Members can spend**, on the same tab, and sets what each person (at first $10) and all members together (at first $50) may spend in a day.
+- **Each member, the owner and admins too, makes their own key** under **Your organisation key** on the organisation's first page. It works over MCP and REST like any key. Runs with it are paid from the organisation's balance; runs with a personal key are paid from your own. Each person has one such key for each organisation.
+- **The key stops** when its holder leaves or is removed, spending is turned off, the organisation is deleted, or the organisation, its owner or the holder is paused. Owners and admins can revoke a member's key.
+- **What others see:** owners and admins see how much each person spent today and this month, their address and that they have a key. Nobody sees another person's questions or answers.
+
+The first-purchase bonus does not apply, and unused balance is not refunded automatically. What is added can be spent for 12 months. If the owner signed up by themselves, the limits of new accounts apply, counted together with what that person buys and spends for themselves. [The terms](https://cortya.com/terms/) have the details.
 
 ---
 
@@ -690,7 +702,7 @@ Find what your assistant or program says. Nothing in this table was charged, unl
 | Still working, with a run id | Nothing is wrong. Teams take a minute or more | Have your assistant fetch it with `get_run`. Do not ask again |
 | The models declined | They would not answer the question as it was put. **Charged for what was used** | Read what the result suggests, and ask in another way |
 | No verdict | A step failed or did not fit. **Charged for what was used** | The answers are still in the result. Try a shorter question |
-| No such run | The service has no record of it for this key, for example because it was started with another key. A run lost in an unexpected failure may have been charged | See how it ended under [Runs](https://console.cortya.com/account/runs) |
+| No such run | The service has no record of it for this key, for example because it was started with another key. Just after an update, try `get_run` again before starting the run again. A run lost in an unexpected failure may have been charged | See how it ended under [Runs](https://console.cortya.com/account/runs) |
 
 Programs get the same as codes: [every error](https://cortya.com/docs/api/rest/#errors).
 
@@ -761,6 +773,8 @@ Claude Code saves the key in its own settings file, and your shell may keep the 
 From a program, start with [the first run over REST](https://cortya.com/docs/api/rest/#a-first-run).
 
 ## Keys
+
+A key spends one balance: your own, or, for an organisation key, [the balance of an organisation](https://cortya.com/docs/api/cost/#balance-of-an-organisation).
 
 Every request carries one header: `Authorization: Bearer <key>`. A key starts with `ctya_`.
 
@@ -863,6 +877,7 @@ If models decline a question, so that a run reaches no conclusion, the run is `d
 
 | Date | Change |
 |---|---|
+| 2027-01-01 | An organisation can have a balance of its own, which its members spend with organisation keys. Finished results are normally carried over when we release an update. |
 | 2026-12-30 | You can sign up yourself. [New accounts](#new-accounts) have lower limits. |
 | 2026-12-30 | The console shows your [API activity](#api-activity), and has a [Limits](https://console.cortya.com/account/limits) page for your own daily limits and the most one run may cost. When a model's usual host is busy or unavailable, the same model may be asked at the company that makes it, at the same price ([privacy notice](https://cortya.com/privacy/)). |
 | 2026-12-30 | Eight more built-in teams: `debug`, `review`, `writing`, `marketing`, `career`, `security`, `research` and `sales`. Each has a slash command. |
@@ -983,7 +998,7 @@ A call waits up to 50 seconds, then returns a `run_id` for `get_run`. **From the
 
 Breaking off `get_run` ends only the wait, not the run. Once you have a run id, an MCP client cannot cancel the run except by revoking its key; over REST there is a [cancel call](https://cortya.com/docs/api/rest/#cancel-a-run). Do not ask again to get a result: that starts, and charges, a second run.
 
-Results are kept in memory for one hour. When we deploy a new version, runs under way are given time to finish. A run the deploy stops, or whose result you could not collect because of it, is not charged. If the service fails unexpectedly, a lost run may be charged for what it had already sent. After the hour, or a restart, `get_run` still says how the run ended and what it cost, without the answers.
+Results are kept in memory for one hour. When we release an update, finished results are normally carried over. Runs still working after a few minutes are stopped and not charged, and a finished one you could not collect because of the release is not charged either. Just after an update a run may show as `failed` for a moment: call `get_run` again before you start it again. A crash can still lose results, and a run lost that way may be charged for what it had already sent. After the hour, or when a result was lost, `get_run` still says how the run ended and what it cost, without the answers.
 
 ## MCP by hand
 
@@ -1074,7 +1089,7 @@ What a tool refuses comes back as a normal response with `isError` set to `true`
 - **Not sent:** a bad argument, text over the length limit, or text that looks as if it holds a secret. The secret check is on by default; the owner of a key can [turn it off for that key](https://cortya.com/docs/api/#data) in the console.
 - **Not started, and nothing was charged:** a spending limit or the plan balance would be passed, you already have two deliberates going, the queue is full, the account is not set up, a model is not available, or the service is off or restarting.
 - **Starting is taking too long:** the run may still start and be charged. Call `status` before asking again.
-- **No such run:** the service has no record of it for this key. It never existed, was started with another key, or was lost. A run one of our deploys stops is not charged; one lost in an unexpected failure may be charged for what it had sent.
+- **No such run:** the service has no record of it for this key. It never existed, was started with another key, or was lost. A run one of our releases stops is not charged (just after an update, try `get_run` again first); one lost in an unexpected failure may be charged for what it had sent.
 
 ---
 
@@ -1461,7 +1476,7 @@ Example response (a Product team run on an invented question, shortened: long te
 }
 ```
 
-Results are kept for one hour. After that, or after a restart of the service, you get how the run ended and what it cost, with `result_available` set to `false`.
+Results are kept for one hour. After that you get how the run ended and what it cost, with `result_available` set to `false`. When we release an update, finished results are normally carried over, and runs still working after a few minutes are stopped and not charged. Just after an update a run may show as `failed` for a moment: get it again before you start it again. A crash can still lose results.
 
 ## The run object
 

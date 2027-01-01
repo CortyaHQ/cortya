@@ -47,7 +47,7 @@ Days end at 00:00 UTC. A daily limit on each key is your best protection if a ke
 | The run was refused before it started | No |
 | You stopped waiting, or closed your assistant | Usually yes: the run may go on. See [hanging up](https://cortya.com/docs/api/assistants/#long-runs-and-hanging-up) |
 | You cancelled the run or revoked its key, or it ran out of time | For what had already been sent |
-| A deploy of ours stopped it, or you could not collect its result because of one | No |
+| A release of ours stopped it, or you could not collect its result because of one | No |
 | It was lost in an unexpected failure | It may be charged for what it had already sent |
 | The models declined, or there was no verdict | For the calls that were made |
 | The question was asked again | Yes, as a new run |
@@ -75,3 +75,15 @@ Before your first payment you are asked about auto reload, and it is already sel
 Balance you buy can be spent for 12 months from the day you pay. If you ask for a refund, we can return what you paid for the part you have not used: write to hello@cortya.com. [The terms](https://cortya.com/terms/) have the details.
 
 An account you signed up for yourself can buy at most $50 in any 24 hours, and $100 in its first 30 days, auto reload included. Only the $100 limit ends after those 30 days. The $50 limit on buying, and the $25 a day limit on spending, stay until we raise them when you ask: write to hello@cortya.com. [All limits of these accounts](https://cortya.com/docs/api/#new-accounts)
+
+## Balance of an organisation
+
+An organisation in the console can have a balance of its own, separate from anybody's personal balance. Money cannot be moved between them.
+
+- **Owners and admins add to it** on the organisation's **Billing** tab, on Stripe's page, and see its purchases, receipts and what each person spent. Auto reload is offered there too. It charges the card of whoever agreed to it, and stops if that person is no longer an owner or admin, leaves, or is paused.
+- **The owner turns on Members can spend**, on the same tab, and sets what each person (at first $10) and all members together (at first $50) may spend in a day.
+- **Each member, the owner and admins too, makes their own key** under **Your organisation key** on the organisation's first page. It works over MCP and REST like any key. Runs with it are paid from the organisation's balance; runs with a personal key are paid from your own. Each person has one such key for each organisation.
+- **The key stops** when its holder leaves or is removed, spending is turned off, the organisation is deleted, or the organisation, its owner or the holder is paused. Owners and admins can revoke a member's key.
+- **What others see:** owners and admins see how much each person spent today and this month, their address and that they have a key. Nobody sees another person's questions or answers.
+
+The first-purchase bonus does not apply, and unused balance is not refunded automatically. What is added can be spent for 12 months. If the owner signed up by themselves, the limits of new accounts apply, counted together with what that person buys and spends for themselves. [The terms](https://cortya.com/terms/) have the details.

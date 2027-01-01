@@ -65,7 +65,7 @@ Find what your assistant or program says. Nothing in this table was charged, unl
 | Still working, with a run id | Nothing is wrong. Teams take a minute or more | Have your assistant fetch it with `get_run`. Do not ask again |
 | The models declined | They would not answer the question as it was put. **Charged for what was used** | Read what the result suggests, and ask in another way |
 | No verdict | A step failed or did not fit. **Charged for what was used** | The answers are still in the result. Try a shorter question |
-| No such run | The service has no record of it for this key, for example because it was started with another key. A run lost in an unexpected failure may have been charged | See how it ended under [Runs](https://console.cortya.com/account/runs) |
+| No such run | The service has no record of it for this key, for example because it was started with another key. Just after an update, try `get_run` again before starting the run again. A run lost in an unexpected failure may have been charged | See how it ended under [Runs](https://console.cortya.com/account/runs) |
 
 Programs get the same as codes: [every error](https://cortya.com/docs/api/rest/#errors).
 

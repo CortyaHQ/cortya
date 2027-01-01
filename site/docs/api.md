@@ -50,6 +50,8 @@ From a program, start with [the first run over REST](https://cortya.com/docs/api
 
 ## Keys
 
+A key spends one balance: your own, or, for an organisation key, [the balance of an organisation](https://cortya.com/docs/api/cost/#balance-of-an-organisation).
+
 Every request carries one header: `Authorization: Bearer <key>`. A key starts with `ctya_`.
 
 1. Sign in at the console and open `/account/keys`. If you signed in more than 15 minutes ago, the console first emails you a code to confirm it is you.
@@ -151,6 +153,7 @@ If models decline a question, so that a run reaches no conclusion, the run is `d
 
 | Date | Change |
 |---|---|
+| 2027-01-01 | An organisation can have a balance of its own, which its members spend with organisation keys. Finished results are normally carried over when we release an update. |
 | 2026-12-30 | You can sign up yourself. [New accounts](#new-accounts) have lower limits. |
 | 2026-12-30 | The console shows your [API activity](#api-activity), and has a [Limits](https://console.cortya.com/account/limits) page for your own daily limits and the most one run may cost. When a model's usual host is busy or unavailable, the same model may be asked at the company that makes it, at the same price ([privacy notice](https://cortya.com/privacy/)). |
 | 2026-12-30 | Eight more built-in teams: `debug`, `review`, `writing`, `marketing`, `career`, `security`, `research` and `sales`. Each has a slash command. |

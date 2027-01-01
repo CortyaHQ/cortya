@@ -103,7 +103,7 @@ A call waits up to 50 seconds, then returns a `run_id` for `get_run`. **From the
 
 Breaking off `get_run` ends only the wait, not the run. Once you have a run id, an MCP client cannot cancel the run except by revoking its key; over REST there is a [cancel call](https://cortya.com/docs/api/rest/#cancel-a-run). Do not ask again to get a result: that starts, and charges, a second run.
 
-Results are kept in memory for one hour. When we deploy a new version, runs under way are given time to finish. A run the deploy stops, or whose result you could not collect because of it, is not charged. If the service fails unexpectedly, a lost run may be charged for what it had already sent. After the hour, or a restart, `get_run` still says how the run ended and what it cost, without the answers.
+Results are kept in memory for one hour. When we release an update, finished results are normally carried over. Runs still working after a few minutes are stopped and not charged, and a finished one you could not collect because of the release is not charged either. Just after an update a run may show as `failed` for a moment: call `get_run` again before you start it again. A crash can still lose results, and a run lost that way may be charged for what it had already sent. After the hour, or when a result was lost, `get_run` still says how the run ended and what it cost, without the answers.
 
 ## MCP by hand
 
@@ -194,4 +194,4 @@ What a tool refuses comes back as a normal response with `isError` set to `true`
 - **Not sent:** a bad argument, text over the length limit, or text that looks as if it holds a secret. The secret check is on by default; the owner of a key can [turn it off for that key](https://cortya.com/docs/api/#data) in the console.
 - **Not started, and nothing was charged:** a spending limit or the plan balance would be passed, you already have two deliberates going, the queue is full, the account is not set up, a model is not available, or the service is off or restarting.
 - **Starting is taking too long:** the run may still start and be charged. Call `status` before asking again.
-- **No such run:** the service has no record of it for this key. It never existed, was started with another key, or was lost. A run one of our deploys stops is not charged; one lost in an unexpected failure may be charged for what it had sent.
+- **No such run:** the service has no record of it for this key. It never existed, was started with another key, or was lost. A run one of our releases stops is not charged (just after an update, try `get_run` again first); one lost in an unexpected failure may be charged for what it had sent.
