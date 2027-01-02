@@ -21,13 +21,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      # The pages of the desktop app are reachable by address only. An app release made from old templates would bring their links back.
+      # The desktop app is not offered. A release made from old templates would bring its pages back.
       - name: Refuse a site that links to the desktop app
         run: |
           if grep -nE 'href="/(app|download|changelog|prompts|integrations)/|href="/docs/(configuration|scripting|ensemble|memory|experience|managed-settings|tmux)/' site/index.html site/docs/index.html site/security/index.html site/feedback/index.html site/teams/index.html; then echo "a page links to the desktop app"; exit 1; fi
           if grep -niE 'desktop app|cortya\.com/(app|download)/' site/llms.txt; then echo "llms.txt lists the desktop app"; exit 1; fi
           for p in app download changelog prompts integrations docs/configuration docs/scripting docs/ensemble docs/memory docs/experience docs/managed-settings docs/tmux; do
-            grep -q '<meta name="robots" content="noindex">' "site/$p/index.html" || { echo "$p lacks noindex"; exit 1; }
+            if [ -e "site/$p" ]; then echo "site/$p is a page of the desktop app, which is not offered"; exit 1; fi
           done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -10,10 +10,6 @@ Yes. Sign up at [console.cortya.com](https://console.cortya.com) with your email
 
 We do not claim that. What a team gives you is several answers, a vote on each claim and the disagreement in the open, so that you can see where an answer is weak. Whether it is right is still for you to check.
 
-### Do I need the desktop app?
-
-No. The API and the app are separate, and the app is no longer developed or maintained. There is nothing to install for the API.
-
 ### Which tools does it work with?
 
 We have tested Claude Code, and curl for programs. For anything else see [other tools](https://cortya.com/docs/api/first-run/#other-tools).

@@ -31,7 +31,7 @@ If that happens: wait for runs still working, choose a lower depth, shorten the 
 | Limit | Unless you change it | Where |
 |---|---|---|
 | One key, one day | What you choose when you make it | [API keys](https://console.cortya.com/account/keys) |
-| You, one day, all keys and the app | $25 | [Limits](https://console.cortya.com/account/limits) |
+| You, one day, all keys together | $25 | [Limits](https://console.cortya.com/account/limits) |
 | One run | $8, and never more than $25 | [Limits](https://console.cortya.com/account/limits) |
 | Teams at work | Two `deliberate` runs at once | Fixed |
 | Question and context | 30,000 characters together | Fixed |
