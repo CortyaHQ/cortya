@@ -201,7 +201,7 @@ nav.site .more summary:hover,nav.site .more[open] summary{color:var(--text);back
 nav.site .more summary.here{color:var(--text);border-color:var(--line2);background:rgba(var(--accent-rgb),.10)}
 nav.site .more div{position:absolute;right:0;top:calc(100% + 8px);min-width:170px;display:flex;flex-direction:column;padding:6px;border:1px solid var(--line2);border-radius:14px;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
 nav.site .more div a{border-radius:9px}
-nav.site a.nav-cta{color:var(--on-accent);background:var(--accent);border-color:var(--accent);margin-right:6px}nav.site a.nav-main{color:var(--text)}
+nav.site a.nav-cta{color:var(--on-accent);background:var(--accent);border-color:var(--accent);margin-left:6px;white-space:nowrap}nav.site a.nav-main{color:var(--text)}
 nav.site a.nav-cta:hover{color:var(--on-accent);background:var(--accent-hi)}
 @media (max-width:1000px){header.site .modeset{margin-left:auto}header.site nav.site{order:3;width:100%;margin-left:0;flex-wrap:wrap}}
 @media (max-width:560px){nav.site .more div{right:auto;left:0}}
@@ -258,7 +258,7 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 <div class="wrap frame">
   <header class="site">
     <a class="brand" href="/"><span class="tick" aria-hidden="true"></span>cortya</a>
-    <nav class="site" aria-label="Main"><a class="nav-cta" href="/docs/api/">API</a><a class="nav-main" href="/teams/">Teams</a><a href="/docs/" aria-current="page">Docs</a><a href="/security/">Security</a><a href="/feedback/">Feedback</a><details class="more"><summary>More</summary><div><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya" target="_blank" rel="noopener noreferrer">GitHub</a></div></details></nav>
+    <nav class="site" aria-label="Main"><a class="nav-main" href="/docs/api/">API</a><a class="nav-main" href="/teams/">Teams</a><a href="/docs/" aria-current="page">Docs</a><a href="/security/">Security</a><a href="/feedback/">Feedback</a><details class="more"><summary>More</summary><div><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/CortyaHQ/cortya/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/CortyaHQ/cortya" target="_blank" rel="noopener noreferrer">GitHub</a></div></details><a class="nav-cta" href="https://console.cortya.com">Log in / Sign up</a></nav>
             <div class="modeset" role="group" aria-label="Color theme">
               <button type="button" class="modeset__b" data-mode="light" aria-pressed="false" aria-label="Light theme">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.6" y="5.6" width="4.8" height="4.8" transform="rotate(45 8 8)"/><g stroke-linecap="round"><line x1="8" y1="0.5" x2="8" y2="2.5"/><line x1="8" y1="13.5" x2="8" y2="15.5"/><line x1="0.5" y1="8" x2="2.5" y2="8"/><line x1="13.5" y1="8" x2="15.5" y2="8"/></g></svg>
