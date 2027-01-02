@@ -2,7 +2,7 @@
 
 Cortya's focus is its API: a team of AI models you ask from Claude Code or another MCP client. This page tracks direction, not dates, and the order can change.
 
-Jump to: [Now](#now) · [Already built](#already-built-newest-first)
+Jump to: [Now](#now) · [Already built](#already-built)
 
 ## Now
 - **The API is live: sign up at https://console.cortya.com.** It works over MCP at `https://api.cortya.com/mcp`:
@@ -15,13 +15,24 @@ Jump to: [Now](#now) · [Already built](#already-built-newest-first)
 - **Payments**: you buy a balance by card or Link, and can have auto reload top it up.
 - **Organisations**: anyone signed in can create one in the console and invite people. An organisation can have its own balance, which its members spend with organisation keys under daily limits the owner sets.
 
-## Already built (newest first)
-- Cortya API, first version (2026-12-29): `ask`, `deliberate`, `get_run` and `status` over MCP, with API keys and daily spending limits in the console.
-- Cortya console, the web service for accounts and keys: sign-in and accounts (console 0.1.0), organisations and roles (0.2.0), managed AI connections with a spending limit (0.3.0) and usage reports (0.4.0).
-- Feedback: https://cortya.com/feedback/ explains how to request a feature, vote on ideas and report a bug.
+## Already built
+
+### API
+- Ask 2 to 5 AI models the same question and see the answers side by side (`ask`).
+- Team runs: seats answer, vote on each other's claims, and a chair writes a verdict that keeps the disagreement (`deliberate`).
+- 10 built-in teams, plus your own teams and roles.
+- The same runs over MCP and over REST.
+- Per-key daily spending limits.
+
+### Console
+- Sign up and sign in.
+- API keys, daily limits, and your runs and API activity.
+- Pay by card or Link, with optional auto reload.
+- Organisations: invite people, set roles, and share a balance.
+- A Connect page that takes you from a new key to a working setup.
 
 ## Principles
 - No telemetry unless you opt in.
 - Safe by default around your API keys.
 
-*Product and service names on this page are used only to describe compatibility or the kind of experience we are aiming for. Cortya is independent and is not affiliated with, endorsed by or sponsored by any of them.*
+*Product and service names on this page are used only to describe compatibility. Cortya is independent and is not affiliated with, endorsed by or sponsored by any of them.*

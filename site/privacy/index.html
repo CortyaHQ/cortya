@@ -254,7 +254,11 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 .fp-verdict{border:1px solid var(--accent);border-radius:12px;padding:12px 16px;margin:12px 0}.fp-verdict strong{display:block;color:var(--accent);font-size:20px}
 .fp-steps{grid-template-columns:repeat(3,1fr)}
 @media (max-width:820px){.fp-hero,.fp-steps{grid-template-columns:1fr}.fp-hero{padding-top:12px;gap:28px}}
-.fp-hero .codeblock{margin:18px 0}.fp-hero .codeblock pre{font-size:13px;letter-spacing:0;white-space:pre-wrap;word-break:normal;overflow-wrap:break-word}</style>
+.fp-hero .codeblock{margin:18px 0}.fp-hero .codeblock pre{font-size:13px;letter-spacing:0;white-space:pre-wrap;word-break:normal;overflow-wrap:break-word}
+.soon-card.team{position:relative;border-style:solid;transition:border-color .15s,transform .15s}
+.soon-card.team:hover,.soon-card.team:focus-within{border-color:var(--accent);transform:translateY(-2px)}
+.soon-card.team h3 a{color:inherit;text-decoration:none}.soon-card.team h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.soon-card.team h3::after{content:" \2192";color:var(--accent)}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

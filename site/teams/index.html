@@ -254,7 +254,11 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
 .fp-verdict{border:1px solid var(--accent);border-radius:12px;padding:12px 16px;margin:12px 0}.fp-verdict strong{display:block;color:var(--accent);font-size:20px}
 .fp-steps{grid-template-columns:repeat(3,1fr)}
 @media (max-width:820px){.fp-hero,.fp-steps{grid-template-columns:1fr}.fp-hero{padding-top:12px;gap:28px}}
-.fp-hero .codeblock{margin:18px 0}.fp-hero .codeblock pre{font-size:13px;letter-spacing:0;white-space:pre-wrap;word-break:normal;overflow-wrap:break-word}</style>
+.fp-hero .codeblock{margin:18px 0}.fp-hero .codeblock pre{font-size:13px;letter-spacing:0;white-space:pre-wrap;word-break:normal;overflow-wrap:break-word}
+.soon-card.team{position:relative;border-style:solid;transition:border-color .15s,transform .15s}
+.soon-card.team:hover,.soon-card.team:focus-within{border-color:var(--accent);transform:translateY(-2px)}
+.soon-card.team h3 a{color:inherit;text-decoration:none}.soon-card.team h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.soon-card.team h3::after{content:" \2192";color:var(--accent)}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -283,16 +287,16 @@ h1.wide{max-width:21ch}.cards.two{grid-template-columns:repeat(auto-fit,minmax(m
   <main id="main">
 <section class="hero"><h1>A team for <em>the question</em></h1><p class="lead">A team brings several expert roles to one kind of question. There are 10. You can also <a href="/docs/api/your-own-team/">save your own teams and roles</a>.</p><p class="meta"><a href="/docs/api/teams/">Who is in each team, and what its runs cost</a> &middot; <a href="https://console.cortya.com">sign up</a></p></section>
 <section class="block"><h2>The teams</h2><ul class="soon-grid">
-<li class="soon-card team"><h3>Product</h3><p><b>Use it when</b> you are deciding what to build and how it should behave.</p></li>
-<li class="soon-card team"><h3>Exec</h3><p><b>Use it when</b> a business decision needs technology, operations and money weighed together.</p></li>
-<li class="soon-card team"><h3>Debug and Incident</h3><p><b>Use it when</b> something is broken, or a release or deploy went wrong.</p></li>
-<li class="soon-card team"><h3>Code and Design Review</h3><p><b>Use it when</b> a change or a design is about to be merged or committed to.</p></li>
-<li class="soon-card team"><h3>Writing and Editing</h3><p><b>Use it when</b> a document, email or announcement has to land with a particular reader.</p></li>
-<li class="soon-card team"><h3>Marketing and Launch</h3><p><b>Use it when</b> you are positioning, pricing or announcing something.</p></li>
-<li class="soon-card team"><h3>Career</h3><p><b>Use it when</b> you face an offer, a review, a job search or a hard conversation at work.</p><p class="caution">Not professional advice, and not legal or HR advice.</p></li>
-<li class="soon-card team"><h3>Security and Privacy</h3><p><b>Use it when</b> a design handles accounts, secrets or personal data.</p><p class="caution">Not professional advice, and not an audit or a certification.</p></li>
-<li class="soon-card team"><h3>Research</h3><p><b>Use it when</b> you must compare options and know what is actually established.</p></li>
-<li class="soon-card team"><h3>Sales and Customer</h3><p><b>Use it when</b> a deal, a difficult customer or a support policy needs working through.</p></li>
+<li class="soon-card team"><h3><a href="/docs/api/teams/product/">Product</a></h3><p><b>Use it when</b> you are deciding what to build and how it should behave.</p></li>
+<li class="soon-card team"><h3><a href="/docs/api/teams/exec/">Exec</a></h3><p><b>Use it when</b> a business decision needs technology, operations and money weighed together.</p></li>
+<li class="soon-card team"><h3><a href="/docs/api/teams/debug/">Debug and Incident</a></h3><p><b>Use it when</b> something is broken, or a release or deploy went wrong.</p></li>
+<li class="soon-card team"><h3><a href="/docs/api/teams/review/">Code and Design Review</a></h3><p><b>Use it when</b> a change or a design is about to be merged or committed to.</p></li>
+<li class="soon-card team"><h3><a href="/docs/api/teams/writing/">Writing and Editing</a></h3><p><b>Use it when</b> a document, email or announcement has to land with a particular reader.</p></li>
+<li class="soon-card team"><h3><a href="/docs/api/teams/marketing/">Marketing and Launch</a></h3><p><b>Use it when</b> you are positioning, pricing or announcing something.</p></li>
+<li class="soon-card team"><h3><a href="/docs/api/teams/career/">Career</a></h3><p><b>Use it when</b> you face an offer, a review, a job search or a hard conversation at work.</p><p class="caution">Not professional advice, and not legal or HR advice.</p></li>
+<li class="soon-card team"><h3><a href="/docs/api/teams/security/">Security and Privacy</a></h3><p><b>Use it when</b> a design handles accounts, secrets or personal data.</p><p class="caution">Not professional advice, and not an audit or a certification.</p></li>
+<li class="soon-card team"><h3><a href="/docs/api/teams/research/">Research</a></h3><p><b>Use it when</b> you must compare options and know what is actually established.</p></li>
+<li class="soon-card team"><h3><a href="/docs/api/teams/sales/">Sales and Customer</a></h3><p><b>Use it when</b> a deal, a difficult customer or a support policy needs working through.</p></li>
 </ul><p class="meta after">A team is a group of AI models with roles, not people. Its answers can be wrong. No team fits? <a href="/docs/api/assistants/#tools">Ask general AI models</a>.</p></section>
   </main>
   <footer class="site">
