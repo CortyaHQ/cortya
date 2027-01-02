@@ -2,7 +2,7 @@
 
 Cortya's focus is its API: a team of AI models you ask from Claude Code or another MCP client. This page tracks direction, not dates, and the order can change.
 
-Jump to: [Now](#now) · [Already built](#already-built)
+Jump to: [Now](#now) · [Next](#next) · [Later](#later) · [Already built](#already-built)
 
 ## Now
 - **The API is live: sign up at https://console.cortya.com.** It works over MCP at `https://api.cortya.com/mcp`:
@@ -14,6 +14,17 @@ Jump to: [Now](#now) · [Already built](#already-built)
 - **REST**: the same runs from any program, without an MCP client.
 - **Payments**: you buy a balance by card or Link, and can have auto reload top it up.
 - **Organisations**: anyone signed in can create one in the console and invite people. An organisation can have its own balance, which its members spend with organisation keys under daily limits the owner sets.
+
+## Next
+- Delete your account yourself, from the console.
+- See your usage through the API.
+- Search the docs from your AI tool.
+
+## Later
+- Spending exports and budgets for organisations.
+- Single sign-on.
+- Join your organisation automatically by email domain.
+- Email notices, such as invitations and receipts.
 
 ## Already built
 
@@ -30,6 +41,7 @@ Jump to: [Now](#now) · [Already built](#already-built)
 - Pay by card or Link, with optional auto reload.
 - Organisations: invite people, set roles, and share a balance.
 - A Connect page that takes you from a new key to a working setup.
+- A simpler start: one clear next step on the overview, and a shorter Connect page.
 
 ## Principles
 - No telemetry unless you opt in.
