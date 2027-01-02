@@ -42,6 +42,16 @@ Ask your usual assistant, without Cortya, when:
 - **It does not know your situation** beyond what you send.
 - **It does not replace a professional.** For law, money, health or safety, ask someone qualified.
 
+## Start in five steps
+
+1. Sign up at [console.cortya.com](https://console.cortya.com).
+2. Add balance under Billing.
+3. Make a key.
+4. Add Cortya to Claude Code with the command on the Connect page.
+5. Ask it to use the Cortya status tool, which is free, then ask your question.
+
+Each step in detail: [your first run](https://cortya.com/docs/api/first-run/).
+
 ## Where to go next
 
 - **You have an account:** [let your assistant set it up](https://cortya.com/setup/), or do it yourself in [your first run](https://cortya.com/docs/api/first-run/).
